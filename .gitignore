@@ -1,0 +1,22 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+backend/.env
+.env
+
+# Node / Vite
+node_modules/
+frontend/dist/
+*.local
+
+# Raw PDFs (large binaries; re-download via manage.py download_prelims_pdfs)
+data/pdfs/*
+!data/pdfs/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
