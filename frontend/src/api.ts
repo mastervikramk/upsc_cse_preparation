@@ -41,6 +41,14 @@ export interface SubtopicGroup {
   children: MicrothemeNode[];
 }
 
+export interface FullTopicTree {
+  id: number;
+  name: string;
+  slug: string;
+  question_count: number;
+  subtopics: SubtopicGroup[];
+}
+
 export interface TopicTag {
   id: number;
   name: string;
@@ -216,6 +224,31 @@ export function fetchTopicSummary(): Promise<TopicSummaryRow[]> {
 
 export function fetchTopicSubtopics(topicId: number): Promise<SubtopicGroup[]> {
   return request(`/api/syllabus/topics/${topicId}/subtopics`);
+}
+
+export function fetchFullTree(): Promise<FullTopicTree[]> {
+  return request("/api/syllabus/full-tree");
+}
+
+export function fetchProgress(token: string): Promise<{ completed_subtopic_ids: number[] }> {
+  return request("/api/auth/progress", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function toggleProgress(
+  token: string,
+  subtopicId: number,
+  completed?: boolean
+): Promise<{ completed_subtopic_ids: number[] }> {
+  return request("/api/auth/progress/toggle", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ subtopic_id: subtopicId, completed }),
+  });
 }
 
 export function fetchQuestions(params: QuestionQuery): Promise<QuestionListResponse> {

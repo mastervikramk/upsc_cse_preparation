@@ -51,6 +51,14 @@ class SubtopicGroupOut(Schema):
     children: list[MicrothemeOut] = []
 
 
+class FullTopicTreeOut(Schema):
+    id: int
+    name: str
+    slug: str
+    question_count: int
+    subtopics: list[SubtopicGroupOut] = []
+
+
 @router.get("/topics", response=list[TopicNodeOut])
 def list_topics(request):
     topics = SyllabusTopic.objects.filter(
@@ -132,6 +140,67 @@ def list_topic_subtopics(request, topic_id: int):
             )
 
     return ordered_groups
+
+
+@router.get("/full-tree", response=list[FullTopicTreeOut])
+def full_syllabus_tree(request):
+    roots = list(
+        SyllabusTopic.objects.filter(parent__isnull=True, paper="prelims_gs", order__gt=0)
+        .annotate(q_count=Count("questions", distinct=True))
+        .order_by("order", "name")
+    )
+    all_subs = list(
+        Subtopic.objects.all()
+        .annotate(
+            q_count=Count("questions", distinct=True),
+            q_3y=Count("questions", filter=Q(questions__year__gte=2024), distinct=True),
+        )
+        .order_by("order", "name")
+    )
+
+    topic_totals = {t.id: max(1, t.q_count) for t in roots}
+    groups_by_topic: dict[int, list[dict]] = {t.id: [] for t in roots}
+    group_map: dict[int, dict] = {}
+
+    for s in all_subs:
+        if s.parent_id is None and s.topic_id in groups_by_topic:
+            t_total = topic_totals[s.topic_id]
+            grp = {
+                "id": s.id,
+                "name": s.name,
+                "slug": s.slug,
+                "question_count": s.q_count,
+                "overall_pct": round((s.q_count / t_total) * 100, 1),
+                "last_3y_pct": 0.0,
+                "children": [],
+            }
+            group_map[s.id] = grp
+            groups_by_topic[s.topic_id].append(grp)
+
+    for s in all_subs:
+        if s.parent_id and s.parent_id in group_map:
+            t_total = topic_totals.get(s.topic_id, 1)
+            group_map[s.parent_id]["children"].append(
+                {
+                    "id": s.id,
+                    "name": s.name,
+                    "slug": s.slug,
+                    "question_count": s.q_count,
+                    "overall_pct": round((s.q_count / t_total) * 100, 1),
+                    "last_3y_pct": 0.0,
+                }
+            )
+
+    return [
+        {
+            "id": t.id,
+            "name": t.name,
+            "slug": t.slug,
+            "question_count": t.q_count,
+            "subtopics": groups_by_topic[t.id],
+        }
+        for t in roots
+    ]
 
 
 @router.get("/summary", response=list[TopicSummaryRow])

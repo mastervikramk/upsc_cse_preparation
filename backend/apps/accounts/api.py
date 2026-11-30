@@ -1,9 +1,11 @@
 from django.contrib.auth import authenticate, get_user_model
+from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
 from ninja.errors import HttpError
 
+from apps.syllabus.models import Subtopic
 from .auth import TokenAuth
-from .models import AuthToken
+from .models import AuthToken, UserSubtopicProgress
 
 User = get_user_model()
 router = Router()
@@ -56,3 +58,53 @@ def logout_view(request):
 @router.get("/me", response=MeOut, auth=TokenAuth())
 def me(request):
     return {"username": request.auth.username}
+
+
+class ProgressOut(Schema):
+    completed_subtopic_ids: list[int]
+
+
+class ToggleProgressIn(Schema):
+    subtopic_id: int
+    completed: bool | None = None
+
+
+@router.get("/progress", response=ProgressOut, auth=TokenAuth())
+def get_progress(request):
+    ids = list(
+        UserSubtopicProgress.objects.filter(user=request.auth).values_list("subtopic_id", flat=True)
+    )
+    return {"completed_subtopic_ids": ids}
+
+
+@router.post("/progress/toggle", response=ProgressOut, auth=TokenAuth())
+def toggle_progress(request, payload: ToggleProgressIn):
+    subtopic = get_object_or_404(Subtopic, id=payload.subtopic_id)
+    child_ids = list(subtopic.children.values_list("id", flat=True))
+    target_ids = child_ids if child_ids else [subtopic.id]
+
+    if payload.completed is None:
+        all_done = (
+            UserSubtopicProgress.objects.filter(user=request.auth, subtopic_id__in=target_ids).count()
+            == len(target_ids)
+        )
+        mark_done = not all_done
+    else:
+        mark_done = payload.completed
+
+    if mark_done:
+        existing = set(
+            UserSubtopicProgress.objects.filter(user=request.auth, subtopic_id__in=target_ids).values_list(
+                "subtopic_id", flat=True
+            )
+        )
+        UserSubtopicProgress.objects.bulk_create(
+            [UserSubtopicProgress(user=request.auth, subtopic_id=sid) for sid in target_ids if sid not in existing]
+        )
+    else:
+        UserSubtopicProgress.objects.filter(user=request.auth, subtopic_id__in=target_ids).delete()
+
+    ids = list(
+        UserSubtopicProgress.objects.filter(user=request.auth).values_list("subtopic_id", flat=True)
+    )
+    return {"completed_subtopic_ids": ids}

@@ -1,13 +1,16 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   AuthSession,
   ChatMessage,
+  fetchFullTree,
+  fetchProgress,
   fetchQuestions,
   fetchSubtopicNotes,
   fetchTopicNotes,
   fetchTopics,
   fetchTopicSubtopics,
   fetchTopicSummary,
+  FullTopicTree,
   LLMSettings,
   loadAuth,
   loadLLMSettings,
@@ -20,6 +23,7 @@ import {
   sendChat,
   SubtopicGroup,
   testLLMConnection,
+  toggleProgress,
   TopicNode,
   TopicNoteResponse,
   TopicSummaryRow,
@@ -30,6 +34,10 @@ export default function App() {
   const [view, setView] = useState<"dashboard" | "pyqs">("dashboard");
   const [topics, setTopics] = useState<TopicNode[]>([]);
   const [summary, setSummary] = useState<TopicSummaryRow[]>([]);
+  const [fullTree, setFullTree] = useState<FullTopicTree[]>([]);
+  const [expandedTopics, setExpandedTopics] = useState<Record<number, boolean>>({});
+  const [completedIds, setCompletedIds] = useState<Set<number>>(new Set());
+
   const [selectedTopic, setSelectedTopic] = useState<TopicNode | null>(null);
   const [subtopics, setSubtopics] = useState<SubtopicGroup[]>([]);
   const [selectedSubtopic, setSelectedSubtopic] = useState<{ id: number; name: string } | null>(null);
@@ -78,7 +86,23 @@ export default function App() {
     fetchTopicSummary()
       .then(setSummary)
       .catch((err) => setError(err.message));
+    fetchFullTree()
+      .then((tree) => {
+        setFullTree(tree);
+        if (tree.length > 0) setExpandedTopics({ [tree[0].id]: true });
+      })
+      .catch((err) => setError(err.message));
   }, []);
+
+  useEffect(() => {
+    if (!auth) {
+      setCompletedIds(new Set());
+      return;
+    }
+    fetchProgress(auth.token)
+      .then((res) => setCompletedIds(new Set(res.completed_subtopic_ids)))
+      .catch(() => {});
+  }, [auth]);
 
   useEffect(() => {
     setSelectedSubtopic(null);
@@ -117,12 +141,39 @@ export default function App() {
       .finally(() => setLoadingList(false));
   }, [paper, yearFrom, yearTo, selectedTopic, selectedSubtopic, search, page, pageSize]);
 
-  // Auto-load notes for logged-in users when switching topic/subtopic on the Notes tab.
   useEffect(() => {
     if (!auth || sideTab !== "notes" || (!selectedTopic && !selectedSubtopic)) return;
     loadNotes(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth, sideTab, selectedTopic?.id, selectedSubtopic?.id]);
+
+  const progressStats = useMemo(() => {
+    let totalMicro = 0;
+    let doneMicro = 0;
+    for (const t of fullTree) {
+      for (const s of t.subtopics) {
+        for (const m of s.children) {
+          totalMicro += 1;
+          if (completedIds.has(m.id)) doneMicro += 1;
+        }
+      }
+    }
+    const pct = totalMicro > 0 ? Math.round((doneMicro / totalMicro) * 100) : 0;
+    return { totalMicro, doneMicro, pct };
+  }, [fullTree, completedIds]);
+
+  async function handleToggleProgress(subtopicId: number, completed?: boolean) {
+    if (!auth) {
+      setShowAuthModal(true);
+      return;
+    }
+    try {
+      const res = await toggleProgress(auth.token, subtopicId, completed);
+      setCompletedIds(new Set(res.completed_subtopic_ids));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update progress");
+    }
+  }
 
   async function loadNotes(refresh: boolean) {
     if (!auth) {
@@ -201,6 +252,15 @@ export default function App() {
     setSideTab("chat");
   }
 
+  function jumpToPractice(topicId: number, subtopic?: { id: number; name: string }) {
+    const t = topics.find((item) => item.id === topicId) || null;
+    setSelectedTopic(t);
+    setView("pyqs");
+    if (subtopic) {
+      setTimeout(() => setSelectedSubtopic(subtopic), 0);
+    }
+  }
+
   async function handleSendChat(e: FormEvent) {
     e.preventDefault();
     if (!auth) {
@@ -258,7 +318,7 @@ export default function App() {
               className={`nav-btn ${view === "pyqs" ? "active" : ""}`}
               onClick={() => setView("pyqs")}
             >
-              Browse PYQs
+              PYQ Explorer
             </button>
           </nav>
         </div>
@@ -267,7 +327,7 @@ export default function App() {
           {auth ? (
             <>
               <button className="ghost-btn" onClick={() => setShowLLMModal(true)}>
-                AI Settings {llm.apiKey ? "✓" : ""}
+                AI Settings {llm.apiKey ? "· Connected" : ""}
               </button>
               <span className="user-badge">{auth.username}</span>
               <button className="ghost-btn" onClick={handleLogout}>
@@ -284,6 +344,7 @@ export default function App() {
 
       <div className="layout">
         <aside className="sidebar">
+          <div className="sidebar-label">Subjects</div>
           <button
             className={`topic-btn ${selectedTopic === null ? "active" : ""}`}
             onClick={() => setSelectedTopic(null)}
@@ -314,26 +375,163 @@ export default function App() {
           {error && <div className="error-banner">{error}</div>}
 
           {view === "dashboard" && !selectedTopic && (
-            <>
-              <section className="stats-grid">
-                <div className="stat-card">
-                  <span className="stat-label">Prelims GS Questions</span>
-                  <strong className="stat-value">{totalAllQuestions.toLocaleString()}</strong>
+            <div className="dashboard">
+              <section className="hero-card">
+                <div className="hero-top">
+                  <div>
+                    <span className="eyebrow">PRELIMS GS · 1995–2026</span>
+                    <h2>Preparation Overview</h2>
+                    <p className="muted">
+                      {auth
+                        ? `Tracking ${progressStats.doneMicro} of ${progressStats.totalMicro} microthemes completed.`
+                        : "Check off subtopics and microthemes as you complete them to track your readiness."}
+                    </p>
+                  </div>
+                  <div className="hero-pct">
+                    <span className="pct-number">{progressStats.pct}%</span>
+                    <span className="pct-label">Prepared</span>
+                  </div>
                 </div>
-                <div className="stat-card">
-                  <span className="stat-label">Years Covered</span>
-                  <strong className="stat-value">1995 – 2026</strong>
+                <div className="progress-track lg">
+                  <div className="progress-fill" style={{ width: `${progressStats.pct}%` }} />
                 </div>
-                <div className="stat-card">
-                  <span className="stat-label">Core Subjects</span>
-                  <strong className="stat-value">{summary.length}</strong>
+                <div className="hero-stats">
+                  <div>
+                    <span className="stat-label">Questions</span>
+                    <strong className="stat-value">{totalAllQuestions.toLocaleString()}</strong>
+                  </div>
+                  <div>
+                    <span className="stat-label">Subjects</span>
+                    <strong className="stat-value">{summary.length}</strong>
+                  </div>
+                  <div>
+                    <span className="stat-label">Microthemes</span>
+                    <strong className="stat-value">{progressStats.totalMicro}</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section className="tracker-section">
+                <div className="section-head">
+                  <div>
+                    <h3>Syllabus Preparation Tracker</h3>
+                    <p className="muted">
+                      Expand any subject to check off subtopics &amp; microthemes, or jump straight to PYQs.
+                    </p>
+                  </div>
+                  {!auth && (
+                    <button className="ghost-btn" onClick={() => setShowAuthModal(true)}>
+                      Login to Save Progress
+                    </button>
+                  )}
+                </div>
+
+                <div className="tracker-list">
+                  {fullTree.map((topic) => {
+                    const topicMicroIds: number[] = [];
+                    for (const s of topic.subtopics) {
+                      for (const m of s.children) topicMicroIds.push(m.id);
+                    }
+                    const topicDone = topicMicroIds.filter((id) => completedIds.has(id)).length;
+                    const topicPct =
+                      topicMicroIds.length > 0 ? Math.round((topicDone / topicMicroIds.length) * 100) : 0;
+                    const isOpen = !!expandedTopics[topic.id];
+
+                    return (
+                      <div key={topic.id} className="tracker-card">
+                        <div
+                          className="tracker-header"
+                          onClick={() =>
+                            setExpandedTopics((prev) => ({ ...prev, [topic.id]: !prev[topic.id] }))
+                          }
+                        >
+                          <div className="tracker-title-row">
+                            <span className="chevron">{isOpen ? "▾" : "▸"}</span>
+                            <strong>{topic.name}</strong>
+                            <span className="muted-pill">{topic.question_count} PYQs</span>
+                          </div>
+
+                          <div className="tracker-meta">
+                            <span className="tabular">
+                              {topicDone}/{topicMicroIds.length} ({topicPct}%)
+                            </span>
+                            <div className="progress-track sm">
+                              <div className="progress-fill" style={{ width: `${topicPct}%` }} />
+                            </div>
+                            <button
+                              className="ghost-btn"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                jumpToPractice(topic.id);
+                              }}
+                            >
+                              Practice
+                            </button>
+                          </div>
+                        </div>
+
+                        {isOpen && (
+                          <div className="tracker-body">
+                            {topic.subtopics.map((sub) => {
+                              const subIds = sub.children.map((c) => c.id);
+                              const subDone = subIds.filter((id) => completedIds.has(id)).length;
+                              const allSubDone = subIds.length > 0 && subDone === subIds.length;
+                              const subPct = subIds.length > 0 ? Math.round((subDone / subIds.length) * 100) : 0;
+
+                              return (
+                                <div key={sub.id} className="tracker-sub">
+                                  <div className="tracker-sub-head">
+                                    <label className="check-label">
+                                      <input
+                                        type="checkbox"
+                                        checked={allSubDone}
+                                        onChange={() => handleToggleProgress(sub.id, !allSubDone)}
+                                      />
+                                      <span className="sub-name">{sub.name}</span>
+                                    </label>
+                                    <span className="tabular muted">
+                                      {subDone}/{subIds.length} · {subPct}%
+                                    </span>
+                                  </div>
+
+                                  <div className="micro-check-grid">
+                                    {sub.children.map((m) => {
+                                      const checked = completedIds.has(m.id);
+                                      return (
+                                        <div key={m.id} className={`micro-check-item ${checked ? "done" : ""}`}>
+                                          <label className="check-label">
+                                            <input
+                                              type="checkbox"
+                                              checked={checked}
+                                              onChange={() => handleToggleProgress(m.id)}
+                                            />
+                                            <span>{m.name}</span>
+                                          </label>
+                                          <button
+                                            className="link-btn"
+                                            onClick={() => jumpToPractice(topic.id, { id: m.id, name: m.name })}
+                                          >
+                                            {m.question_count} Q ›
+                                          </button>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 
               <section className="summary-card">
                 <div className="summary-head">
-                  <h3>Prelims GS Summary Table</h3>
-                  <span className="muted">Click any topic to view subtopics &amp; practice PYQs</span>
+                  <h3>Prelims GS Weightage Summary</h3>
+                  <span className="muted">Click any row to filter PYQs</span>
                 </div>
                 <table className="summary-table">
                   <thead>
@@ -346,24 +544,15 @@ export default function App() {
                   </thead>
                   <tbody>
                     {summary.map((row) => (
-                      <tr
-                        key={row.id}
-                        onClick={() => {
-                          const match = topics.find((t) => t.id === row.id);
-                          if (match) {
-                            setSelectedTopic(match);
-                            setView("pyqs");
-                          }
-                        }}
-                      >
+                      <tr key={row.id} onClick={() => jumpToPractice(row.id)}>
                         <td className="topic-name">{row.name}</td>
-                        <td className="avg-blue">
+                        <td className="avg-blue tabular">
                           {row.since_2011_avg} Q/yr ({row.since_2011_pct}%)
                         </td>
-                        <td className="avg-amber">
+                        <td className="avg-amber tabular">
                           {row.last_3y_avg} Q/yr ({row.last_3y_pct}%)
                         </td>
-                        <td>
+                        <td className="tabular">
                           {row.total_questions} ({row.overall_pct}%)
                         </td>
                       </tr>
@@ -371,7 +560,7 @@ export default function App() {
                   </tbody>
                 </table>
               </section>
-            </>
+            </div>
           )}
 
           {(view === "pyqs" || selectedTopic) && (
@@ -454,7 +643,7 @@ export default function App() {
                           >
                             {grp.name}
                           </button>
-                          <span className="subtopic-pct">
+                          <span className="subtopic-pct tabular">
                             {grp.question_count} Q · {grp.overall_pct}% | {grp.last_3y_pct}% (3Y)
                           </span>
                         </div>
@@ -465,8 +654,8 @@ export default function App() {
                               className={`micro-pill ${selectedSubtopic?.id === m.id ? "active" : ""}`}
                               onClick={() => setSelectedSubtopic({ id: m.id, name: m.name })}
                             >
-                              <span>{m.name}</span>
-                              <span className="micro-count">
+                              <span>{completedIds.has(m.id) ? "✓ " : ""}{m.name}</span>
+                              <span className="micro-count tabular">
                                 {m.question_count} ({m.overall_pct}%)
                               </span>
                             </button>
@@ -548,7 +737,7 @@ export default function App() {
                       >
                         Previous
                       </button>
-                      <span className="muted">
+                      <span className="muted tabular">
                         Page {page} of {Math.ceil(total / pageSize)} ({total} total)
                       </span>
                       <button
@@ -571,8 +760,8 @@ export default function App() {
             <div className="locked-panel">
               <h3>Notes &amp; AI Discussion</h3>
               <p className="muted">
-                Questions and trend percentages are public. Log in to view topic-wise revision notes and discuss any
-                topic or question in chat.
+                Questions, trend percentages, and syllabus overview are public. Log in to track your preparation,
+                view topic notes, and discuss in chat.
               </p>
               <button className="primary-btn" onClick={() => setShowAuthModal(true)}>
                 Login to Unlock
@@ -599,7 +788,7 @@ export default function App() {
                 <div className="panel-body">
                   {!selectedTopic && !selectedSubtopic ? (
                     <p className="muted">
-                      Select any Topic, Subtopic, or Microtheme on the left to view or generate revision notes.
+                      Select any Topic, Subtopic, or Microtheme to view or generate revision notes.
                     </p>
                   ) : (
                     <>
