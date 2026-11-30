@@ -1,0 +1,116 @@
+from django.shortcuts import get_object_or_404
+from ninja import Router, Schema
+
+from apps.accounts.auth import TokenAuth
+from apps.questions.models import Question
+from apps.syllabus.models import Subtopic, SyllabusTopic
+from .llm import LLMConfig, chat_complete
+from .service import (
+    chat_with_context,
+    get_or_generate_subtopic_note,
+    get_or_generate_topic_note,
+)
+
+router = Router(auth=TokenAuth())
+
+
+class GenerateIn(Schema):
+    refresh: bool = False
+
+
+class CitationOut(Schema):
+    title: str
+    source_name: str
+    published_date: str
+    source_url: str
+
+
+class TopicNoteOut(Schema):
+    topic_id: int
+    topic_name: str
+    content_markdown: str
+    pyq_summary: dict
+    citations: list[CitationOut]
+    model_name: str
+    updated_at: str
+
+
+class ChatMessageIn(Schema):
+    role: str
+    content: str
+
+
+class ChatIn(Schema):
+    messages: list[ChatMessageIn]
+    question_id: int | None = None
+    topic_id: int | None = None
+    subtopic_id: int | None = None
+
+
+class ChatOut(Schema):
+    reply: str
+    model_name: str
+
+
+class TestLLMOut(Schema):
+    ok: bool
+    model: str
+    reply: str
+
+
+@router.post("/test", response=TestLLMOut)
+def test_llm_connection(request):
+    cfg = LLMConfig.from_request(request)
+    if not cfg.is_ready:
+        return {"ok": False, "model": cfg.model, "reply": "No API key provided."}
+    reply = chat_complete("Reply with a short confirmation.", "Say OK.", cfg=cfg)
+    return {"ok": True, "model": cfg.model, "reply": reply}
+
+
+@router.post("/topics/{topic_id}/notes", response=TopicNoteOut)
+def generate_topic_notes(request, topic_id: int, payload: GenerateIn | None = None):
+    topic = get_object_or_404(SyllabusTopic, id=topic_id)
+    refresh = payload.refresh if payload else False
+    obj = get_or_generate_topic_note(topic, refresh=refresh, cfg=LLMConfig.from_request(request))
+    return {
+        "topic_id": topic.id,
+        "topic_name": topic.name,
+        "content_markdown": obj.content_markdown,
+        "pyq_summary": obj.pyq_summary,
+        "citations": obj.citations,
+        "model_name": obj.model_name,
+        "updated_at": obj.updated_at.isoformat(),
+    }
+
+
+@router.post("/subtopics/{subtopic_id}/notes", response=TopicNoteOut)
+def generate_subtopic_notes(request, subtopic_id: int, payload: GenerateIn | None = None):
+    subtopic = get_object_or_404(Subtopic, id=subtopic_id)
+    refresh = payload.refresh if payload else False
+    obj = get_or_generate_subtopic_note(subtopic, refresh=refresh, cfg=LLMConfig.from_request(request))
+    return {
+        "topic_id": subtopic.id,
+        "topic_name": subtopic.name,
+        "content_markdown": obj.content_markdown,
+        "pyq_summary": obj.pyq_summary,
+        "citations": obj.citations,
+        "model_name": obj.model_name,
+        "updated_at": obj.updated_at.isoformat(),
+    }
+
+
+@router.post("/chat", response=ChatOut)
+def chat(request, payload: ChatIn):
+    question = Question.objects.filter(id=payload.question_id).first() if payload.question_id else None
+    subtopic = Subtopic.objects.filter(id=payload.subtopic_id).first() if payload.subtopic_id else None
+    topic = SyllabusTopic.objects.filter(id=payload.topic_id).first() if payload.topic_id else None
+
+    msgs = [{"role": m.role, "content": m.content} for m in payload.messages]
+    reply, model_name = chat_with_context(
+        msgs,
+        question=question,
+        topic=topic,
+        subtopic=subtopic,
+        cfg=LLMConfig.from_request(request),
+    )
+    return {"reply": reply, "model_name": model_name}

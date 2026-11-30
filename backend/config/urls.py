@@ -1,0 +1,19 @@
+from django.contrib import admin
+from django.urls import path
+from ninja import NinjaAPI
+
+from apps.accounts.api import router as accounts_router
+from apps.agents.api import router as agents_router
+from apps.questions.api import router as questions_router
+from apps.syllabus.api import router as syllabus_router
+
+api = NinjaAPI(title="UPSC Prep API", version="1.0.0")
+api.add_router("/auth", accounts_router, tags=["Auth"])
+api.add_router("/syllabus", syllabus_router, tags=["Syllabus"])
+api.add_router("/questions", questions_router, tags=["Questions"])
+api.add_router("/ai", agents_router, tags=["AI Agents"])
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/", api.urls),
+]
