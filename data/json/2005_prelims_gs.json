@@ -1,0 +1,1875 @@
+[
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 1,
+    "question_text": "Consider the following statements \nconcerning the Indian Railways.",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 2,
+    "question_text": "‘Indrail pass’ ­ a travel­as­you­ please ticket \nhas been created especially for freedom and \nsports persons who have represented India in \nany game/sport.",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 3,
+    "question_text": "Fairy Queen is a train using the world’s \noldest working engine and the Indian \nrailways conduct a journey of wildlife and \nheritage sites on it. \nWhich of the above statements is/are \ncorrect?",
+    "options": {
+      "A": "2 only",
+      "B": "3 only",
+      "C": "1 and 2",
+      "D": "None \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 4,
+    "question_text": "Ten identical particles are moving \nrandomly inside a closed box. What is the \nprobability that at any given point of time all \nthe ten particles will be lying in the same half \nof the box?",
+    "options": {
+      "A": "1/2",
+      "B": "1/5",
+      "C": "2/9",
+      "D": "2/11 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 5,
+    "question_text": "An equilateral triangular plate is to be cut \ninto n number of identical small equilateral \ntriangular plates. Which one of the following \ncan be possible value of n?",
+    "options": {
+      "A": "196",
+      "B": "216",
+      "C": "256",
+      "D": "296 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 6,
+    "question_text": "There are 10 identical coins and each one \nof them has ‘H’ engraved on its one face and \n“T” engraved on its other face. These 10 coins \nare lying on a table and each one of them has \n‘H’ face as the upper face. In one attempt, \nexactly four (neither more nor less) coins can \nbe turned upside down. What is the minimum \ntotal number of attempts in which the “T” \nfaces of all the 10 coins can be brought to be \nthe upper faces?",
+    "options": {
+      "A": "4",
+      "B": "7",
+      "C": "8",
+      "D": "Not possible \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 7,
+    "question_text": "Which of the following States border Uttar \nPradesh?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 8,
+    "question_text": "Which one of the following cities is the seat \nof Parliament of South Africa?",
+    "options": {
+      "A": "Pretoria",
+      "B": "Durban",
+      "C": "Johannesburg",
+      "D": "Cape Town \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 9,
+    "question_text": "Which one of the following pairs is not \ncorrectly matched? British Prime Minister \nPolitical Party",
+    "options": {
+      "A": "John Major Conservative Party",
+      "B": "James Callaghan Labour Party",
+      "C": "Harold Wilson Conservative Party",
+      "D": "Margaret Thatcher Conservative Party \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 10,
+    "question_text": "Match items in the List -I (Location) with \nthose in the List -II (Known for/in News for) \nand select the correct answer using the codes \ngiven below the lists: \nList-I  \n \nList-II",
+    "options": {
+      "A": "Kakinada"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 11,
+    "question_text": "In which one of the following countries, is \nTamil a major language?",
+    "options": {
+      "A": "Myanmar",
+      "B": "Indonesia",
+      "C": "Mauritius",
+      "D": "Singapore \nAns: D)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 12,
+    "question_text": "Which one of the following is the correct \nsequence of the given Indian Cities in the \ndecreasing order of their normal annual \nrainfall?",
+    "options": {
+      "A": "Kochi-Kolkata-Delhi-Patna",
+      "B": "Kolkata-Kochi-Patna-Delhi",
+      "C": "Kochi-Kolkata-Patna-Delhi",
+      "D": "Kolkata-Kochi-Delhi-Patna \nAns: C)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 13,
+    "question_text": "Match List-I (City) with List-II (River) and \nselect the correct answer using the code \ngiven below the lists: \nList I  \n \n \nList II",
+    "options": {
+      "A": "Washington DC"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 14,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 15,
+    "question_text": "Virtual water trade is being looked at by \nexperts as a solution to the world’s water \ncrisis. What does virtual water (VW) imply?",
+    "options": {
+      "A": "Volume of heavy water required to replace \nordinary water.",
+      "B": "Volume of water required to produce a \ncommodity",
+      "C": "Volume of water saved by using rainwater \nharvesting",
+      "D": "Volume of water utilized by an effective \nflood control. \nAns: b)  \n \n16 Consider the following statements:"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 17,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 18,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 19,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 20,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 21,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 22,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 23,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 24,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 25,
+    "question_text": "Who among the following repealed the \nVernacular Press Act?",
+    "options": {
+      "A": "Lord Dufferin",
+      "B": "Lord Ripon",
+      "C": "Lord Curzon",
+      "D": "Lord Hardinge \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 26,
+    "question_text": "Where is the volcanic mountain, Mount St. \nHelens located?",
+    "options": {
+      "A": "Chile",
+      "B": "Japan",
+      "C": "Philippines",
+      "D": "USA \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 27,
+    "question_text": "Which of the following statements is not \ncorrect?",
+    "options": {
+      "A": "The Western Ghats are relatively higher in \ntheir northern region.",
+      "B": "The Anai Mudi is the highest peak in the \nWestern Ghats.",
+      "C": "Tapi river lies to the south of Satpura.",
+      "D": "The Narmada and the Tapi river valleys are \nsaid to be old rift valleys. \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 28,
+    "question_text": "Gandhi Sagar Dam is a part of which one \nof the following?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 29,
+    "question_text": "Which one of the following is the correct \nsequence of the given hills starting from the \nnorth and going towards the south?",
+    "options": {
+      "A": "Nallamalai Hills-Nilgiri Hills-Javadi \nHills-Anaimalai Hills",
+      "B": "Anaimalai Hills-Javadi Hills-Nilgiri \nHills-Nallamalai Hills",
+      "C": "Nallamalai Hills-Javadi Hills-Nilgiri \nHills-Anaimalai Hills",
+      "D": "Anaimalai Hills-Nilgiri Hills-Javadi \nHills-Nallamalai Hills \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 30,
+    "question_text": "Which one of the following is not a \nBiosphere Reserve? \na) Agasthyamalai \nb) Nallamalai \nc) Nilgiri \nd) Panchmarhi \nAns: b)  \n \n31 Assertion",
+    "options": {
+      "A": "and (R) are individually true and R \nis not the correct explanation of A \nc) A is true but R is false \nd) A is false but R is true \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 33,
+    "question_text": "Assertion",
+    "options": {
+      "A": "and (R) are individually true and R \nis not the correct explanation of A \nc) A is true but R is false \nd) A is false but R is true \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 34,
+    "question_text": "Assertion",
+    "options": {
+      "A": "and (R) are individually true and R \nis not the correct explanation of A \nc) A is true but R is false \nd) A is false but R is true \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 35,
+    "question_text": "Assertion",
+    "options": {
+      "A": "and (R) are individually true and R \nis not the correct explanation of A \nc) A is true but R is false \nd) A is false but R is true"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 39,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 40,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 42,
+    "question_text": "Which of the following statements is not \ncorrect?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 43,
+    "question_text": "Match List-I (Famous Former Sports \nperson) with List-II (Game/sports) and select \nthe correct answer using the code given \nbelow the lists: \nList I  \n \n \nList II",
+    "options": {
+      "A": "Wally Gout"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 44,
+    "question_text": "Match List-I (Lawn Tennis Tournament) \nwith List-II (Winner of Women Singles) and \nselect the correct answer using the code \ngiven below the list: \nList I  \n \n \nList II",
+    "options": {
+      "A": "French Open-2004"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 45,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 46,
+    "question_text": "The Constitution (98th Amendment) Act is \nrelated to:",
+    "options": {
+      "A": "Empowering the Centre to levy and \nappropriate service tax",
+      "B": "The constitution of the National Judicial \nCommission",
+      "C": "Readjustment of electoral constituencies \non the basis of the Population Census 2001",
+      "D": "The demarcation of new boundaries \nbetween States \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 47,
+    "question_text": "Which one of the following is the correct \nstatement on the basis of Census- 2001?",
+    "options": {
+      "A": "Bihar has the highest percentage of the \nScheduled Caste of its population",
+      "B": "The decadal growth of population of India \n(1991-2001) has been below 20%",
+      "C": "Mizoram is the Indian State with the least \npopulation",
+      "D": "Pondicherry has the highest sex ration \namong the Union Territories \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 48,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 49,
+    "question_text": "Where was world’s largest ever Meet on \nHIV/AIDS held in July, 2004?",
+    "options": {
+      "A": "Bangkok",
+      "B": "Singapore",
+      "C": "New York",
+      "D": "Rome \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 50,
+    "question_text": "Which of the statements is correct?",
+    "options": {
+      "A": "The first meeting of the Parties (MOP 1) to \nthe Cartagena Protocol on Biosafety was held \nin Philippines in the year 2004.",
+      "B": "India is not a signatory to the Biosafety \nProtocol/Convention on Biological Diversity.",
+      "C": "The Biosafety Protocol deals with \ngenetically modified organisms.",
+      "D": "The United States of America is member of \nthe Biosafety Protocol/ Convention on \nBiological Diversity. \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 51,
+    "question_text": "Which pairs is not correctly matched? \nCurrent Name Old Name",
+    "options": {
+      "A": "Harare Salisbury",
+      "B": "Ethiopia Abyssinia",
+      "C": "Ghana Dutch Guiana",
+      "D": "Kinshasa Leopoldville \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 52,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 53,
+    "question_text": "In which one of the following countries \ndid hundreds of people die in year 2004 as a \nresult of flooding and mudslides triggered by \nTropical Storm Jeanne?",
+    "options": {
+      "A": "Colombia",
+      "B": "Haiti",
+      "C": "Sudan",
+      "D": "Ghana \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 54,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 55,
+    "question_text": "Who among the following is not a \nmember of the Investment Commission \nformed in December, 2004?",
+    "options": {
+      "A": "Ratan Tata",
+      "B": "Deepak Parekh",
+      "C": "Ashok Ganguly",
+      "D": "Kumar Mangalam Birla \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 56,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 57,
+    "question_text": "Under which one of the Ministries of the \nGovernment of India does the food and \nnutrition board work?",
+    "options": {
+      "A": "Ministry of Agriculture",
+      "B": "Ministry of Health and Family Welfare",
+      "C": "Ministry of Human Resource Development",
+      "D": "Ministry of Rural Development \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 58,
+    "question_text": "Which of the following diseases of milchig \nanimals are infectious?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 59,
+    "question_text": "Match items in the List-I (Power Station) \nwith those in the List-II (State) and select the \ncorrect answer using the codes given below \nthe list: \nList I  \n \nList II",
+    "options": {
+      "A": "Kothagudem"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 60,
+    "question_text": "Which of the following pairs is not \ncorrectly matched?",
+    "options": {
+      "A": "Arjun: Indigenously produced Main Battle \nTank (MBT)",
+      "B": "Phalcon: Cruise missile supplied by Russia \nto India",
+      "C": "Saras: Indigenously developed civilian \npassenger aircraft",
+      "D": "Operation: New Indian Naval Base at \nKarwar Seabird \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 61,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 62,
+    "question_text": "Which is Krishnan’s hometown?",
+    "options": {
+      "A": "Ahmedabad",
+      "B": "Cuttack",
+      "C": "Bhopal",
+      "D": "Cannot be determined \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 63,
+    "question_text": "Which college is situated in Inder’s \nhometown?",
+    "options": {
+      "A": "Commerce"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 64,
+    "question_text": "Who studies in Bhopal?",
+    "options": {
+      "A": "Gopal",
+      "B": "Harsh",
+      "C": "Gopal or Inder",
+      "D": "Inder or Harsh \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 65,
+    "question_text": "If Inder studies in Ahmedabad, then which \none of the following is the correct \ncombination of person-Hometown-Place of \nStudy?",
+    "options": {
+      "A": "Gopal-Ernakulam-Delhi",
+      "B": "Jai-Ahmedabad-Ernakulam",
+      "C": "Krishanan-Delhi-Ernakulam",
+      "D": "Harsh-Bhopal-Delhi \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 66,
+    "question_text": "Left pan of a faulty balance weights 100 \ngram more than its right pan. A shopkeeper \nkeeps the weight measure in the left pan \nwhile buying goods but keeps it in the right \npan while selling his goods. He uses only 1 kg \nweight measure. If he sells his goods at the \nlisted cost price, what is his gain?",
+    "options": {
+      "A": "200/11%",
+      "B": "100/11%",
+      "C": "100/9%",
+      "D": "200/9% \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 67,
+    "question_text": "On a railway route between two places A \nand B there are 10 stations on the way. If 4 \nnew stations are to be added, how many \ntypes of new tickets will be required if each \nticket is issued for a one-way journey?",
+    "options": {
+      "A": "14",
+      "B": "48",
+      "C": "96",
+      "D": "108 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 68,
+    "question_text": "Aryan runs at a speed on 40 metre/ \nminute. Rahul follows him after an interval of \n5 minutes and runs at a speed of 50 \nmetre/minute. Rahul’s dog runs at a speed of \n60 metre/minute and starts along with Rahul. \nThe dog reaches Aryan and then comes back \nto Rahul, and continues to do so till Rahul \nreaches Aryan. What is the total distance \ncovered by the dog?",
+    "options": {
+      "A": "600 metres",
+      "B": "750 metres",
+      "C": "980 metres",
+      "D": "1200 metres \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 69,
+    "question_text": "A big rectangular plot of area 4320m2 is \ndivided in to 3 square shaped smaller plots \nby fencing parallel to the smaller side of the \nplot. However, some area of land was still left \nas a square could not be formed. So, 3 more \nsquare shaped plots were formed by fencing \nparallel to the longer side of the original plot \nsuch that no area of the plot was left surplus. \nWhat was the dimensions of the original plot?",
+    "options": {
+      "A": "160 m x 27 m",
+      "B": "240 mx 18 m",
+      "C": "120 m x 36 m",
+      "D": "135 m x 32 m \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 70,
+    "question_text": "Match List-I (Atomic Power Plants/ Heavy \nWater Plants) with List-II (State) and select \nthe correct answer using the code given \nbelow the list: \nList I  \n \nList II",
+    "options": {
+      "A": "Thai"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 71,
+    "question_text": "Which one of the following is the correct \nsequence of the given substances in the \ndecreasing order of their densities?",
+    "options": {
+      "A": "Steel>Mercury>Gold",
+      "B": "Gold>Mercury>Steel",
+      "C": "Steel>Gold>Mercury",
+      "D": "Gold>Steel>Mercury \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 72,
+    "question_text": "Of which one of the following games is \nShanmugam Venkatesh an outstanding \nplayer?",
+    "options": {
+      "A": "Table Tennis",
+      "B": "Hockey",
+      "C": "Football",
+      "D": "Basketball \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 73,
+    "question_text": "2 men and 1 woman board a bus in which \n5 seats are vacant. One of these five seats is \nreserved for ladies. A woman may or may not \nsit on the seat reserved for ladies but a man \ncannot sit on the seat reserved for ladies. In \nhow many different ways can the five seats \nbe occupied by these three passengers?",
+    "options": {
+      "A": "15",
+      "B": "36",
+      "C": "48",
+      "D": "60 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 74,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 75,
+    "question_text": "Who among the following was the \nChairman of the Union Constitution \nCommittee of the Constituent Assembly?",
+    "options": {
+      "A": "B. R. Ambedkar",
+      "B": "J. B. Kripalani",
+      "C": "Jawaharlal Nehru",
+      "D": "Alladi Krishanaswami Ayyar \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 76,
+    "question_text": "Which pairs is correctly matched?",
+    "options": {
+      "A": "South Air Command: Thiruvananthapuram",
+      "B": "Eastern Naval Command: Visakhapatnam",
+      "C": "Armoured Corps Centre and School: \nJabalpur",
+      "D": "Army Medical Corps Centre and School: \nLucknow \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 77,
+    "question_text": "Which pairs are correctly matched? \nPublication Group",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 78,
+    "question_text": "Which pairs are correctly matched? \nEnterprises Industrial Group",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 79,
+    "question_text": "In which country is Bandung, where the \nconference of African and Asian nations was \nheld which led to establishing Non- Aligned \nMovement (NAM) situated?",
+    "options": {
+      "A": "Thailand",
+      "B": "Egypt",
+      "C": "Indonesia",
+      "D": "Philippines \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 80,
+    "question_text": "Match items in the List-I (Businesswoman) \nwith those in the List-II (Company) and select \nthe correct answer using the code given \nbelow the list: \nList I  \n \n \nList II",
+    "options": {
+      "A": "Zia Mody"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 81,
+    "question_text": "A square is divided into 9 identical smaller \nsquares. Six identical balls are to be placed in \nthese smaller squares such that each of the \nthree rows gets at least one ball (one ball in \none square only). In how many different ways \ncan this be done?",
+    "options": {
+      "A": "27",
+      "B": "36",
+      "C": "54",
+      "D": "81 \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 82,
+    "question_text": "There are 6 persons, B, C, D, E and F. They \nare to be seated in a row such that B never \nsits anywhere ahead of A and C never sits \nanywhere ahead of B. In how many different \nways can this be done?",
+    "options": {
+      "A": "60",
+      "B": "72",
+      "C": "120",
+      "D": "None of the above \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 83,
+    "question_text": "For which one of the following items, is \nTirupur well-known as a huge exporter to \nmany parts of the world?",
+    "options": {
+      "A": "Gems and Jewellery",
+      "B": "Leather goods",
+      "C": "Knitted garments",
+      "D": "Handcrafts \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 84,
+    "question_text": "Which pairs is correctly matched? Project \nCompany",
+    "options": {
+      "A": "Integrated Steel Plant at Jaipur (Orissa) \nSteel Authority",
+      "B": "Power Plant at Jamnagar (Gujarat) Essar \nPower",
+      "C": "Nabi Nagar Power Plant (Bihar) Indian \nRailways",
+      "D": "Kayamkulom Power Plant (Kerala) \nNational Thermal Power Corporation \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 85,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 86,
+    "question_text": "Whose autobiography is the book “My \nmusic. My Life”?",
+    "options": {
+      "A": "Pandit Shiv Kumar Sharma",
+      "B": "Ustad Amjad Ali Khan",
+      "C": "Pandit Ravi Shankar",
+      "D": "Ustad Zakir Hussain \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 87,
+    "question_text": "Where do the Sahariya Tribals, who were \nrecently in the news, live?",
+    "options": {
+      "A": "Andhra Pradesh",
+      "B": "Assam",
+      "C": "Rajasthan",
+      "D": "Orissa \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 88,
+    "question_text": "Which countries played in the Lawn \nTennis Davis Cup Final in the year 2004?",
+    "options": {
+      "A": "Switzerland and United States of America",
+      "B": "Spain and United States of America",
+      "C": "Australia and Argentina",
+      "D": "Sweden and Belgium \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 89,
+    "question_text": "Which one of the following is the correct \nchronological order of the battles fought in \nIndia in the 18th Century?",
+    "options": {
+      "A": "Battle of Wandiwash-Battle of Buzar-Battle \nof Ambur-Battle of Plassey",
+      "B": "Battle of Ambur-Battle of Plassey- Battle of \nWandiwash-Battle of Buxar",
+      "C": "Battle of Wandiwash-Battle of \nPlassey-Battle of Ambur-Battle of Buxar",
+      "D": "Battle of Ambur-Battle of Buxar- Battle of \nWandiwash-Battle of Plassey \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 90,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 91,
+    "question_text": "Consider the following statements: The \nGovernment of India Act, 1935 provided for",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 92,
+    "question_text": "Who among the following was not a \ncontemporary of the other three?",
+    "options": {
+      "A": "Bimbsara",
+      "B": "Gautama Buddha",
+      "C": "Milinda",
+      "D": "Prasenjit \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 93,
+    "question_text": "Pneumoconiosis afflicts the workers who \nworks mainly in:",
+    "options": {
+      "A": "Tanneries",
+      "B": "Coal mining industry",
+      "C": "Distilleries",
+      "D": "Glass industry \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 94,
+    "question_text": "Which one of the following is the \nlandmark performance of Dr. V. Mohan \nReddy, an Indian born Doctor working in USA, \nduring February, 2003?",
+    "options": {
+      "A": "Research on human stem cell which is \nlikely to revolutionise treatment of deadly \ndisease like cancer."
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 95,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 96,
+    "question_text": "What is the order of magnitude of electric \nresistance of the human body (dry)?",
+    "options": {
+      "A": "102 ohms",
+      "B": "104 ohms",
+      "C": "106 ohms",
+      "D": "108 ohms \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 97,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 98,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 99,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 100,
+    "question_text": "Who among the following is the \npresident of the FICCI?",
+    "options": {
+      "A": "Sunil Mittal",
+      "B": "Brijmohan Lal Munal",
+      "C": "Onkar S. Kunwar",
+      "D": "Vivek Burman \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 101,
+    "question_text": "Which party was founded by Subhash \nChandra Bose in the year 1939 after he broke \naway from the Congress?",
+    "options": {
+      "A": "Indian Freedom Party",
+      "B": "Azad Hind Fauj",
+      "C": "Revolutionary",
+      "D": "Forward Block \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 102,
+    "question_text": "Match List-I (Distinguished Person) with \nList-II (Area of Work) and select the correct \nanswer using the code given below the list: \nList I  \n \nList II",
+    "options": {
+      "A": "B. V. Rao"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 103,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 104,
+    "question_text": "Match List-I (Distinguished Person) with \nList-II (Achievement/Known as) and select the \ncorrect answer using the code given below \nthe list: \nList I  \n \nList II",
+    "options": {
+      "A": "Guenter Grass"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 105,
+    "question_text": "Which one of the following countries \ndoes not have border with Lithuania?",
+    "options": {
+      "A": "Poland",
+      "B": "Ukraine",
+      "C": "Belarus",
+      "D": "Latvia \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 106,
+    "question_text": "Where are the Balearic Islands located?",
+    "options": {
+      "A": "Mediterranean Sea",
+      "B": "Black Sea",
+      "C": "Baltic Sea",
+      "D": "North Sea \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 107,
+    "question_text": "Which one of the following is the correct \nsequence of the given town of Pakistan while \nmoving from the North towards the South?",
+    "options": {
+      "A": "Islamabad-Gujranwala-Peshawar-Multan",
+      "B": "Peshawar-Gujranwala-Multan-Islamabad",
+      "C": "Peshawar-Islamabad-Gujranwala-Multan",
+      "D": "Islamabad-Multan-Peshawar-Gujranwala \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 108,
+    "question_text": "Which pairs is correctly matched?",
+    "options": {
+      "A": "Bahamas Nassau",
+      "B": "Costa Rica San Jose",
+      "C": "Nicaragua Belmopan",
+      "D": "Dominican Republic Santo Domingo \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 109,
+    "question_text": "Consider the following \nsites/monuments:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 110,
+    "question_text": "Which one of the following airports in \nIndia is the first to be owned by public limited \ncompany?",
+    "options": {
+      "A": "Dambolin Airport, Goa",
+      "B": "Cochin Airport",
+      "C": "Hyderabad Airport",
+      "D": "Bangalore Airport \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 111,
+    "question_text": "Which one of the following was probed \nby the Liberhan Commission?",
+    "options": {
+      "A": "Test Cricket match fixing",
+      "B": "Best Bakery Case",
+      "C": "Tehelka Tapes Case",
+      "D": "Demolition of the disputed structure at \nAyodhya \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 112,
+    "question_text": "Which one of the following is the correct \nstatement?",
+    "options": {
+      "A": "The modern Kochi was a Dutch colony till \nIndia’s independence.",
+      "B": "The Dutch defeated the Portuguese and \nbuilt Fort Williams in the modern Kochi.",
+      "C": "The modern Kochi was first a Dutch colony \nbefore the Portuguese took over from them.",
+      "D": "The modern Kochi never became a part of \nthe British colony. \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 113,
+    "question_text": "Match List-I (Person) with List-II \n(Organisation) and select the correct answer \nusing the code given below the list: \nList I List II",
+    "options": {
+      "A": "2 3 5 1",
+      "B": "4 1 2 3",
+      "C": "2 1 5 3",
+      "D": "4 3 2 1 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 114,
+    "question_text": "Which one of the following statements is \nnot correct?",
+    "options": {
+      "A": "Rourkela Steel Plant, the first; integrated \nsteel plant in the public sector of India was \nset up with the Soviet Union collaboration.",
+      "B": "Salem Steel Plant is a premier producer of \nstainless steel in India.",
+      "C": "Maharashtra Eletrosmelt Ltd is a subsidiary \nof the Steel Authority of India Ltd.",
+      "D": "Visakhapatnam Steel Plant is a unit of the \nRashtriya Ispat Nigam Ltd. \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 115,
+    "question_text": "Which one of the following companies \nhas started a rural marketing network called \n‘e­chaupals’?",
+    "options": {
+      "A": "ITC",
+      "B": "Dabur",
+      "C": "Proctor & Gamble",
+      "D": "Hindustan Lever \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 116,
+    "question_text": "For which one of the following, is Satara \nwell-known?",
+    "options": {
+      "A": "Thermal power plant",
+      "B": "Wind energy plant"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 117,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 118,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 119,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 120,
+    "question_text": "According to the Census 2001, which one \nof the following Indian States has the \nmaximum population in India after Uttar \nPradesh?",
+    "options": {
+      "A": "West Bengal",
+      "B": "Maharashtra",
+      "C": "Bihar",
+      "D": "Tamil Nadu \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 121,
+    "question_text": "Itaipu Dam built on the River Parana is \none of the largest dams in the world. Which of \nthe following two countries have this as a \njoint project?",
+    "options": {
+      "A": "Brazil and Peru",
+      "B": "Paraguay and Ecuador",
+      "C": "Brazil and Paraguay",
+      "D": "Colombia and Paraguay  \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 122,
+    "question_text": "Consider the following statement:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 123,
+    "question_text": "Which one of the following cities is not a \nformer capital of the given country (country \ngiven in the brackets)?",
+    "options": {
+      "A": "Karachi (Pakistan)",
+      "B": "Auckland (New Zealand)",
+      "C": "Kyoto (Japan)",
+      "D": "Brisbane (Australia) \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 124,
+    "question_text": "Consider the following statements: \n1) Total land area of earth is approximately \n1475 lakh square kilometres. \n2) Ratio of land area to water area of earth is \napproximately 1: 4. \n3) Maximum percentage of earth’s water is in \nthe Pacific Ocean. \nWhich of the statements given above is are \ncorrect?",
+    "options": {
+      "A": "1 and 3",
+      "B": "2 and 3",
+      "C": "1 only",
+      "D": "3 only \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 125,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 126,
+    "question_text": "Which one of the following pairs is not \ncorrectly matched?",
+    "options": {
+      "A": "Seikan Rail Tunnel: China",
+      "B": "Petronas Tower: Malaysia",
+      "C": "Apalachian Trail: United States of America",
+      "D": "Rogun Dam: Tajikistan \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 127,
+    "question_text": "Which one of the following is the correct \nsequence of the given Continents in the \ndecreasing order of their percentage of \nearth’s land?",
+    "options": {
+      "A": "North America-Africa-South \nAmerica-Europe",
+      "B": "Africa-North America-South \nAmerica-Europe",
+      "C": "North America-Africa-Europe-South \nAmerica",
+      "D": "Africa-North America-Europe-South \nAmerica \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 128,
+    "question_text": "Match items in the List-I (Country) with \nthose in the List-II (Name of Parliament) and \nselect the correct answer using the code \ngiven below the lists: \nList I  \n \nList II",
+    "options": {
+      "A": "4 1 2 3",
+      "B": "2 3 4 1",
+      "C": "4 3 2 1",
+      "D": "2 1 4 3 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 129,
+    "question_text": "For which one of the following countries, \nis Spanish not an official language?",
+    "options": {
+      "A": "Chile",
+      "B": "Colombia",
+      "C": "Republic of Congo",
+      "D": "Cuba \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 130,
+    "question_text": "Who among the following is not a \nrecipient of the Bharat Ratna Award?",
+    "options": {
+      "A": "Ustad Bismillah Khan",
+      "B": "Satyajit Ray",
+      "C": "Lata Mangeshkar",
+      "D": "Raj Kapoor"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 131,
+    "question_text": "Match List-I (National Park/Wildlife \nSanctuary) with List-II (State) and select the \ncorrect answer using the code given below \nthe list: \nList I  \n \nList II",
+    "options": {
+      "A": "2 1 5 3",
+      "B": "4 3 2 1",
+      "C": "2 3 5 1",
+      "D": "4 1 2 3 \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 132,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 133,
+    "question_text": "Which one of the following is not an \nASEAN member?",
+    "options": {
+      "A": "Cambodia",
+      "B": "China",
+      "C": "Laos",
+      "D": "Philippines \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 134,
+    "question_text": "Recently, to which of the following \ncountries did India offer to build Buddha \nTemple?",
+    "options": {
+      "A": "China",
+      "B": "Myanmar",
+      "C": "Thailand",
+      "D": "Vietnam \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 135,
+    "question_text": "Who among the following was a \nproponent of Fabianism as a movement?",
+    "options": {
+      "A": "Annie Beasant",
+      "B": "A. O. Hume",
+      "C": "Michael Madhusudan Dutt",
+      "D": "R. Palme Dutt \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 136,
+    "question_text": "What was Komagata Maru?",
+    "options": {
+      "A": "A political party based in Taiwan",
+      "B": "Peasant communist leader of China",
+      "C": "A naval ship on voyage to Canada",
+      "D": "A Chinese village where Mao Tse Tung \nbegan his long march \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 137,
+    "question_text": "Where were the Ghadar revolutionaries, \nwho became active during the outbreak of \nthe World War I based?",
+    "options": {
+      "A": "Central America",
+      "B": "North America",
+      "C": "West America",
+      "D": "South America \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 138,
+    "question_text": "Consider the following statements: On \nthe eve of launch of Quit India Movement, \nMahatma Gandhi",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 139,
+    "question_text": "In which one of the following provinces \nwas a Congress ministry not formed under \nthe Act of 1935?",
+    "options": {
+      "A": "Bihar",
+      "B": "Madras",
+      "C": "Orissa",
+      "D": "Punjab \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 140,
+    "question_text": "At which Congress Session was the \nWorking Committee authorized to launch a \nprogramme of Civil Disobedience?",
+    "options": {
+      "A": "Bombay",
+      "B": "Lahore",
+      "C": "Lucknow",
+      "D": "Tripuri \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 141,
+    "question_text": "In October 1920, who of the following \nheaded a group of Indians gathered at \nTashkent to set up a Communist Party of \nIndia?",
+    "options": {
+      "A": "H. K. Sarkar",
+      "B": "P. C. Joshi",
+      "C": "M.C. Chagla",
+      "D": "M. N. Roy \nAns: d)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 142,
+    "question_text": "Who among the following drafted the \nresolution of fundament rights for the \nKarachi Session of Congress in 1931?",
+    "options": {
+      "A": "Dr. B. R. Ambedkar",
+      "B": "Pandit Jawaharlal Nehru",
+      "C": "Dr. Rajendra Prasad",
+      "D": "Sardar Vallabhbhai Patel \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 143,
+    "question_text": "Who among the following was not \nassociated with the formation of U.P. Kisan \nSabha in February 1918?",
+    "options": {
+      "A": "Indra Narain Dwivedi",
+      "B": "Gauri Shankar Misra",
+      "C": "Jawaharlal Nehru",
+      "D": "Madan Mohan Malviya \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 144,
+    "question_text": "Which pairs are correctly matched? \nMovement/Satyagraha Person Actively \nAssociated with",
+    "options": {
+      "A": "1 and 2",
+      "B": "2 and 3",
+      "C": "1 and 3",
+      "D": "1, 2 and 3 \nAns: c)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 145,
+    "question_text": "Which one of the following places did \nKunwar Singh, a prominent leader of the \nRevolt of 1857 belong to?",
+    "options": {
+      "A": "Bihar",
+      "B": "Madhya Pradesh",
+      "C": "Rajasthan",
+      "D": "Uttar Pradesh \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 146,
+    "question_text": "Which one of the following territories \nwas not affected by the Revolt of 1857?",
+    "options": {
+      "A": "Jhansi",
+      "B": "Chittor",
+      "C": "Jagdishpur",
+      "D": "Lucknow \nAns: b)"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 147,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 148,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 149,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2005,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 150,
+    "question_text": "Who among the following invented \nLasers?",
+    "options": {
+      "A": "Theodore Maiman",
+      "B": "Denis Papin",
+      "C": "William Morton",
+      "D": "Francis Cricks  \nAns: a)"
+    },
+    "official_answer": "",
+    "topics": []
+  }
+]

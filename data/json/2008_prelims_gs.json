@@ -1,0 +1,1349 @@
+[
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 2,
+    "question_text": "What is the number of terms in the series 117, 120, 123, 126, ..., 333?",
+    "options": {
+      "A": "72",
+      "B": "73",
+      "C": "76",
+      "D": "79"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 3,
+    "question_text": "In how many different ways can four books A, B, C and D be arranged one above another in a vertical order such that the books A and B are never in continuous position?",
+    "options": {
+      "A": "9",
+      "B": "12",
+      "C": "14",
+      "D": "18"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 4,
+    "question_text": "Carpenter A can make a chair in 6 hours, carpenter B in 7 hours and carpenter C in 8 hours. If each carpenter works for 8 hours per day, how many chairs will be made in 21 days?",
+    "options": {
+      "A": "Rs 802.50",
+      "B": "Rs 811.25",
+      "C": "Rs 862.50",
+      "D": "Rs 875"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 6,
+    "question_text": "A schoolteacher has to select the maximum possible number of different groups of 3 students out of a total of 6 students. In how many groups any particular student will be included?",
+    "options": {
+      "A": "6",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 7,
+    "question_text": "In an examination, 70% of the students passed in the Paper I, and 60% of the students passed in the Paper II. 15% of the students failed in both the papers while 270 students passed in both the papers. What is the total number of students?",
+    "options": {
+      "A": "A medical test for detecting cancer",
+      "B": "A test for testing the use of drugs to improve performance by athletes",
+      "C": "A chemical used for the development of food-packaging materials",
+      "D": "A special type of alloy steel"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 9,
+    "question_text": "Which of the following pairs about India's economic indicator and agricultural production (all in rounded figures) are correctly matched?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 1,
+    "question_text": "GDP per capita (current prices) : Rs 37,000",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 11,
+    "question_text": "In August 2006, the Government of India notified the Rural Electrification Policy. This policy aims at provision of access to all households by which year?",
+    "options": {
+      "A": "2008",
+      "B": "2009",
+      "C": "2010",
+      "D": "2012"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 12,
+    "question_text": "As per India's National Population Policy, 2000, by which one of the following years is it our long-term objective to achieve population stabilization?",
+    "options": {
+      "A": "Ministry of Agriculture",
+      "B": "Ministry of Science and Technology",
+      "C": "Ministry of New and Renewable Energy",
+      "D": "Ministry of Rural Development"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 14,
+    "question_text": "Consider the following statements with reference to Indira Gandhi National Old Age Pension Scheme (IGNOAPS):",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 16,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 17,
+    "question_text": "Recently, the manuscripts of which one of the following have been included in the UNESCO's Memory of World Register?",
+    "options": {
+      "A": "Abhidhamma Pitaka",
+      "B": "Mahabharata"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 19,
+    "question_text": "From which one of the following did India buy the Barak anti-missile defence systems?",
+    "options": {
+      "A": "Israel",
+      "B": "France",
+      "C": "Russia",
+      "D": "USA"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 20,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 22,
+    "question_text": "Which one of the following is not essentially a species of the Himalayan vegetation?",
+    "options": {
+      "A": "Juniper",
+      "B": "Mahogany",
+      "C": "Silver fir",
+      "D": "Spruce"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 23,
+    "question_text": "Which of the following hills are found where the Eastern Ghats and the Western Ghats meet?",
+    "options": {
+      "A": "Anaimalai Hills",
+      "B": "Cardamom Hills",
+      "C": "Nilgiri Hills",
+      "D": "Shevoroy Hills"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 25,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 26,
+    "question_text": "Which one amongst the following has the largest livestock population in the world?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 28,
+    "question_text": "In which one of the following kinds of organisms is the phenomenon found wherein the female kills the male after copulation?",
+    "options": {
+      "A": "Dragonfly",
+      "B": "Honeybee",
+      "C": "Spider",
+      "D": "Pit viper"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 29,
+    "question_text": "For which one of the following snakes is the diet mainly composed of other snakes?",
+    "options": {
+      "A": "Krait",
+      "B": "Russell's viper",
+      "C": "Rattlesnake",
+      "D": "King cobra"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 30,
+    "question_text": "Which one of the following is an insectivorous plant?",
+    "options": {
+      "A": "French Open—US Open—Wimbledon",
+      "B": "French Open—Wimbledon—US Open",
+      "C": "Wimbledon—US Open—French Open",
+      "D": "Wimbledon—French Open—US Open"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 32,
+    "question_text": "In which one of the following is Malta located?",
+    "options": {
+      "A": "Baltic Sea",
+      "B": "Mediterranean Sea",
+      "C": "Black Sea",
+      "D": "North Sea"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 33,
+    "question_text": "ISRO successfully conducted a rocket test using cryogenic engines in the year 2007. Where is the test-stand used for the purpose, located?",
+    "options": {
+      "A": "A B C D\n4 1 2 3",
+      "B": "A B C D\n2 3 4 1",
+      "C": "A B C D\n4 3 2 1",
+      "D": "A B C D\n2 1 4 3"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 35,
+    "question_text": "C. Rangarajan has been actively involved in the Pan-Asian Commission addressing to which one of the following issues?",
+    "options": {
+      "A": "Promotion of tourism in the Asian region",
+      "B": "Impact of HIV/AIDS in the Asian region",
+      "C": "Promotion of free trade in the Asian region",
+      "D": "Higher technical education in the universities in the Asian region"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 37,
+    "question_text": "Who among the following have held the office of the Vice-President of India?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 38,
+    "question_text": "Which was the Capital of Andhra State when it was made a separate State in the year 1953?",
+    "options": {
+      "A": "India has never participated in the Olympic Football Tournament",
+      "B": "India played only in the First Round",
+      "C": "India entered only up to the Quarter Finals",
+      "D": "India entered the Semi Finals"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 40,
+    "question_text": "In which one of the following States are Namchik-Namphuk Coalfields located?",
+    "options": {
+      "A": "Arunachal Pradesh",
+      "B": "Meghalaya",
+      "C": "Manipur",
+      "D": "Mizoram"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 41,
+    "question_text": "Norman Ernest Borlaug who is regarded as the father of the Green Revolution in India is from which country?",
+    "options": {
+      "A": "Turkey and Greece",
+      "B": "Serbs and Croats",
+      "C": "Israel, and Arab countries led by Egypt and Syria",
+      "D": "Iran and Iraq"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 43,
+    "question_text": "Consider the following statements about probiotic food:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 44,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 45,
+    "question_text": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I\n(Person)\n\nList-II\n(Position)",
+    "options": {
+      "A": "Nagender Singh"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 47,
+    "question_text": "Which of the following pairs is/are correctly matched?\n\nTheory/Law Associated Scientist",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 49,
+    "question_text": "On which one of the following rivers is the Tehri Hydropower Complex located?",
+    "options": {
+      "A": "Colombo",
+      "B": "Jakarta",
+      "C": "Manila",
+      "D": "Singapore"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 51,
+    "question_text": "Which of the following pairs are correctly matched?\n\nWaterfalls River",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 53,
+    "question_text": "Which of the following pairs in respect of current power generation in India is/are correctly matched?\n\n(Rounded Figure)",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 55,
+    "question_text": "Who among the following rejected the title of Knighthood and refused to accept a position in the Council of the Secretary of State for India?",
+    "options": {
+      "A": "Motilal Nehru",
+      "B": "M. G. Ranade",
+      "C": "G. K. Gokhale",
+      "D": "B. G. Tilak"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 56,
+    "question_text": "During the time of which Mughal Emperor did the English East India Company establish its first factory in India?",
+    "options": {
+      "A": "A technique in glass manufacture",
+      "B": "A term used in shipping industry",
+      "C": "A situation under the Game Theory",
+      "D": "Name of a supercomputer"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 58,
+    "question_text": "During the Indian Freedom Struggle, who of the following raised an army called 'Free Indian Legion'?",
+    "options": {
+      "A": "Lala Hardayal",
+      "B": "Rashbehari Bose",
+      "C": "Subhas Chandra Bose",
+      "D": "V. D. Savarkar"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 59,
+    "question_text": "Which one of the following suggested the reconstitution of the Viceroy's Executive Council in which all the portfolios including that of War Members were to be held by the Indian leaders?",
+    "options": {
+      "A": "An ace spying group trained by the Police in London",
+      "B": "A weed-killing chemical used by the US Military in the Vietnam War",
+      "C": "A technique used in the advanced railway safety procedure",
+      "D": "A special chemical used in making alloy steel"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 61,
+    "question_text": "Which of the following countries share borders with Moldova?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 63,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 65,
+    "question_text": "For India, China, the UK and the USA, which one of the following is the correct sequence of the median age of their populations?",
+    "options": {
+      "A": "China < India < UK < USA",
+      "B": "India < China < USA < UK",
+      "C": "China < India < USA < UK",
+      "D": "India < China < UK < USA"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 66,
+    "question_text": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I\n(Person)\n\nList-II\n(Area)",
+    "options": {
+      "A": "Sabyasachi Mukherjee"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 67,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 68,
+    "question_text": "Ebraham Alkazi is an eminent personality in which one of the following areas?",
+    "options": {
+      "A": "Heart surgery",
+      "B": "Civil aviation",
+      "C": "Theatre training",
+      "D": "Transport engineering"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 70,
+    "question_text": "Bimbavati Devi is a well-known dancer of which type of dance?",
+    "options": {
+      "A": "Manipuri",
+      "B": "Bharat Natyam",
+      "C": "Kuchipudi",
+      "D": "Odissi"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 71,
+    "question_text": "How is Sarosh Zaiwalla well-known as?",
+    "options": {
+      "A": "Madhya Pradesh",
+      "B": "Uttar Pradesh",
+      "C": "Uttarakhand",
+      "D": "Rajasthan"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 73,
+    "question_text": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I\n(Author)\n\nList-II\n(Work)",
+    "options": {
+      "A": "Bankimchandra"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 75,
+    "question_text": "Who among the following used the phrase 'Un-British' to criticize the English colonial control of India?",
+    "options": {
+      "A": "Anandmohan Bose",
+      "B": "Badruddin Tyabji",
+      "C": "Dadabhai Naoroji",
+      "D": "Pherozeshah Mehta"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 76,
+    "question_text": "Among the Indian languages, which one is spoken maximum in the world after Hindi?",
+    "options": {
+      "A": "Heinrich Hertz",
+      "B": "H. C. Urey",
+      "C": "G. Mendel",
+      "D": "Joseph Priestley"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 78,
+    "question_text": "Kim Dae-jung won the Nobel Prize for Peace. He is from which one of the following countries?",
+    "options": {
+      "A": "Vietnam",
+      "B": "Cambodia",
+      "C": "South Korea",
+      "D": "Japan"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 79,
+    "question_text": "Ogaden region has been a source of conflict between which countries?",
+    "options": {
+      "A": "Bhavnagar",
+      "B": "Mount Abu",
+      "C": "Nasik",
+      "D": "Ujjain"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 81,
+    "question_text": "Which one of the following countries won the Euro Football Tournament, 2004 held in Portugal?",
+    "options": {
+      "A": "Italy",
+      "B": "France",
+      "C": "Greece",
+      "D": "Portugal"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 82,
+    "question_text": "In order of their distances from the Sun, which of the following planets lie between Mars and Uranus?",
+    "options": {
+      "A": "Chile",
+      "B": "Argentina",
+      "C": "Colombia",
+      "D": "Venezuela"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 84,
+    "question_text": "Who was the Viceroy of India when the Rowlatt Act was passed?",
+    "options": {
+      "A": "Lord Irwin",
+      "B": "Lord Reading",
+      "C": "Lord Chelmsford",
+      "D": "Lord Wavell"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 85,
+    "question_text": "In the year 2007, an earthquake led to massive radioactive water leakage in the largest nuclear plant in the world. In which country did it occur?",
+    "options": {
+      "A": "Germany",
+      "B": "Canada",
+      "C": "Japan",
+      "D": "USA"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 87,
+    "question_text": "Which one of the following is a spacecraft?",
+    "options": {
+      "A": "Apophis",
+      "B": "Cassini",
+      "C": "Spitzer",
+      "D": "TechSar"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 88,
+    "question_text": "In which one of the following locations is the International Thermonuclear Experimental Reactor (ITER) project to be built?",
+    "options": {
+      "A": "To study the possibility of life on Mars",
+      "B": "To study the satellites of Saturn",
+      "C": "To study the colourful display of high latitude skies",
+      "D": "To build a space laboratory to study the stellar explosions"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 90,
+    "question_text": "Out of all the Biosphere Reserves in India, four have been recognized on the World Network by UNESCO. Which one of the following is not one of them?",
+    "options": {
+      "A": "Gulf of Mannar",
+      "B": "Kanchenjunga",
+      "C": "Nanda Devi",
+      "D": "Sunderbans"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 91,
+    "question_text": "Which two countries follow China and India in the decreasing order of their populations?",
+    "options": {
+      "A": "Himachal Pradesh",
+      "B": "Bihar",
+      "C": "Orissa",
+      "D": "Uttar Pradesh"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 93,
+    "question_text": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I (Organization) List-II (Associated Convention/Person/Place/Headquarters)\n\nA. Amnesty International 1. Viskuli\nB. Commonwealth of Independent States (CIS) 2. Paris\nC. Danube Commission 3. Peter Benenson\nD. European Space Agency 4. Belgrade Convention\n\nCode:",
+    "options": {
+      "A": "A B C D\n4 2 1 3",
+      "B": "A B C D\n3 1 2 4",
+      "C": "A B C D\n3 2 1 4",
+      "D": "A B C D\n4 1 2 3"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 95,
+    "question_text": "Where was the World Summit on Sustainable Development (Rio + 10) held?",
+    "options": {
+      "A": "Davos",
+      "B": "Nova Scotia",
+      "C": "Johannesburg",
+      "D": "Shanghai"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 97,
+    "question_text": "Which of the following are among the million-plus cities in India on the basis of data of the Census, 2001?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 99,
+    "question_text": "Under which one of the following Constitution Amendment Acts, four languages were added to the languages under the Eighth Schedule of the Constitution of India, thereby raising their number to 22?",
+    "options": {
+      "A": "Constitution (Ninetieth Amendment) Act",
+      "B": "Constitution (Ninety-first Amendment) Act",
+      "C": "Constitution (Ninety-second Amendment) Act",
+      "D": "Constitution (Ninety-third Amendment) Act\nThe Constitution of India provides that"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 101,
+    "question_text": "Which of the following is/are included in the Directive Principles of State Policy?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 102,
+    "question_text": "How is the United Nations Monetary and Financial Conference wherein the agreements were signed to set up IBRD, GATT and IMF, commonly known?",
+    "options": {
+      "A": "Bandung Conference",
+      "B": "Bretton Woods Conference",
+      "C": "Versailles Conference",
+      "D": "Yalta Conference"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 103,
+    "question_text": "Where was the first desalination plant in India to produce one lakh litres freshwater per day based on low temperature thermal desalination principle commissioned?",
+    "options": {
+      "A": "Kavaratti",
+      "B": "Port Blair",
+      "C": "Mangalore",
+      "D": "Valsad"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 105,
+    "question_text": "With which one of the following is BRIT (Government of India) engaged?",
+    "options": {
+      "A": "$C > D > L > M$",
+      "B": "$M > L > D > C$",
+      "C": "$M > D > C > L$",
+      "D": "$L > C > D > M$"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 107,
+    "question_text": "Who among the following scientists shared the Nobel Prize in Physics with his son?",
+    "options": {
+      "A": "Max Planck",
+      "B": "Albert Einstein",
+      "C": "William Henry Bragg",
+      "D": "Enrico Fermi"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 108,
+    "question_text": "Who among the following translated the *Autobiography of Madam Curie* in Hindi?",
+    "options": {
+      "A": "Chandigarh",
+      "B": "Mizoram",
+      "C": "Puducherry",
+      "D": "Sikkim"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 110,
+    "question_text": "Consider the following statements in respect of a jet engine and a rocket:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 112,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 114,
+    "question_text": "Which one of the following is also called Stranger Gas?",
+    "options": {
+      "A": "Argon",
+      "B": "Neon",
+      "C": "Xenon",
+      "D": "Nitrous oxide"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 115,
+    "question_text": "Mixture of which one of the following pairs of gases is the cause of occurrence of most of the explosions in mines?",
+    "options": {
+      "A": "Lithium and mercury",
+      "B": "Lithium and osmium",
+      "C": "Aluminium and osmium",
+      "D": "Aluminium and mercury"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 117,
+    "question_text": "How much is one barrel of oil approximately equal to?",
+    "options": {
+      "A": "131 litres",
+      "B": "159 litres",
+      "C": "257 litres",
+      "D": "321 litres"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 118,
+    "question_text": "Who among the following Gandhian followers was a teacher by profession?",
+    "options": {
+      "A": "Al-Hilal",
+      "B": "Comrade",
+      "C": "The Indian Sociologist",
+      "D": "Zamindar"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 120,
+    "question_text": "Where was the First Session of the Indian National Congress held in December 1885?",
+    "options": {
+      "A": "Ahmadabad",
+      "B": "Bombay",
+      "C": "Calcutta",
+      "D": "Delhi"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 121,
+    "question_text": "Which of the following pairs is/are correctly matched?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 122,
+    "question_text": "What does S & P 500 relate to?",
+    "options": {
+      "A": "Supercomputer",
+      "B": "A new technique in e-business",
+      "C": "A new technique in bridge building",
+      "D": "An index of stocks of large companies"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 123,
+    "question_text": "Rajiv Gandhi National Flying Institute is being established in which State?",
+    "options": {
+      "A": "Sunil Gavaskar",
+      "B": "Mansur Ali Khan Pataudi",
+      "C": "Saurav Ganguly",
+      "D": "Mohammad Azharuddin"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 125,
+    "question_text": "Who among the following wrote the poem, Subh-e Azadi?",
+    "options": {
+      "A": "Sahir Ludhiyanvi",
+      "B": "Faiz Ahmed Faiz",
+      "C": "Muhammad Iqbal",
+      "D": "Maulana Abul Kalam Azad"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 126,
+    "question_text": "How can the height of a person who is six feet tall be expressed (approximately) in nanometres?",
+    "options": {
+      "A": "It will be greater than $R$",
+      "B": "It will be less than $R$",
+      "C": "It will be equal to $R$",
+      "D": "It shall depend on the material of the road"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 128,
+    "question_text": "With which one of the following rivers is the Omkareshwar Project associated?",
+    "options": {
+      "A": "Chambal",
+      "B": "Narmada",
+      "C": "Tapi",
+      "D": "Bhima"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 129,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 131,
+    "question_text": "'Hand-in-Hand 2007', a joint anti-terrorism military training was held by the officers of the Indian Army and officers of Army of which one of the following countries?",
+    "options": {
+      "A": "Both A and R are individually true and R is the correct explanation of A",
+      "B": "Both A and R are individually true but R is not the correct explanation of A",
+      "C": "A is true but R is false",
+      "D": "A is false but R is true\nIn human body, liver has an important role in fat digestion.\n\nReason (R) :\nLiver produces two important fat-digesting enzymes."
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 133,
+    "question_text": "Assertion",
+    "options": {
+      "A": ":\nIn the visible spectrum of light, red light is more energetic than green light.\n\nReason (R) :\nThe wavelength of red light is more than that of green light."
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 134,
+    "question_text": "Assertion",
+    "options": {
+      "A": ":\nRadio waves bend in a magnetic field.\n\nReason (R) :\nRadio waves are electromagnetic in nature."
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 135,
+    "question_text": "Assertion",
+    "options": {
+      "A": "Echidna",
+      "B": "Kangaroo",
+      "C": "Porcupine",
+      "D": "Whale"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 137,
+    "question_text": "The release of which one of the following into ponds and wells helps in controlling the mosquitoes?",
+    "options": {
+      "A": "Crab",
+      "B": "Dogfish",
+      "C": "Gambusia fish",
+      "D": "Snail"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 138,
+    "question_text": "Which Schedule of the Constitution of India contains special provisions for the administration and control of Scheduled Areas in several States?",
+    "options": {
+      "A": "Third",
+      "B": "Fifth",
+      "C": "Seventh",
+      "D": "Ninth"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 140,
+    "question_text": "For which one of the following reforms was a Commission set up under the Chairmanship of Veerappa Moily by the Government of India?",
+    "options": {
+      "A": "Police Reforms",
+      "B": "Tax Reforms",
+      "C": "Reforms in Technical Education",
+      "D": "Administrative Reforms"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 141,
+    "question_text": "Elizabeth Hawley is well-known for her writings relating to which one of the following?",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "9",
+      "D": "10"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 143,
+    "question_text": "Nobel Prize winning scientist James D. Watson is known for his work in which area?",
+    "options": {
+      "A": "Metallurgy",
+      "B": "Meteorology",
+      "C": "Environmental protection",
+      "D": "Genetics"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 144,
+    "question_text": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I\n(Board)\n\nList-II\n(Headquarters)\n\nA. Coffee Board 1. Bengaluru\nB. Rubber Board 2. Guntur\nC. Tea Board 3. Kottayam",
+    "options": {
+      "A": "A B C D\n2 4 3 1",
+      "B": "A B C D\n1 3 4 2",
+      "C": "A B C D\n2 3 4 1",
+      "D": "A B C D\n1 4 3 2"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 145,
+    "question_text": "Which one among the following has the maximum number of National Parks?",
+    "options": {
+      "A": "Andaman and Nicobar Islands",
+      "B": "Arunachal Pradesh",
+      "C": "Assam",
+      "D": "Meghalaya"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 146,
+    "question_text": "Among the following, which one is not an ape?",
+    "options": {
+      "A": "64",
+      "B": "81",
+      "C": "84",
+      "D": "108"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 148,
+    "question_text": "There are 6 different letters and 6 correspondingly addressed envelopes. If the letters are randomly put in the envelopes, what is the probability that exactly 5 letters go into the correctly addressed envelopes?",
+    "options": {
+      "A": "15",
+      "B": "18",
+      "C": "24",
+      "D": "30"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2008,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 150,
+    "question_text": "How many different triangles are there in the figure shown above?",
+    "options": {
+      "A": "28",
+      "B": "24",
+      "C": "20"
+    },
+    "official_answer": "",
+    "topics": []
+  }
+]

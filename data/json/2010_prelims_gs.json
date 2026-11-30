@@ -1,0 +1,1957 @@
+[
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 1,
+    "question_text": "A geographic area with an altitude of 400 metres has following characteristics:\n\n| Month | J | F | M | A | M | J | J | A | S | O | N | D |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Average maximum temp. $^\\circ\\text{C}$ | 31 | 31 | 31 | 31 | 30 | 30 | 29 | 28 | 29 | 29 | 30 | 31 |\n| Average minimum temp. $^\\circ\\text{C}$ | 21 | 21 | 21 | 21 | 21 | 21 | 20 | 20 | 20 | 20 | 20 | 20 |\n| Rainfall (mm) | 51 | 85 | 188 | 158 | 139 | 121 | 134 | 168 | 185 | 221 | 198 | 86 |\n\nIf this geographic area were to have a natural forest, which one of the following would it most likely be?",
+    "options": {
+      "A": "Moist temperate coniferous forest",
+      "B": "Montane subtropical forest",
+      "C": "Temperate forest",
+      "D": "Tropical rain forest"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 2,
+    "question_text": "If a potato is placed on a pure paper plate which is white and unprinted and put in a microwave oven, the potato heats up but the paper plate does not. This is because",
+    "options": {
+      "A": "Potato is mainly made up of starch whereas paper is mainly made up of cellulose",
+      "B": "Potato transmits microwaves whereas paper reflects microwaves",
+      "C": "Potato contains water whereas paper does not contain water",
+      "D": "Potato is a fresh organic material whereas paper is a dead organic material"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 3,
+    "question_text": "With reference to the Constitution of India, consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 4,
+    "question_text": "A new type of El Nino called El Nino Modoki appeared in the news. In this context, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 5,
+    "question_text": "Mon 863 is a variety of maize. It was in the news for the following reason",
+    "options": {
+      "A": "It is a genetically modified dwarf variety which is resistant to drought",
+      "B": "It is a genetically modified variety which is pest resistant",
+      "C": "It is a genetically modified variety with ten times higher protein content than regular maize crop",
+      "D": "It is a genetically modified variety used exclusively for bio-fuel production"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 6,
+    "question_text": "A cuboid has six sides of different colours. The red side is opposite to black. The blue side is adjacent to white. The brown side is adjacent to blue. The red side is face down. Which one of the following would be the opposite to brown?",
+    "options": {
+      "A": "Red",
+      "B": "Black",
+      "C": "White",
+      "D": "Blue"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 7,
+    "question_text": "Consider the following statements:\n\nThe satellite Oceansat-2 launched by India helps in",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 8,
+    "question_text": "Genetically modified \"golden rice\" has been engineered to meet human nutritional requirements. Which one of the following statements best qualifies golden rice?",
+    "options": {
+      "A": "The grains have been fortified with genes to provide three times higher grain yield per acre than other high yielding varieties",
+      "B": "Its grains contain pro-vitamin A which upon ingestion is converted to vitamin A in the human body",
+      "C": "Its modified genes cause the synthesis of all the nine essential amino acids",
+      "D": "Its modified genes cause the fortification of its grains with vitamin D."
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 9,
+    "question_text": "In a tournament 14 teams play league matches. If each team plays against every other team once only then how many matches are played?",
+    "options": {
+      "A": "105",
+      "B": "91",
+      "C": "85",
+      "D": "78"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 10,
+    "question_text": "Consider the following statements:\n\nThe Supreme Court of India tenders advice to the President of India on matters of law or fact",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 11,
+    "question_text": "Chlorination is a process used for water purification. The disinfecting action of chlorine is mainly due to",
+    "options": {
+      "A": "The formation of hydrochloric acid when chlorine is added to water",
+      "B": "The formation of hypochlorous acid when chlorine is added to water",
+      "C": "The formation of nascent oxygen when chlorine is added to water",
+      "D": "The formation of hydrogen when chlorine is added to water"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 12,
+    "question_text": "With reference to Lok Adalats, which of the following statements is correct?",
+    "options": {
+      "A": "Lok Adalats have the jurisdiction to settle the matters at pre-litigative stage and not those matters pending before any court",
+      "B": "Lok Adalats can deal with matters which are civil and not criminal in nature",
+      "C": "Every Lok Adalat consists of either serving or retired judicial officers only and not any other person",
+      "D": "None of the statements given above is correct"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 13,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 14,
+    "question_text": "Though coffee and tea both are cultivated on hill slopes, there is some difference between them regarding their cultivation. In this context, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 15,
+    "question_text": "In the context of the affairs of which of the following is the phrase \"Special Safeguard Mechanisms\" mentioned in the news frequently?",
+    "options": {
+      "A": "United Nations Environment Programme",
+      "B": "World Trade Organisation",
+      "C": "ASEAN-India Free Trade Agreement",
+      "D": "G-20 Summits"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 16,
+    "question_text": "Which of the following terms indicates a mechanism used by commercial banks for providing credit to the government?",
+    "options": {
+      "A": "Cash Credit Ratio",
+      "B": "Debt Service Obligation",
+      "C": "Liquidity Adjustment Facility",
+      "D": "Statutory Liquidity Ratio"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 17,
+    "question_text": "In order to comply with TRIPS Agreement, India enacted the Geographical Indications of Goods (Registration & Protection) Act, 1999. The difference/differences between a \"Trade Mark\" and a Geographical Indication is/are",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 18,
+    "question_text": "The SEZ Act, 2005 which came into effect in February 2006 has certain objectives. In this context, consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 19,
+    "question_text": "Which one of the following statements is an appropriate description of deflation?",
+    "options": {
+      "A": "It is a sudden fall in the value of a currency against other currencies",
+      "B": "It is a persistent recession in both the financial and real sectors of economy",
+      "C": "It is a persistent fall in the general price level of goods and services",
+      "D": "It is a fall in the rate of inflation over a period of time"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 20,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 21,
+    "question_text": "Widespread resistance of malarial parasite to drugs like chloroquine has prompted attempts to develop a malarial vaccine to combat malaria. Why is it difficult to develop an effective malaria vaccine?",
+    "options": {
+      "A": "Malaria is caused by several species of *Plasmodium*",
+      "B": "Man does not develop immunity to malaria during natural infection",
+      "C": "Vaccines can be developed only against bacteria",
+      "D": "Man is only an intermediate host and not the definitive host"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 22,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 23,
+    "question_text": "A pesticide which is a chlorinated hydrocarbon is sprayed on a food crop. The food chain is: Food crop – Rat – Snake – Hawk. In this food chain, the highest concentration of the pesticide would accumulate in which one of the following?",
+    "options": {
+      "A": "Food crop",
+      "B": "Rat",
+      "C": "Snake",
+      "D": "Hawk"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 24,
+    "question_text": "With reference to soil conservation, consider the following practices:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 25,
+    "question_text": "With reference to the Non-banking Financial Companies (NBFCs) in India, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 26,
+    "question_text": "Which one of the following was not stipulated in the Fiscal Responsibility and Budget Management Act, 2003?",
+    "options": {
+      "A": "Elimination of revenue deficit by the end of the fiscal year 2007-08",
+      "B": "Non-borrowing by the central government from Reserve Bank of India except under certain circumstances",
+      "C": "Elimination of primary deficit by the end of the fiscal year 2008-09",
+      "D": "Fixing government guarantees in any financial year as a percentage of GDP"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 27,
+    "question_text": "Two trains leave New Delhi at the same time. One travels north at 60 kmph and the other travels south at 40 kmph. After how many hours will the trains be 150 km apart?",
+    "options": {
+      "A": "$\\frac{3}{2}$",
+      "B": "$\\frac{4}{3}$",
+      "C": "$\\frac{3}{4}$",
+      "D": "$\\frac{15}{2}$"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 28,
+    "question_text": "A question paper had ten questions. Each question could only be answered as True (T) or False (F). Each candidate answered all the questions. Yet, no two candidates wrote the answers in an identical sequence. How many different sequences of answers are possible?",
+    "options": {
+      "A": "20",
+      "B": "40",
+      "C": "512",
+      "D": "1024"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 29,
+    "question_text": "In the parlance of financial investments, the term 'bear' denotes",
+    "options": {
+      "A": "An investor who feels that the price of a particular security is going to fall",
+      "B": "An investor who expects the price of particular shares to rise",
+      "C": "A shareholder or a bondholder who has an interest in a company, financial or otherwise",
+      "D": "Any lender whether by making a loan or buying a bond"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 30,
+    "question_text": "A great deal of Foreign Direct Investment (FDI) to India comes from Mauritius than from many major and mature economies like UK and France. Why?",
+    "options": {
+      "A": "India has preference for certain countries as regards receiving FDI",
+      "B": "India has double taxation avoidance agreement with Mauritius",
+      "C": "Most citizens of Mauritius have ethnic identity with India and so they feel secure to invest in India",
+      "D": "Impending dangers of global climatic change prompt Mauritius to make huge investments in India"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 31,
+    "question_text": "Six books A, B, C, D, E and F are placed side by side. B, C and E have blue cover and the other books have red cover. Only D and F are new books and the rest are old. A, C and D are law reports and others are Gazetteers. What book is a new law report with a red colour?",
+    "options": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 32,
+    "question_text": "Following are the characteristics of an area in India:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 33,
+    "question_text": "Running at a speed of 60 km per hour, a train passed through a 1.5 km long tunnel in two minutes. What is the length of the train?",
+    "options": {
+      "A": "250 m",
+      "B": "500 m",
+      "C": "1000 m",
+      "D": "1500 m"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 34,
+    "question_text": "India-based Neutrino Observatory is included by the Planning Commission as a mega science project under the 11th Five-Year Plan. In this context, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 35,
+    "question_text": "The \"Instrument of Instructions\" contained in the Government of India Act 1935 have been incorporated in the Constitution of India in the year 1950 as",
+    "options": {
+      "A": "Fundamental Rights",
+      "B": "Directive Principles of State Policy",
+      "C": "Extent of executive power of State",
+      "D": "Conduct of business of the Government of India"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 36,
+    "question_text": "Hydrogen fuel cell vehicles produce one of the following as \"exhaust\"",
+    "options": {
+      "A": "$NH_3$",
+      "B": "$CH_4$",
+      "C": "$H_2O$",
+      "D": "$H_2O_2$"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 37,
+    "question_text": "Recently, LASIK (Laser Assisted In Situ Keratomileusis) procedure is being made popular for vision correction. Which one of the following statements in this context is not correct?",
+    "options": {
+      "A": "LASIK procedure is used to correct refractive errors of the eye",
+      "B": "It is a procedure that permanently changes the shapes of the cornea",
+      "C": "It reduces a person's dependence on glasses or contact lenses",
+      "D": "It is a procedure that can be done on the person of any age"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 38,
+    "question_text": "Consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 39,
+    "question_text": "Six persons M, N, O, P, Q and R are sitting in two rows, three in each. Q is not at the end of any row. P is second to the left of R. O is the neighbour of Q and is sitting diagonally opposite to P. N is the neighbour of R. On the basis of above information, who is facing N?",
+    "options": {
+      "A": "R",
+      "B": "Q",
+      "C": "P",
+      "D": "M"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 40,
+    "question_text": "A person X has four notes of Rupee 1, 2, 5 and 10 denomination. The number of different sums of money she can form from them is",
+    "options": {
+      "A": "16",
+      "B": "15",
+      "C": "12",
+      "D": "8"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 41,
+    "question_text": "Consider the following countries:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 42,
+    "question_text": "Which one of the following is not related to United Nations?",
+    "options": {
+      "A": "Multilateral Investment Guarantee Agency",
+      "B": "International Finance Corporation",
+      "C": "International Centre for Settlement of Investment Disputes",
+      "D": "Bank for International Settlements"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 43,
+    "question_text": "In the context of Indian economy, consider the following pairs:\n\nTerm Most appropriate description",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 44,
+    "question_text": "With reference to BRIC countries, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 45,
+    "question_text": "Which of the following is/are treated as artificial currency?",
+    "options": {
+      "A": "ADR",
+      "B": "GDR",
+      "C": "SDR",
+      "D": "Both ADR and SDR"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 46,
+    "question_text": "Stiglitz Commission established by the President of the United Nations General Assembly was in the international news. The commission was supposed to deal with",
+    "options": {
+      "A": "The challenges posed by the impending global climate change and prepare a road map",
+      "B": "The workings of the global financial systems and to explore ways and means to secure a more sustainable global order",
+      "C": "Global terrorism and prepare a global action plan for the mitigation of terrorism",
+      "D": "Expansion of the United Nations Security Council in the present global scenario"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 47,
+    "question_text": "With reference to the mineral resources of India, consider the following pairs:\n\n| Mineral | 90% Natural sources in |\n| :--- | :--- |\n| 1. Copper | Jharkhand |\n| 2. Nickel | Orissa |\n| 3. Tungsten | Kerala |\n\nWhich of the pairs given above is/are correctly matched?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 48,
+    "question_text": "As regards the use of international food safety standards as reference point for the dispute settlements, which one of the following does WTO collaborate with?",
+    "options": {
+      "A": "Codex Alimentarius Commission",
+      "B": "International Federation of Standards Users",
+      "C": "International Organization for Standardization",
+      "D": "World Standards Cooperation"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 49,
+    "question_text": "An objective of the National Food Security Mission is to increase the production of certain crops through area expansion and productivity enhancement in a sustainable manner in the identified districts of the country. What are those crops?",
+    "options": {
+      "A": "Rice and wheat only",
+      "B": "Rice, wheat and pulses only",
+      "C": "Rice, wheat, pulses and oil seeds only",
+      "D": "Rice, wheat, pulses, oil seeds and vegetables"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 50,
+    "question_text": "In India, the interest rate on savings accounts in all the nationalized commercial banks is fixed by",
+    "options": {
+      "A": "Union Ministry of Finance",
+      "B": "Union Finance Commission",
+      "C": "Indian Banks' Association",
+      "D": "None of the above"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 51,
+    "question_text": "With reference to Simon Commission's recommendations, which one of the following statements is correct?",
+    "options": {
+      "A": "It recommended the replacement of diarchy with responsible government in the provinces",
+      "B": "It proposed the setting up of interprovincial council under the Home Department",
+      "C": "It suggested the abolition of bicameral legislature at the Centre",
+      "D": "It recommended the creation of Indian Police Service with a provision for increased pay and allowances for British recruits as compared to Indian recruits"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 52,
+    "question_text": "Four resolutions were passed at the famous Calcutta session of Indian National Congress in 1906. The question of either retention OR of rejection of these four resolutions became the cause of a split in Congress at the next Congress session held in Surat in 1907. Which one of the following was not one of those resolutions?",
+    "options": {
+      "A": "Annulment of partition of Bengal",
+      "B": "Boycott",
+      "C": "National education",
+      "D": "Swadeshi"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 53,
+    "question_text": "Two numbers X and Y are respectively 20% and 28% less than a third number Z. By what percentage is the number Y less than the number X?",
+    "options": {
+      "A": "8%",
+      "B": "9%",
+      "C": "10%",
+      "D": "12%"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 54,
+    "question_text": "After Quit India Movement, C. Rajagopalachari issued a pamphlet entitled \"The Way Out\". Which one of the following was a proposal in this pamphlet?",
+    "options": {
+      "A": "The establishment of a \"War Advisory Council\" composed of representatives of British India and the Indian States",
+      "B": "Reconstitution of the Central Executive Council in such a way that all its members, except the Governor General and the Commander-in-Chief should be Indian leaders",
+      "C": "Fresh elections to the Central and Provincial Legislatures to be held at the end of 1945 and the Constitution making body to be convened as soon as possible",
+      "D": "A solution for the constitutional deadlock"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 55,
+    "question_text": "There are only two known examples of cave paintings of the Gupta period in ancient India. One of these is paintings of Ajanta caves. Where is the other surviving example of Gupta paintings?",
+    "options": {
+      "A": "Bagh caves",
+      "B": "Ellora caves",
+      "C": "Lomas Rishi cave",
+      "D": "Nasik caves"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 56,
+    "question_text": "The United Nations Framework Convention on Climate Change (UNFCCC) is an international treaty drawn at",
+    "options": {
+      "A": "United Nations Conference on the Human Environment, Stockholm, 1972",
+      "B": "UN Conference on Environment and Development, Rio de Janeiro, 1992",
+      "C": "World Summit on Sustainable Development, Johannesburg, 2002",
+      "D": "UN Climate Change Conference, Copenhagen, 2009"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 57,
+    "question_text": "Which bacterial strain, developed from natural isolates by genetic manipulations, can be used for treating oil spills?",
+    "options": {
+      "A": "Agrobacterium",
+      "B": "Clostridium",
+      "C": "Nitrosomonas",
+      "D": "Pseudomonas"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 58,
+    "question_text": "Which feature of some species of blue-green algae helps promote them as bio-fertilizers?",
+    "options": {
+      "A": "They convert atmospheric methane into ammonia which the crop plants can absorb readily",
+      "B": "They induce the crop plants to produce the enzymes which help convert atmospheric nitrogen to nitrates",
+      "C": "They have the mechanism to convert atmospheric nitrogen into a form that the crop plants can absorb readily",
+      "D": "They induce the roots of the crop plants to absorb the soil nitrates in larger quantities"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 59,
+    "question_text": "India is a party to the Ramsar Convention and has declared many areas as Ramsar Sites. Which of the following statements best describes as to how we should maintain these sites in the context of this Convention?",
+    "options": {
+      "A": "Keep all the sites completely inaccessible to man so that they will not be exploited",
+      "B": "Conserve all the sites through ecosystem approach and permit tourism and recreation only",
+      "C": "Conserve all the sites through ecosystem approach for a period without any exploitation, with specific criteria and specific period for each site, and then allow sustainable use of them by future generations",
+      "D": "Conserve all the sites through ecosystem approach and allow their simultaneous sustainable use"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 60,
+    "question_text": "Other than *Jatropha curcas*, why is *Pongamia pinnata* also considered a good option for the production of biodiesel in India?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 61,
+    "question_text": "Due to their extensive rice cultivation, some regions may be contributing to global warming. To what possible reason/reasons is this attributable?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 62,
+    "question_text": "Sustainable development is described as the development that meets the needs of the present without compromising the ability of future generations to meet their own needs. In this perspective, inherently the concept of sustainable development is intertwined with which of the following concepts?",
+    "options": {
+      "A": "Social justice and empowerment",
+      "B": "Inclusive Growth",
+      "C": "Globalization",
+      "D": "Carrying capacity"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 63,
+    "question_text": "Given below are the names of four energy crops. Which one of them can be cultivated for ethanol?",
+    "options": {
+      "A": "Jatropha",
+      "B": "Maize",
+      "C": "Pongamia",
+      "D": "Sunflower"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 64,
+    "question_text": "Consider the following pairs:\nProtected area Well-known for",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 65,
+    "question_text": "Some species of plants are insectivorous. Why?",
+    "options": {
+      "A": "Their growth in shady and dark places does not allow them to undertake sufficient photosynthesis and thus they depend on insects for nutrition",
+      "B": "They are adapted to grow in nitrogen deficient soils and thus depend on insects for sufficient nitrogenous nutrition",
+      "C": "They cannot synthesize certain vitamins themselves and depend on the insects digested by them",
+      "D": "They have remained in that particular stage of evolution as living fossils, a link between autotrophs and heterotrophs"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 66,
+    "question_text": "A person travelled a distance of 50 km in 8 hours. He covered a part of the distance on foot at the rate of 4 km per hour and a part on a bicycle at the rate of 10 km per hour. How much distance did he travel on foot?",
+    "options": {
+      "A": "10 km",
+      "B": "20 km",
+      "C": "30 km",
+      "D": "40 km"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 67,
+    "question_text": "In the context of governance, consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 68,
+    "question_text": "As per the UN-Habitat's Global Report on Human Settlements 2009, which one among the following regions has shown the fastest growth rate of urbanization in the last three decades?",
+    "options": {
+      "A": "Asia",
+      "B": "Europe",
+      "C": "Latin America and Caribbean",
+      "D": "North America"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 69,
+    "question_text": "In India, which type of forest among the following occupies the largest area?",
+    "options": {
+      "A": "Montane Wet Temperate Forest",
+      "B": "Sub-tropical Dry Evergreen Forest",
+      "C": "Tropical Moist Deciduous Forest",
+      "D": "Tropical Wet Evergreen Forest"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 70,
+    "question_text": "Inclusive growth as enunciated in the Eleventh Five Year Plan does not include one of the following:",
+    "options": {
+      "A": "Reduction of poverty",
+      "B": "Extension of employment opportunities",
+      "C": "Strengthening of capital market",
+      "D": "Reduction of gender inequality"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 71,
+    "question_text": "How many numbers from 0 to 999 are not divisible by either 5 or 7?",
+    "options": {
+      "A": "313",
+      "B": "341",
+      "C": "686",
+      "D": "786"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 72,
+    "question_text": "Tamil Nadu is a leading producer of mill-made cotton yarn in the country. What could be the reason?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 73,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 74,
+    "question_text": "Which one of the following reflects back more sunlight as compared to other three?",
+    "options": {
+      "A": "Sand desert",
+      "B": "Paddy crop land",
+      "C": "Land covered with fresh snow",
+      "D": "Prairie land"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 75,
+    "question_text": "Rivers that pass through Himachal Pradesh are",
+    "options": {
+      "A": "Beas and Chenab only",
+      "B": "Beas and Ravi only",
+      "C": "Chenab, Ravi and Satluj only",
+      "D": "Beas, Chenab, Ravi, Satluj and Yamuna"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 76,
+    "question_text": "Who of the following shall cause every recommendation made by the Finance Commission to be laid before each House of Parliament?",
+    "options": {
+      "A": "The President of India",
+      "B": "The Speaker of Lok Sabha",
+      "C": "The Prime Minister of India",
+      "D": "The Union Finance Minister"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 77,
+    "question_text": "Which one of the following is responsible for the preparation and presentation of Union Budget to the Parliament?",
+    "options": {
+      "A": "Department of Revenue",
+      "B": "Department of Economic Affairs",
+      "C": "Department of Financial Services",
+      "D": "Department of Expenditure"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 78,
+    "question_text": "In a group of five persons A, B, C, D and E, there is a professor, a doctor and lawyer. A and D are unmarried ladies, and do not work. Of the married couple in the Group, E is the husband. B is the brother of A and is neither a doctor nor a lawyer. Who is the professor?",
+    "options": {
+      "A": "B",
+      "B": "C",
+      "C": "A",
+      "D": "Cannot be determined with the available data"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 79,
+    "question_text": "Consider the following actions by the Government:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 80,
+    "question_text": "Half of the villagers of a certain village have their own houses. One-fifth of the villagers cultivate paddy. One-third of the villagers are literate. Four-fifth of the villagers are below twenty five. Then, which one of the following is certainly true?",
+    "options": {
+      "A": "All the villagers who have their own houses are literate",
+      "B": "Some villagers under twenty five are literate",
+      "C": "A quarter of the villagers who have their own houses cultivate paddy",
+      "D": "Half of the villagers who cultivate paddy are literate"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 81,
+    "question_text": "When the Reserve Bank of India announces an increase of the Cash Reserve Ratio, what does it mean?",
+    "options": {
+      "A": "The commercial banks will have less money to lend",
+      "B": "The Reserve Bank of India will have less money to lend",
+      "C": "The Union Government will have less money to lend",
+      "D": "The commercial banks will have more money to lend"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 82,
+    "question_text": "Who among the following Governor Generals created the Covenanted Civil Service of India which later came to be known as the Indian Civil Service?",
+    "options": {
+      "A": "Warren Hastings",
+      "B": "Wellesley",
+      "C": "Cornwallis",
+      "D": "William Bentinck"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 83,
+    "question_text": "What was the immediate cause for the launch of the Swadeshi movement?",
+    "options": {
+      "A": "The partition of Bengal done by Lord Curzon",
+      "B": "A sentence of 18 months rigorous imprisonment imposed on Lokmanya Tilak",
+      "C": "The arrest and deportation of Lala Lajpat Rai and Ajit Singh; and passing of the Punjab Colonization Bill",
+      "D": "Death sentence pronounced on the Chapekar brothers"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 84,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 85,
+    "question_text": "By a regulation in 1793, the District Collector was deprived of his judicial powers and made the collecting agent only. What was the reason for such regulation?",
+    "options": {
+      "A": "Lord Cornwallis felt that the District Collector's efficiency of revenue collection would enormously increase without the burden of other work",
+      "B": "Lord Cornwallis felt that Judicial power should compulsorily be in the hands of Europeans while Indians can be given the job of revenue collection in the districts",
+      "C": "Lord Cornwallis was alarmed at the extent of power concentrated in the District Collector and felt that such absolute power was undesirable in one person",
+      "D": "The judicial work demanded a deep knowledge of India and a good training in law and Lord Cornwallis felt that District Collector should be only a revenue collector"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 86,
+    "question_text": "With reference to India, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 87,
+    "question_text": "Each person's performance compared with all other persons is to be done to rank them subjectively. How many comparisons are needed in total, if there are 11 persons?",
+    "options": {
+      "A": "66",
+      "B": "55",
+      "C": "54",
+      "D": "45"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 88,
+    "question_text": "What is the principle by which a cooling system (Radiator) in a motor car works?",
+    "options": {
+      "A": "Conduction only",
+      "B": "Convection",
+      "C": "Radiation only",
+      "D": "Both conduction and radiation"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 89,
+    "question_text": "Which among the following do/does not belong/belongs to the GSM family of wireless technologies?",
+    "options": {
+      "A": "EDGE",
+      "B": "LTE",
+      "C": "DSL",
+      "D": "Both EDGE and LTE"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 90,
+    "question_text": "With reference to the treatment of cancerous tumours, a tool called cyberknife has been making the news. In this context, which one of the following statements is not correct?",
+    "options": {
+      "A": "It is a robotic image guided system",
+      "B": "It delivers an extremely precise dose of radiation",
+      "C": "It has the capability of achieving sub-millimetre accuracy",
+      "D": "It can map the spread of tumour in the body"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 91,
+    "question_text": "When you travel in certain parts of India, you will notice red soil. What is the main reason for this colour?",
+    "options": {
+      "A": "Abundance of magnesium",
+      "B": "Accumulated humus",
+      "C": "Presence of ferric oxides",
+      "D": "Abundance of phosphates"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 92,
+    "question_text": "Which one of the following is the appropriate reason for considering the Gondwana rocks as most important of rock systems of India?",
+    "options": {
+      "A": "More than 90% of limestone reserves of India are found in them",
+      "B": "More than 90% of India's coal reserves are found in them",
+      "C": "More than 90% of fertile black cotton soils are spread over them",
+      "D": "None of the reasons given above is appropriate in this context"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 93,
+    "question_text": "Which one of the following can one come across if one travels through the Strait of Malacca?",
+    "options": {
+      "A": "Bali",
+      "B": "Brunei",
+      "C": "Java",
+      "D": "Singapore"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 94,
+    "question_text": "With reference to the river Luni, which one of the following statements is correct?",
+    "options": {
+      "A": "It flows into Gulf of Khambhat",
+      "B": "It flows into Gulf of Kuchchh",
+      "C": "It flows into Pakistan and merges with a tributary of Indus",
+      "D": "It is lost in the marshy land of the Rann of Kuchchh"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 95,
+    "question_text": "Which one of the following pairs is not correctly matched?\n\n| Dam/Lake | River |\n| :--- | :--- |\n|",
+    "options": {
+      "A": "Govind Sagar | Satluj |\n|",
+      "B": "Kolleru Lake | Krishna |\n|",
+      "C": "Ukai Reservoir | Tapi |\n|",
+      "D": "Wular Lake | Jhelum |"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 96,
+    "question_text": "A geographic region has the following distinct characteristics:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 97,
+    "question_text": "With reference to the National Rehabilitation and Resettlement Policy, 2007, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 98,
+    "question_text": "In the context of India's Five Year Plans, a shift in the pattern of industrialization, with lower emphasis on heavy industries and more on infrastructure begins in",
+    "options": {
+      "A": "Fourth Plan",
+      "B": "Sixth Plan",
+      "C": "Eighth Plan",
+      "D": "Tenth Plan"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 99,
+    "question_text": "Two of the schemes launched by the Government of India for Women's development are Swadhar and Swayam Siddha. As regards the difference between them, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 100,
+    "question_text": "With reference to the United Nations Convention on the Rights of the Child, consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 101,
+    "question_text": "Three men start together to travel the same way around a circular track of 11 km. Their speeds are 4, 5.5 and 8 kmph respectively. When will they meet at the starting point for the first time?",
+    "options": {
+      "A": "After 11 hours",
+      "B": "After 21 hours",
+      "C": "After 22 hours.",
+      "D": "After 33 hours"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 102,
+    "question_text": "With reference to the Consumer Disputes Redressal at district level in India, which one of the following statements is not correct?",
+    "options": {
+      "A": "A State Government can establish more than one District Forum in a district if it deems fit",
+      "B": "One of the members of the District Forum shall be a woman",
+      "C": "The District Forum entertains the complaints where the value of goods or services does not exceed rupees fifty lakhs",
+      "D": "A complaint in relation to any goods sold or any service provided may be filed with a District Forum by the State Government as a representative of the interests of the consumers in general"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 103,
+    "question_text": "King Cobra is the only snake that makes its own nest. Why does it make its nest?",
+    "options": {
+      "A": "It is a snake-eater and the nest helps attract other snakes",
+      "B": "It is a viviparous snake and needs a nest to give birth to its offspring",
+      "C": "It is an oviparous snake and lays its eggs in the nest and guards the nest until they are hatched",
+      "D": "It is a large, cold blooded animal and needs a nest to hibernate in the cold season"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 104,
+    "question_text": "As a result of their annual survey, the National Geographic Society and an international polling firm GlobeScan gave India top rank in Greendex 2009 score. What is this score?",
+    "options": {
+      "A": "It is a measure of efforts made by different countries in adopting technologies for reducing carbon footprint",
+      "B": "It is a measure of environmentally sustainable consumer behaviour in different countries",
+      "C": "It is an assessment of programmes/schemes undertaken by different countries for improving the conservation of natural resources",
+      "D": "It is an index showing the volume of carbon credits sold by different countries"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 105,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 106,
+    "question_text": "P, Q, R and S are four men. P is the oldest but not the poorest. R is the richest but not the oldest. Q is older than S but not than P or R. P is richer than Q but not than S. The four men can be ordered (descending) in respect of age and richness, respectively, as",
+    "options": {
+      "A": "PQRS, RPSQ",
+      "B": "PRQS, RSPQ",
+      "C": "PRQS, RSQP",
+      "D": "PRSQ, RSPQ"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 107,
+    "question_text": "What causes wind to deflect toward left in the Southern hemisphere?",
+    "options": {
+      "A": "Temperature",
+      "B": "Magnetic field",
+      "C": "Rotation of the earth",
+      "D": "Pressure"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 108,
+    "question_text": "Indiscriminate disposal of used fluorescent electric lamps causes mercury pollution in the environment. Why is mercury used in the manufacture of these lamps?",
+    "options": {
+      "A": "A mercury coating on the inside of the lamp makes the light bright white",
+      "B": "When the lamp is switched on, the mercury in the lamp causes the emission of ultra-violet radiations",
+      "C": "When the lamp is switched on, it is the mercury which converts the ultra-violet energy into visible light",
+      "D": "None of the statement given above is correct about the use of mercury in the manufacture of fluorescent lamps"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 111,
+    "question_text": "The latitudes that pass through Sikkim also pass through",
+    "options": {
+      "A": "Rajasthan",
+      "B": "Punjab",
+      "C": "Himachal Pradesh",
+      "D": "Jammu & Kashmir"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 112,
+    "question_text": "A man fills a basket with eggs in such a way that the number of eggs added on each successive day is the same as the number already present in the basket. This way the basket gets completely filled in 24 days. After how many days the basket was $\\frac{1}{4}$th full?",
+    "options": {
+      "A": "6",
+      "B": "12",
+      "C": "17",
+      "D": "22"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 113,
+    "question_text": "The diameters of two circular coins are in the ratio of 1:3. The smaller coin is made to roll around the bigger coin till it returns to the position from where the process of rolling started. How many times the smaller coin rolled around the bigger coin?",
+    "options": {
+      "A": "9",
+      "B": "6",
+      "C": "3",
+      "D": "1.5"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 114,
+    "question_text": "The difference between the simple interest received from two banks on Rs. 500 for two years is Rs. 2.50. What is the difference between their rates?",
+    "options": {
+      "A": "0.25%",
+      "B": "0.5%",
+      "C": "1%",
+      "D": "2.5%"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 115,
+    "question_text": "When ten persons shake hands with one another, in how many ways is it possible?",
+    "options": {
+      "A": "20",
+      "B": "25",
+      "C": "40",
+      "D": "45"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 116,
+    "question_text": "A candidate attempted 12 questions and secured full marks in all of them. If he obtained 60% in the test and all questions carried equal marks, then what is the number of questions in the test?",
+    "options": {
+      "A": "36",
+      "B": "30",
+      "C": "25",
+      "D": "20"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 117,
+    "question_text": "In how many ways can four children be made to stand in a line such that two of them, A and B are always together?",
+    "options": {
+      "A": "6",
+      "B": "12",
+      "C": "18",
+      "D": "24"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 119,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 120,
+    "question_text": "Among the following, who was not a proponent of bhakti cult?",
+    "options": {
+      "A": "Nagarjuna",
+      "B": "Tukaram",
+      "C": "Tyagaraja",
+      "D": "Vallabhacharya"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 121,
+    "question_text": "For the Karachi session of Indian National Congress in 1931 presided over by Sardar Patel, who drafted the Resolution on Fundamental Rights and Economic Programme?",
+    "options": {
+      "A": "Mahatma Gandhi",
+      "B": "Pandit Jawaharlal Nehru",
+      "C": "Dr. Rajendra Prasad",
+      "D": "Dr. B. R. Ambedkar"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 122,
+    "question_text": "Who among the following were official Congress negotiators with Cripps Mission?",
+    "options": {
+      "A": "Mahatma Gandhi and Sardar Patel",
+      "B": "Acharya J. B. Kripalani and C. Rajagopalachari",
+      "C": "Pandit Nehru and Maulana Azad",
+      "D": "Dr. Rajendra Prasad and Rafi Ahmed Kidwai"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 123,
+    "question_text": "Which one of the following processes in the bodies of living organisms is a digestive process?",
+    "options": {
+      "A": "Breakdown of proteins into amino acids",
+      "B": "Breakdown of glucose into $CO_2$ and $H_2O$",
+      "C": "Conversion of glucose into glycogen",
+      "D": "Conversion of amino acids into proteins"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 124,
+    "question_text": "From the point of view of evolution of living organisms, which one of the following is the correct sequence of evolution?",
+    "options": {
+      "A": "Otter – Tortoise – Shark",
+      "B": "Shark – Tortoise – Otter",
+      "C": "Tortoise – Shark – Otter",
+      "D": "Shark – Otter – Tortoise"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 125,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 126,
+    "question_text": "Excessive release of the pollutant carbon monoxide (CO) into the air may produce a condition in which oxygen supply in the human body decreases. What causes this condition?",
+    "options": {
+      "A": "When inhaled into the human body, CO is converted into $CO_2$",
+      "B": "The inhaled CO has much higher affinity for haemoglobin as compared to oxygen",
+      "C": "The inhaled CO destroys the chemical structure of haemoglobin",
+      "D": "The inhaled CO adversely affects the respiratory centre in the brain"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 127,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 128,
+    "question_text": "With regard to the transmission of the Human Immunodeficiency Virus, which one of the following statements is not correct?",
+    "options": {
+      "A": "The chances of transmission from female to male are twice as likely as from male to female",
+      "B": "The chances of transmission are more if a person suffers from other sexually transmitted infections",
+      "C": "An infected mother can transmit the infection to her baby during pregnancy, at childbirth and by breast feeding",
+      "D": "The risk of contracting infection from transfusion of infected blood is much higher than an exposure to contaminated needle"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 129,
+    "question_text": "What are the possible limitations of India in mitigating the global warming at present and in the immediate future?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 131,
+    "question_text": "Examine the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 132,
+    "question_text": "In the context of bilateral trade negotiations between India and European Union, what is the difference between European Commission and European Council?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 133,
+    "question_text": "The approximate representation of land use classification in India is",
+    "options": {
+      "A": "Net area sown 25%; forests 33%; other areas 42%",
+      "B": "Net area sown 58%; forests 17%; other areas 25%",
+      "C": "Net area sown 43%; forests 29%; other areas 28%",
+      "D": "Net area sown 47%; forests 23%; other areas 30%"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 134,
+    "question_text": "With reference to the National Investment Fund to which the disinvestment proceeds are routed, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 135,
+    "question_text": "In India, which of the following is regulated by the Forward Markets Commission?",
+    "options": {
+      "A": "Currency Futures Trading",
+      "B": "Commodities Futures Trading",
+      "C": "Equity Futures Trading",
+      "D": "Both Commodities Futures and Financial Futures Trading"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 136,
+    "question_text": "Which one of the following is not a feature of Limited Liability Partnership firm?",
+    "options": {
+      "A": "Partners should be less than 20",
+      "B": "Partnership and management need not be separate",
+      "C": "Internal governance may be decided by mutual agreement among partners",
+      "D": "It is corporate body with perpetual succession"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 137,
+    "question_text": "With reference to the institution of Banking Ombudsman in India, which one of the statements is not correct?",
+    "options": {
+      "A": "The Banking Ombudsman is appointed by the Reserve Bank of India",
+      "B": "The Banking Ombudsman can consider complaints from Non-Resident Indians having accounts in India",
+      "C": "The orders passed by the Banking Ombudsman are final and binding on the parties concerned",
+      "D": "The service provided by the Banking Ombudsman is free of any fee"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 138,
+    "question_text": "With reference to India, consider the following:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 139,
+    "question_text": "What was the immediate reason for Ahmad Shah Abdali to invade India and fight the Third Battle of Panipat?",
+    "options": {
+      "A": "He wanted to avenge the expulsion by Marathas of his viceroy Timur Shah from Lahore",
+      "B": "The frustrated governor of Jullundhar Adina Beg Khan invited him to invade Punjab",
+      "C": "He wanted to punish Mughal administration for non-payment of the revenues of the Chahar Mahal (Gujarat, Aurangabad, Sialkot and Pasrur)",
+      "D": "He wanted to annex all the fertile plains of Punjab up to the borders of Delhi to his kingdom"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 140,
+    "question_text": "With reference to Pondicherry (now Puducherry), consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 141,
+    "question_text": "Why did Buddhism start declining in India in the early medieval times?",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 142,
+    "question_text": "Consider the following statements:\n\nThe functions of commercial banks in India include",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 143,
+    "question_text": "In India, the tax proceeds of which one of the following as a percentage of gross tax revenue has significantly declined in the last five years?",
+    "options": {
+      "A": "Service tax",
+      "B": "Personal income tax",
+      "C": "Excise duty",
+      "D": "Corporation tax"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 144,
+    "question_text": "Which one of the following authorities makes recommendation to the Governor of a State as to the principles for determining the taxes and duties which may be appropriated by the Panchayats in that particular State?",
+    "options": {
+      "A": "District Planning Committees",
+      "B": "State Finance Commission",
+      "C": "Finance Ministry of that State",
+      "D": "Panchayati Raj Ministry of that State"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 145,
+    "question_text": "Consider the following statements:\n\nIn India, taxes on transactions in Stock Exchanges and Futures Markets are",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 146,
+    "question_text": "In India, during the last decade the total cultivated land for which one of the following crops has remained more or less stagnant?",
+    "options": {
+      "A": "Rice",
+      "B": "Oilseeds",
+      "C": "Pulses",
+      "D": "Sugarcane"
+    },
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 147,
+    "question_text": "Consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 148,
+    "question_text": "With reference to Indian economy, consider the following statements:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 149,
+    "question_text": "Consider the following which can be found in the ambient atmosphere:",
+    "options": null,
+    "official_answer": "",
+    "topics": []
+  },
+  {
+    "year": 2010,
+    "exam_type": "prelims",
+    "paper": "prelims_gs",
+    "question_number": 150,
+    "question_text": "The International Development Association, a lending agency, is administered by the",
+    "options": {
+      "A": "International Bank for Reconstruction and Development",
+      "B": "International Fund for Agricultural Development",
+      "C": "United Nations Development Programme",
+      "D": "United Nations Industrial Development Organization"
+    },
+    "official_answer": "",
+    "topics": []
+  }
+]
