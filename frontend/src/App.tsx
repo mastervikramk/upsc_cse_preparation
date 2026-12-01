@@ -71,6 +71,7 @@ export default function App() {
 
   // Right-hand Notes & Chat panel (only active when logged in)
   const [sideTab, setSideTab] = useState<"notes" | "chat">("notes");
+  const [sideExpanded, setSideExpanded] = useState(false);
   const [noteData, setNoteData] = useState<TopicNoteResponse | null>(null);
   const [noteLoading, setNoteLoading] = useState(false);
 
@@ -105,7 +106,6 @@ export default function App() {
   }, [auth]);
 
   useEffect(() => {
-    setSelectedSubtopic(null);
     setNoteData(null);
     if (!selectedTopic) {
       setSubtopics([]);
@@ -255,10 +255,8 @@ export default function App() {
   function jumpToPractice(topicId: number, subtopic?: { id: number; name: string }) {
     const t = topics.find((item) => item.id === topicId) || null;
     setSelectedTopic(t);
+    setSelectedSubtopic(subtopic ?? null);
     setView("pyqs");
-    if (subtopic) {
-      setTimeout(() => setSelectedSubtopic(subtopic), 0);
-    }
   }
 
   async function handleSendChat(e: FormEvent) {
@@ -310,6 +308,7 @@ export default function App() {
               onClick={() => {
                 setView("dashboard");
                 setSelectedTopic(null);
+                setSelectedSubtopic(null);
               }}
             >
               Dashboard
@@ -347,7 +346,10 @@ export default function App() {
           <div className="sidebar-label">Subjects</div>
           <button
             className={`topic-btn ${selectedTopic === null ? "active" : ""}`}
-            onClick={() => setSelectedTopic(null)}
+            onClick={() => {
+              setSelectedTopic(null);
+              setSelectedSubtopic(null);
+            }}
           >
             <span>All Topics</span>
             <span className="count">{totalAllQuestions}</span>
@@ -360,6 +362,7 @@ export default function App() {
                   className={`topic-btn root ${selectedTopic?.id === root.id ? "active" : ""}`}
                   onClick={() => {
                     setSelectedTopic(root);
+                    setSelectedSubtopic(null);
                     setView("pyqs");
                   }}
                 >
@@ -489,9 +492,17 @@ export default function App() {
                                       />
                                       <span className="sub-name">{sub.name}</span>
                                     </label>
-                                    <span className="tabular muted">
-                                      {subDone}/{subIds.length} · {subPct}%
-                                    </span>
+                                    <div className="tracker-sub-actions">
+                                      <span className="tabular muted">
+                                        {subDone}/{subIds.length} · {subPct}%
+                                      </span>
+                                      <button
+                                        className="link-btn"
+                                        onClick={() => jumpToPractice(topic.id, { id: sub.id, name: sub.name })}
+                                      >
+                                        {sub.question_count} Q ›
+                                      </button>
+                                    </div>
                                   </div>
 
                                   <div className="micro-check-grid">
@@ -755,7 +766,7 @@ export default function App() {
           )}
         </main>
 
-        <aside className="right-panel">
+        <aside className={`right-panel ${sideExpanded ? "expanded" : ""}`}>
           {!auth ? (
             <div className="locked-panel">
               <h3>Notes &amp; AI Discussion</h3>
@@ -782,6 +793,13 @@ export default function App() {
                 >
                   Chat
                 </button>
+                <button
+                  className="panel-expand-btn"
+                  onClick={() => setSideExpanded((v) => !v)}
+                  title={sideExpanded ? "Collapse panel" : "Expand panel"}
+                >
+                  {sideExpanded ? "→←" : "←→"}
+                </button>
               </div>
 
               {sideTab === "notes" ? (
@@ -803,7 +821,10 @@ export default function App() {
                       ) : noteData ? (
                         <>
                           <MarkdownView content={noteData.content_markdown} />
-                          <p className="model-meta">Model: {noteData.model_name}</p>
+                          <p className="model-meta">
+                            Model: {noteData.model_name} · {noteData.pyq_summary?.total_questions ?? 0} PYQs analyzed ·
+                            Updated {new Date(noteData.updated_at).toLocaleString()}
+                          </p>
                         </>
                       ) : (
                         <button className="primary-btn" onClick={() => loadNotes(false)}>

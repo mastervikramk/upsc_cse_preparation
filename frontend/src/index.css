@@ -342,6 +342,12 @@ body {
   margin-bottom: 8px;
 }
 
+.tracker-sub-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .check-label {
   display: inline-flex;
   align-items: center;
@@ -729,6 +735,11 @@ body {
   height: calc(100vh - 53px);
   position: sticky;
   top: 53px;
+  transition: width 0.2s ease;
+}
+
+.right-panel.expanded {
+  width: min(680px, 50vw);
 }
 
 .locked-panel {
@@ -760,6 +771,21 @@ body {
   background: #ffffff;
   color: #111827;
   border-bottom: 2px solid #111827;
+}
+
+.panel-expand-btn {
+  border: none;
+  border-left: 1px solid #e5e7eb;
+  background: #fafafa;
+  color: #6b7280;
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.panel-expand-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
 }
 
 .panel-body {

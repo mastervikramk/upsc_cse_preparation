@@ -5,6 +5,58 @@ from apps.syllabus.models import Subtopic, SyllabusTopic
 from .llm import LLMConfig, chat_complete, chat_messages
 from .models import SubtopicNote, TopicNote
 
+BATCH_SIZE = 45
+MAX_BATCHES = 10
+
+
+def _format_pyq_line(q: Question) -> str:
+    opts = " ".join(f"{k}) {v}" for k, v in (q.options or {}).items())
+    ans = q.official_answer or "?"
+    return f"[{q.year}] {q.question_text.strip()} | {opts} | Ans: {ans}"
+
+
+def _build_pyq_context(label: str, pyqs: list[Question], cfg: LLMConfig) -> str:
+    if not pyqs:
+        return "No PYQs tagged yet."
+
+    if len(pyqs) <= 50:
+        return "\n".join(_format_pyq_line(q) for q in pyqs)
+
+    # For larger sets (e.g. 76+ questions), summarize each batch of 45 questions first.
+    batch_summaries: list[str] = []
+    chunks = [pyqs[i : i + BATCH_SIZE] for i in range(0, len(pyqs), BATCH_SIZE)][:MAX_BATCHES]
+
+    extract_system = (
+        "You analyze UPSC Prelims PYQs. Extract every tested fact, concept, year reference, "
+        "and why wrong options are traps. Be concise and factual."
+    )
+    for idx, chunk in enumerate(chunks, start=1):
+        lines = "\n".join(_format_pyq_line(q) for q in chunk)
+        summary = chat_complete(
+            extract_system,
+            f"Subject/Subtopic: {label} (Batch {idx}/{len(chunks)}, {len(chunk)} questions)\n\n{lines}",
+            cfg=cfg,
+        )
+        batch_summaries.append(f"### Batch {idx} Insights\n{summary}")
+
+    return "\n\n".join(batch_summaries)
+
+
+def _synthesize_notes(label: str, total_pyqs: int, pyq_context: str, cfg: LLMConfig) -> str:
+    system_prompt = (
+        "You are a UPSC CSE Prelims mentor creating comprehensive, exam-focused revision notes. "
+        "Structure your response into two clear sections:\n"
+        "## 1. Core Revision Notes\n"
+        "- Concise, high-yield theory, definitions, and frameworks for this topic.\n"
+        "## 2. PYQ-Derived Extra Notes (All "
+        f"{total_pyqs} Questions Analyzed)\n"
+        "- **Repeatedly Tested Facts & Concepts** (cite years like [2014, 2019, 2024])\n"
+        "- **Common UPSC Option Traps** (subtle twists and eliminations from the options)\n"
+        "- **Trend & Evolution (1995–2026)** (how UPSC's framing shifted over time)"
+    )
+    user_prompt = f"Topic: {label}\nTotal PYQs: {total_pyqs}\n\nPYQ Data & Insights:\n{pyq_context}"
+    return chat_complete(system_prompt, user_prompt, cfg=cfg)
+
 
 def get_or_generate_topic_note(
     topic: SyllabusTopic,
@@ -15,31 +67,25 @@ def get_or_generate_topic_note(
         return topic.ai_note
 
     cfg = cfg or LLMConfig()
-    pyqs = Question.objects.filter(topics=topic).distinct().order_by("-year")
-    year_counts = list(pyqs.values("year").annotate(count=Count("id")).order_by("-year"))
-    pyq_summary = {"total_questions": pyqs.count(), "years": year_counts}
+    pyqs = list(Question.objects.filter(topics=topic).distinct().order_by("-year"))
+    year_counts = list(
+        Question.objects.filter(topics=topic).values("year").annotate(count=Count("id")).order_by("-year")
+    )
+    pyq_summary = {"total_questions": len(pyqs), "years": year_counts}
 
     if not cfg.is_ready:
         lines = [
             f"### {topic.name} — PYQ Trend Notes (Preview)",
-            f"- **PYQ Coverage:** {pyq_summary['total_questions']} questions (1995–2026).",
-            "- Add your LLM API key in **AI Settings** to synthesize full revision notes from these PYQs.",
+            f"- **PYQ Coverage:** {len(pyqs)} questions (1995–2026).",
+            "- Add your LLM API key in **AI Settings** to analyze all questions and synthesize full notes.",
         ]
-        if pyqs.exists():
-            lines.append("")
-            lines.append("### Recent PYQ Focus")
-            for q in pyqs[:5]:
-                lines.append(f"- **[{q.year}]** {q.question_text[:150]}...")
+        for q in pyqs[:5]:
+            lines.append(f"- **[{q.year}]** {q.question_text[:150]}...")
         markdown = "\n".join(lines)
         model_name = "offline-preview"
     else:
-        pyq_context = "\n".join(f"- [{q.year}] {q.question_text}" for q in pyqs[:12]) or "No PYQs tagged yet."
-        system_prompt = (
-            "You are a UPSC CSE Prelims mentor creating concise, high-yield revision notes "
-            "based on Previous Year Questions and exam trends. Highlight core concepts and common traps."
-        )
-        user_prompt = f"Topic: {topic.name}\n\nSample PYQs ({pyq_summary['total_questions']} total):\n{pyq_context}"
-        markdown = chat_complete(system_prompt, user_prompt, cfg=cfg)
+        pyq_context = _build_pyq_context(topic.name, pyqs, cfg)
+        markdown = _synthesize_notes(topic.name, len(pyqs), pyq_context, cfg)
         model_name = cfg.model
 
     obj, _ = TopicNote.objects.update_or_create(
@@ -66,36 +112,30 @@ def get_or_generate_subtopic_note(
     child_ids = list(subtopic.children.values_list("id", flat=True))
     scope_ids = [subtopic.id, *child_ids]
 
-    pyqs = Question.objects.filter(subtopics__id__in=scope_ids).distinct().order_by("-year")
-    year_counts = list(pyqs.values("year").annotate(count=Count("id")).order_by("-year"))
-    pyq_summary = {"total_questions": pyqs.count(), "years": year_counts}
+    pyqs = list(Question.objects.filter(subtopics__id__in=scope_ids).distinct().order_by("-year"))
+    year_counts = list(
+        Question.objects.filter(subtopics__id__in=scope_ids)
+        .values("year")
+        .annotate(count=Count("id"))
+        .order_by("-year")
+    )
+    pyq_summary = {"total_questions": len(pyqs), "years": year_counts}
+    label = f"{subtopic.topic.name} > {subtopic.name}"
 
     if not cfg.is_ready:
         lines = [
             f"### {subtopic.name} — Revision Notes (Preview)",
-            f"- **Topic:** {subtopic.topic.name}" + (f" › {subtopic.parent.name}" if subtopic.parent else ""),
-            f"- **PYQ Coverage:** {pyq_summary['total_questions']} questions.",
-            "- Add your LLM API key in **AI Settings** to generate full AI-synthesized notes.",
+            f"- **Topic:** {label}",
+            f"- **PYQ Coverage:** {len(pyqs)} questions.",
+            "- Add your LLM API key in **AI Settings** to analyze all questions and generate full notes.",
         ]
-        if pyqs.exists():
-            lines.append("")
-            lines.append("### Recent PYQ Focus")
-            for q in pyqs[:5]:
-                lines.append(f"- **[{q.year}]** {q.question_text[:150]}...")
+        for q in pyqs[:5]:
+            lines.append(f"- **[{q.year}]** {q.question_text[:150]}...")
         markdown = "\n".join(lines)
         model_name = "offline-preview"
     else:
-        pyq_context = "\n".join(f"- [{q.year}] {q.question_text}" for q in pyqs[:12]) or "No PYQs tagged yet."
-        system_prompt = (
-            "You are a UPSC CSE Prelims mentor creating focused, high-yield revision notes "
-            "for a specific subtopic/microtheme based on PYQ trends. Cover key definitions, facts, and UPSC traps."
-        )
-        user_prompt = (
-            f"Topic: {subtopic.topic.name}\n"
-            f"Subtopic: {subtopic.name}\n\n"
-            f"PYQs ({pyq_summary['total_questions']} total):\n{pyq_context}"
-        )
-        markdown = chat_complete(system_prompt, user_prompt, cfg=cfg)
+        pyq_context = _build_pyq_context(label, pyqs, cfg)
+        markdown = _synthesize_notes(label, len(pyqs), pyq_context, cfg)
         model_name = cfg.model
 
     obj, _ = SubtopicNote.objects.update_or_create(
@@ -132,9 +172,7 @@ def chat_with_context(
             f"Options:\n{opts}\nOfficial Answer: {question.official_answer or 'Unknown'}"
         )
     elif subtopic is not None:
-        sample_qs = list(
-            Question.objects.filter(subtopics=subtopic).order_by("-year")[:6]
-        )
+        sample_qs = list(Question.objects.filter(subtopics=subtopic).order_by("-year")[:6])
         samples = "\n".join(f"- [{q.year}] {q.question_text[:160]}" for q in sample_qs)
         context_parts.append(f"Active Subtopic: {subtopic.topic.name} > {subtopic.name}\nRecent PYQs:\n{samples}")
     elif topic is not None:
