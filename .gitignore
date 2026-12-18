@@ -10,6 +10,8 @@ backend/.env
 # Node / Vite
 node_modules/
 frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
 *.local
 
 # Raw PDFs (large binaries; re-download via manage.py download_prelims_pdfs)
@@ -20,3 +22,4 @@ data/pdfs/*
 .DS_Store
 Thumbs.db
 *.log
+*.tsbuildinfo
