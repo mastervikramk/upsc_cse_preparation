@@ -1,0 +1,149 @@
+﻿.top {
+  position: relative;
+}
+.top .avatar {
+  display: inline-flex;
+}
+.profile-popover.card {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  display: grid;
+  min-width: 180px;
+  padding: 14px;
+  box-shadow: 0 12px 30px #20140622;
+  border-radius: 20px;
+}
+.profile-popover b {
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+.profile-popover button {
+  justify-content: flex-start;
+}
+.progress-summary {
+  border-radius: 30px;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: clamp(18px, 3cqw, 36px);
+}
+.progress-summary > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.progress-summary button,
+.progress-summary > div:first-child span {
+  display: block;
+  padding: 6px;
+  text-align: left;
+  color: var(--ivory);
+  font-weight: 500;
+}
+.progress-summary button:hover {
+  background: #ffffff20;
+}
+.progress-summary > div:first-child b {
+  display: block;
+  font-size: clamp(26px, 4cqw, 44px);
+  line-height: 1.25;
+}
+.progress-summary .meter {
+  margin: 20px 0 10px;
+  background: #ffffff25;
+}
+.progress-summary .meter div {
+  background: var(--gold);
+}
+.progress-summary .between {
+  font-size: 14px;
+}
+.insights small,
+.revise small {
+  color: var(--muted);
+}
+.performance summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.performance summary::-webkit-details-marker {
+  display: none;
+}
+.performance details[open] summary > svg {
+  transform: rotate(180deg);
+}
+.performance summary small,
+.performance .line small {
+  display: block;
+  font-weight: 400;
+}
+.performance .line {
+  padding-left: 12px;
+}
+.revise .line span {
+  max-width: 45%;
+  font-size: 14px;
+  color: var(--muted);
+}
+.revise small,
+.trends > small {
+  display: block;
+  margin-top: 14px;
+}
+.trend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+.trend-bars {
+  height: 126px;
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--sand);
+  margin: 14px 0 8px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 30px,
+    var(--soft) 30px 31px
+  );
+}
+.trend-bars button {
+  align-items: flex-end;
+  padding: 0;
+  flex: 1;
+  border-radius: 7px 7px 0 0;
+}
+.trend-bars i {
+  width: 100%;
+  max-width: 35px;
+  border-radius: 6px 6px 0 0;
+  background: var(--forest);
+}
+.trend-bars button[aria-pressed="true"] i {
+  background: var(--orange);
+}
+.hero.welcome-hero p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .progress-summary > div:first-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .performance summary {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .performance summary .tile {
+    width: 32px;
+    height: 32px;
+  }
+  .performance summary > svg {
+    width: 16px;
+  }
+}

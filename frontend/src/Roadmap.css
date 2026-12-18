@@ -1,0 +1,74 @@
+.hero.welcome-hero::before,
+.hero.welcome-hero::after {
+  display: none;
+}
+.hero.welcome-hero {
+  gap: 24px;
+  justify-content: space-between;
+  padding: 32px 4%;
+  flex-wrap: wrap;
+}
+.hero.welcome-hero > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.road {
+  flex: 1.25 1 360px;
+  min-width: 0;
+  border-radius: 24px;
+  padding: 18px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff24;
+  font-size: 14px;
+  text-align: left;
+}
+.road svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  font-size: 13px;
+}
+.road footer {
+  margin-top: 12px;
+  border-top: 1px solid #ffffff24;
+  padding-top: 12px;
+}
+.road form,
+.road .between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.road form input {
+  width: auto;
+  padding: 6px;
+  color: #16372f;
+  background: white;
+}
+.hero .road button.date-action {
+  font-size: 13px;
+  color: #fff1d8;
+  border: 1px solid #ffffff45;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 12px;
+  width: auto;
+  margin: 0;
+  min-height: 0;
+}
+.hero .road button.date-action:hover {
+  background: #ffffff20;
+}
+@media (max-width: 700px) {
+  .hero.welcome-hero {
+    display: block;
+  }
+  .hero.welcome-hero > div {
+    width: 100%;
+  }
+  .road {
+    margin-top: 20px;
+    padding: 12px;
+  }
+}

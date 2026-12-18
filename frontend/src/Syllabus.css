@@ -1,0 +1,207 @@
+.tracker.stack {
+  gap: 14px;
+  container-type: inline-size;
+}
+.track-head {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: clamp(20px, 4cqw, 38px);
+  border-radius: 32px;
+}
+.track-head .meter {
+  background: #ffffff26;
+  margin: 20px 0;
+}
+.track-head .meter div {
+  background: var(--gold);
+}
+.track-head strong,
+.track-head button {
+  color: var(--gold);
+}
+.track-head button {
+  padding: 8px 0 0;
+  margin-top: 12px;
+}
+.track-head button:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.track-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.track-counts b {
+  display: block;
+  font: 600 clamp(24px, 4cqw, 36px) var(--display);
+}
+.track-counts span {
+  font-size: 14px;
+  color: #e4e7dc;
+}
+.track-tools,
+.track-map,
+.notes-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.track-tools input {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.track-tools select {
+  flex: 1 1 160px;
+}
+.track-key {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.track-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.track-map {
+  gap: 4px;
+  margin-top: 13px;
+}
+.tracker [data-level] {
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.tracker [data-level="0"] {
+  background: #e7dfd2;
+  border: 1px solid #d8cfbf;
+}
+.tracker [data-level="1"] {
+  background: #ef7937;
+}
+.tracker [data-level="2"] {
+  background: #eebd39;
+}
+.tracker [data-level="3"] {
+  background: #287254;
+}
+.track-map button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
+.track-subject.card {
+  padding: clamp(16px, 2.4cqw, 26px);
+  border-radius: 24px;
+}
+.track-title {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) minmax(160px, 25%) 22px;
+  text-align: left;
+  padding: 0;
+  gap: 14px;
+}
+.track-title:hover {
+  background: transparent;
+}
+.track-title b {
+  font: 600 21px var(--display);
+}
+.track-title small {
+  display: block;
+  font-weight: 500;
+  margin: 4px 0;
+}
+.track-title[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.track-actions {
+  margin: 14px 0 6px;
+}
+.track-subject details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.track-subject summary {
+  padding: 14px 0 4px;
+  font: 600 18px var(--display);
+}
+.track-subject summary small {
+  font: 500 13px var(--display);
+  margin-left: 8px;
+}
+.track-item {
+  background: var(--paper);
+  padding: 10px 16px;
+  margin-top: 10px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.track-item button,
+.notes-check button {
+  font-size: 13px;
+  padding: 8px;
+}
+.track-checks {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  margin: 9px 0;
+}
+.track-checks label {
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.track-checks input {
+  margin: 0;
+}
+.track-checks .confidence-choice {
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+.confidence-choice select {
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.notes-check {
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+.notes-check button {
+  background: var(--soft);
+}
+.notes-check button[aria-pressed="true"] {
+  background: var(--forest);
+  color: var(--ivory);
+}
+@container (max-width: 570px) {
+  .track-counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .track-title {
+    grid-template-columns: auto minmax(0, 1fr) 22px;
+    gap: 9px;
+  }
+  .track-title span:nth-child(3) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .track-title b {
+    font-size: 18px;
+  }
+  .track-item {
+    padding: 12px;
+  }
+  .track-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .track-map button[data-level] {
+    width: 24px;
+    height: 24px;
+  }
+}

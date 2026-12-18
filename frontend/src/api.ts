@@ -42,6 +42,7 @@ export interface SubtopicGroup {
 }
 
 export interface FullTopicTree {
+  prelims_total: number;
   id: number;
   name: string;
   slug: string;
@@ -63,6 +64,7 @@ export interface SubtopicTag {
 }
 
 export interface Question {
+  is_verified: boolean;
   id: number;
   year: number;
   exam_type: "prelims";
@@ -124,9 +126,10 @@ export interface AuthSession {
 }
 
 export interface QuestionQuery {
+  ids?: string;
   paper?: string;
-  year_from?: string;
-  year_to?: string;
+  year_from?: number;
+  year_to?: number;
   topic_id?: number | null;
   subtopic_id?: number | null;
   q?: string;
@@ -158,14 +161,14 @@ export function loadLLMSettings(): LLMSettings {
   } catch {
     // ignore
   }
-  return { apiKey: "", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" };
+  return { apiKey: "", baseUrl: "", model: "" };
 }
 
 export function saveLLMSettings(cfg: LLMSettings) {
   localStorage.setItem(LLM_STORAGE_KEY, JSON.stringify(cfg));
 }
 
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
@@ -191,19 +194,11 @@ function aiHeaders(token: string, llm: LLMSettings): Record<string, string> {
   return headers;
 }
 
-export function registerUser(username: string, password: string): Promise<AuthSession> {
-  return request("/api/auth/register", {
+export function authRequest<T>(action: "code" | "register" | "login" | "password/reset", fields: Record<string, string>) {
+  return request<T>("/api/auth/" + action, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password }),
-  });
-}
-
-export function loginUser(username: string, password: string): Promise<AuthSession> {
-  return request("/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify(fields),
   });
 }
 
@@ -230,7 +225,11 @@ export function fetchFullTree(): Promise<FullTopicTree[]> {
   return request("/api/syllabus/full-tree");
 }
 
-export function fetchProgress(token: string): Promise<{ completed_subtopic_ids: number[] }> {
+export type Stage = "read" | "notes" | "practised" | "revised";
+export type Preparation = Record<Stage, boolean> & { confidence: number | null };
+export type ProgressChange = {stage: Stage; completed: boolean} | {confidence: number | null};
+type TrackerProgress = {completed_subtopic_ids: number[]; stages: Record<number, Preparation>};
+export function fetchProgress(token: string): Promise<TrackerProgress> {
   return request("/api/auth/progress", {
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -239,23 +238,24 @@ export function fetchProgress(token: string): Promise<{ completed_subtopic_ids: 
 export function toggleProgress(
   token: string,
   subtopicId: number,
-  completed?: boolean
-): Promise<{ completed_subtopic_ids: number[] }> {
+  change: ProgressChange
+): Promise<TrackerProgress> {
   return request("/api/auth/progress/toggle", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ subtopic_id: subtopicId, completed }),
+    body: JSON.stringify({ subtopic_id: subtopicId, ...change }),
   });
 }
 
 export function fetchQuestions(params: QuestionQuery): Promise<QuestionListResponse> {
   const qs = new URLSearchParams();
+  if (params.ids) qs.set("ids", params.ids);
   if (params.paper) qs.set("paper", params.paper);
-  if (params.year_from) qs.set("year_from", params.year_from);
-  if (params.year_to) qs.set("year_to", params.year_to);
+  if (params.year_from) qs.set("year_from", String(params.year_from));
+  if (params.year_to) qs.set("year_to", String(params.year_to));
   if (params.topic_id) qs.set("topic_id", String(params.topic_id));
   if (params.subtopic_id) qs.set("subtopic_id", String(params.subtopic_id));
   if (params.q) qs.set("q", params.q);
