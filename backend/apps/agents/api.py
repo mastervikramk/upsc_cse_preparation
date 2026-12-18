@@ -1,5 +1,8 @@
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
+from django.core.cache import cache
+from ninja.errors import HttpError
+from .news import official_news
 
 from apps.accounts.auth import TokenAuth
 from apps.questions.models import Question
@@ -16,6 +19,12 @@ router = Router(auth=TokenAuth())
 
 class GenerateIn(Schema):
     refresh: bool = False
+
+
+class BriefOut(Schema):
+    summary: str
+    source_name: str
+    published_date: str
 
 
 class CitationOut(Schema):
@@ -56,6 +65,36 @@ class TestLLMOut(Schema):
     ok: bool
     model: str
     reply: str
+
+
+@router.get("/reference/{kind}/{pk}")
+def saved_reference(request, kind: str, pk: int):
+    obj = reference_object(kind, pk)
+    note = getattr(obj, "ai_note", None)
+    if not note:
+        return {"note": None}
+    return {"note": {
+        "topic_id": pk, "topic_name": obj.name,
+        "content_markdown": note.content_markdown, "model_name": note.model_name,
+        "updated_at": note.updated_at.isoformat(), "pyq_summary": note.pyq_summary,
+    }}
+
+
+def reference_object(kind, pk):
+    if kind not in ("topics", "subtopics"):
+        raise HttpError(404, "Unknown reference")
+    return get_object_or_404(SyllabusTopic if kind == "topics" else Subtopic, pk=pk)
+
+
+@router.get("/news/{kind}/{pk}", response=list[BriefOut])
+def news(request, kind: str, pk: int):
+    obj = reference_object(kind, pk)
+    key = f"briefs:{kind}:{pk}"
+    articles = cache.get(key)
+    if articles is None:
+        articles = official_news(obj.name)
+        cache.set(key, articles, 3600)
+    return articles
 
 
 @router.post("/test", response=TestLLMOut)

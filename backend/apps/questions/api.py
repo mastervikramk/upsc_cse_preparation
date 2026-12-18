@@ -22,6 +22,7 @@ class SubtopicTagOut(Schema):
 
 
 class QuestionOut(Schema):
+    is_verified: bool
     id: int
     year: int
     exam_type: str
@@ -45,6 +46,7 @@ class QuestionListOut(Schema):
 
 
 class QuestionFilters(Schema):
+    ids: str | None = None
     exam_type: str | None = None
     paper: str | None = None
     year: int | None = None
@@ -70,6 +72,7 @@ def _serialize_question(q: Question) -> dict:
         "question_text": q.question_text,
         "options": q.options,
         "official_answer": q.official_answer,
+        "is_verified": q.is_verified,
         "marks": q.marks,
         "source_pdf_url": q.source_pdf_url,
         "topics": [{"id": t.id, "name": t.name, "slug": t.slug} for t in q.topics.all()],
@@ -85,6 +88,8 @@ def list_questions(request, filters: Query[QuestionFilters]):
     qs = Question.objects.prefetch_related("topics", "subtopics").filter(
         exam_type=filters.exam_type or Question.ExamType.PRELIMS
     )
+    if filters.ids:
+        qs = qs.filter(pk__in=[int(i) for i in filters.ids.split(",") if i.isdecimal() and len(i) < 12])
     if filters.paper:
         qs = qs.filter(paper=filters.paper)
     if filters.year:

@@ -1,4 +1,4 @@
-from django.db.models import Count, Max, Min, Q
+from django.db.models import Count, F, Max, Min, Q
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
 
@@ -6,6 +6,25 @@ from apps.questions.models import Question
 from .models import Subtopic, SyllabusTopic
 
 router = Router()
+
+
+class ExamCount(Schema):
+    year: int
+    group: int
+    count: int
+
+
+@router.get("/prelims-counts", response=list[ExamCount])
+def prelims_counts(request):
+    # Each question links to a group and its microtheme. Use only the latter.
+    return (
+        Question.objects.filter(
+            exam_type="prelims", paper="prelims_gs", subtopics__parent__isnull=False,
+        )
+        .values("year", group=F("subtopics__parent_id"))
+        .annotate(count=Count("pk", distinct=True))
+        .order_by("year", "group")
+    )
 
 
 class TopicNodeOut(Schema):
@@ -52,6 +71,7 @@ class SubtopicGroupOut(Schema):
 
 
 class FullTopicTreeOut(Schema):
+    prelims_total: int
     id: int
     name: str
     slug: str
@@ -144,15 +164,17 @@ def list_topic_subtopics(request, topic_id: int):
 
 @router.get("/full-tree", response=list[FullTopicTreeOut])
 def full_syllabus_tree(request):
+    total = Question.objects.filter(exam_type="prelims", paper="prelims_gs").count()
+    gs = Q(questions__exam_type="prelims", questions__paper="prelims_gs")
     roots = list(
         SyllabusTopic.objects.filter(parent__isnull=True, paper="prelims_gs", order__gt=0)
-        .annotate(q_count=Count("questions", distinct=True))
+        .annotate(q_count=Count("questions", filter=gs, distinct=True))
         .order_by("order", "name")
     )
     all_subs = list(
         Subtopic.objects.all()
         .annotate(
-            q_count=Count("questions", distinct=True),
+            q_count=Count("questions", filter=gs, distinct=True),
             q_3y=Count("questions", filter=Q(questions__year__gte=2024), distinct=True),
         )
         .order_by("order", "name")
@@ -197,6 +219,7 @@ def full_syllabus_tree(request):
             "name": t.name,
             "slug": t.slug,
             "question_count": t.q_count,
+            "prelims_total": total,
             "subtopics": groups_by_topic[t.id],
         }
         for t in roots

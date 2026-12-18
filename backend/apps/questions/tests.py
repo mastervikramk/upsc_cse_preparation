@@ -1,5 +1,8 @@
 from django.core.management import call_command
-from django.test import Client, TestCase
+from unittest.mock import patch
+from django.test import Client, TestCase, override_settings
+from django.contrib.auth import get_user_model
+from apps.accounts.models import AuthToken
 
 from apps.questions.models import Question
 from apps.syllabus.models import SyllabusTopic
@@ -30,7 +33,10 @@ class ApiSmokeTests(TestCase):
         self.assertGreaterEqual(payload["total"], 3)
         self.assertTrue(all(q["exam_type"] == "prelims" and q["year"] >= 2004 for q in payload["items"]))
 
-    def test_ai_endpoints_require_auth_and_work_after_login(self):
+    @override_settings(LLM_API_KEY="test-only", LLM_BASE_URL="https://example.invalid")
+    @patch("apps.agents.service.chat_messages", return_value="Explanation")
+    @patch("apps.agents.service.chat_complete", return_value="## Core concepts")
+    def test_ai_endpoints_require_auth_and_work_after_login(self, generate, chat):
         topic = SyllabusTopic.objects.filter(name="Economy").first()
 
         # Unauthenticated AI calls should be rejected.
@@ -39,17 +45,16 @@ class ApiSmokeTests(TestCase):
             401,
         )
 
-        reg = self.client.post(
-            "/api/auth/register",
-            data={"username": "aspirant1", "password": "secret123"},
-            content_type="application/json",
-        )
-        self.assertEqual(reg.status_code, 200)
-        headers = {"HTTP_AUTHORIZATION": f"Bearer {reg.json()['token']}"}
+        user = get_user_model().objects.create_user("aspirant1")
+        headers = {"HTTP_AUTHORIZATION": f"Bearer {AuthToken.create_for_user(user).key}"}
 
         note_resp = self.client.post(f"/api/ai/topics/{topic.id}/notes", content_type="application/json", **headers)
         self.assertEqual(note_resp.status_code, 200)
-        self.assertIn("content_markdown", note_resp.json())
+        self.assertEqual(note_resp.json()["content_markdown"], "## Core concepts")
+        generate.assert_called_once()
+        saved = self.client.get(f"/api/ai/reference/topics/{topic.id}", **headers)
+        self.assertEqual(saved.json()["note"]["content_markdown"], "## Core concepts")
+        generate.assert_called_once()
 
         chat_resp = self.client.post(
             "/api/ai/chat",
@@ -58,4 +63,5 @@ class ApiSmokeTests(TestCase):
             **headers,
         )
         self.assertEqual(chat_resp.status_code, 200)
-        self.assertIn("reply", chat_resp.json())
+        self.assertEqual(chat_resp.json()["reply"], "Explanation")
+        chat.assert_called_once()

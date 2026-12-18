@@ -39,9 +39,15 @@ class LLMConfig:
 
     @classmethod
     def from_request(cls, request) -> "LLMConfig":
+        default_url = settings.LLM_BASE_URL.strip().rstrip("/")
+        url = (request.headers.get("X-LLM-Base-Url") or default_url).strip().rstrip("/")
+        # Never forward the server's credential to a browser-selected endpoint.
+        key = request.headers.get("X-LLM-Api-Key", "").strip()
+        if not key and url == default_url:
+            key = settings.LLM_API_KEY.strip()
         return cls(
-            api_key=(request.headers.get("X-LLM-Api-Key") or settings.LLM_API_KEY or "").strip(),
-            base_url=(request.headers.get("X-LLM-Base-Url") or settings.LLM_BASE_URL).strip().rstrip("/"),
+            api_key=key,
+            base_url=url,
             model=(request.headers.get("X-LLM-Model") or settings.LLM_MODEL).strip(),
         )
 

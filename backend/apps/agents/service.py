@@ -12,7 +12,8 @@ MAX_BATCHES = 10
 def _format_pyq_line(q: Question) -> str:
     opts = " ".join(f"{k}) {v}" for k, v in (q.options or {}).items())
     ans = q.official_answer or "?"
-    return f"[{q.year}] {q.question_text.strip()} | {opts} | Ans: {ans}"
+    status = "verified" if q.is_verified else "unverified"
+    return f"[{q.year}] {q.question_text.strip()} | {opts} | Key ({status}): {ans}"
 
 
 def _build_pyq_context(label: str, pyqs: list[Question], cfg: LLMConfig) -> str:
@@ -44,15 +45,19 @@ def _build_pyq_context(label: str, pyqs: list[Question], cfg: LLMConfig) -> str:
 
 def _synthesize_notes(label: str, total_pyqs: int, pyq_context: str, cfg: LLMConfig) -> str:
     system_prompt = (
-        "You are a UPSC CSE Prelims mentor creating comprehensive, exam-focused revision notes. "
-        "Structure your response into two clear sections:\n"
+        "You are a UPSC CSE Prelims mentor creating exam-focused revision notes in simple, easy-to-read language. "
+        "Use short sentences and clear bullet points. Treat unverified keys as tentative. "
+        "Use the following Markdown headings exactly.\n"
         "## 1. Core Revision Notes\n"
-        "- Concise, high-yield theory, definitions, and frameworks for this topic.\n"
-        "## 2. PYQ-Derived Extra Notes (All "
-        f"{total_pyqs} Questions Analyzed)\n"
+        "- Explain each concept in detail with examples, definitions and exceptions.\n"
+        "## 2. PYQ Patterns and Option Traps\n"
         "- **Repeatedly Tested Facts & Concepts** (cite years like [2014, 2019, 2024])\n"
         "- **Common UPSC Option Traps** (subtle twists and eliminations from the options)\n"
-        "- **Trend & Evolution (1995–2026)** (how UPSC's framing shifted over time)"
+        "- **Trend & Evolution (1995–2026)** (how UPSC's framing shifted over time)\n"
+        "## 3. Compare and Contrast\n"
+        "- Contrast easily confused concepts in a Markdown table.\n"
+        "## 4. Quick Revision\n"
+        "- Give five concise takeaways for handwritten notes. Do not invent dates or citations."
     )
     user_prompt = f"Topic: {label}\nTotal PYQs: {total_pyqs}\n\nPYQ Data & Insights:\n{pyq_context}"
     return chat_complete(system_prompt, user_prompt, cfg=cfg)
@@ -168,8 +173,9 @@ def chat_with_context(
     if question is not None:
         opts = "\n".join(f"{k}. {v}" for k, v in (question.options or {}).items())
         context_parts.append(
-            f"Active Question ({question.year} Prelims GS):\n{question.question_text}\n"
-            f"Options:\n{opts}\nOfficial Answer: {question.official_answer or 'Unknown'}"
+            f"Active Question ({question.year} {question.get_paper_display()}):\n{question.question_text}\n"
+            f"Options:\n{opts}\nKey: {question.official_answer or 'Unknown'}. "
+            f"Verified: {question.is_verified}. Flag uncertainty for unverified or missing keys."
         )
     elif subtopic is not None:
         sample_qs = list(Question.objects.filter(subtopics=subtopic).order_by("-year")[:6])
