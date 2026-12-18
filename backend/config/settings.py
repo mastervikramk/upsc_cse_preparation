@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "apps.syllabus",
     "apps.questions",
     "apps.agents",
+    "apps.study",
 ]
 
 MIDDLEWARE = [
@@ -76,6 +77,21 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com").strip().lower()
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_TIMEOUT = 10
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "").strip()
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+if EMAIL_HOST == "smtp.gmail.com":
+    # Google displays App Passwords in groups separated by spaces.
+    EMAIL_HOST_PASSWORD = "".join(EMAIL_HOST_PASSWORD.split())
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
+if DEBUG and os.getenv("EMAIL_TO_CONSOLE") == "1":
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DEFAULT_FROM_EMAIL = "UPSC Prep <dev@localhost>"
+
 
 CORS_ALLOWED_ORIGINS = [
     o.strip() for o in os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()

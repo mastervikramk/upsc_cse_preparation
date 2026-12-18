@@ -1,0 +1,339 @@
+from datetime import date, datetime, timedelta
+from typing import Literal
+
+from django.db import IntegrityError, transaction
+from django.forms.models import model_to_dict
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from ninja import Router, Schema
+from ninja.errors import HttpError
+from pydantic import Field
+
+from apps.accounts.auth import TokenAuth
+from apps.questions.models import Question
+from apps.syllabus.models import SyllabusTopic, Subtopic
+from .insights import analyse, suggestions
+from .models import (Roadmap, StudyProfile, StudySession, StudyTask, RevisionSchedule,
+                     QuestionAttempt, QuestionBookmark, AchievementUnlock)
+
+router = Router(auth=TokenAuth())
+
+
+class Preferences(Schema):
+    goal: int = Field(ge=1, le=1440)
+    available: int = Field(ge=5, le=1440)
+    focus: int = Field(ge=1, le=180)
+    short: int = Field(ge=1, le=60)
+    long: int = Field(ge=1, le=60)
+
+
+class TaskIn(Schema):
+    id: int | None = None
+    title: str = Field(min_length=1, max_length=200)
+    day: date
+    minutes: int = Field(ge=1, le=1440)
+    kind: Literal["study", "revision", "practice", "retry"]
+    topic_id: int | None = None
+    subtopic_id: int | None = None
+    suggestion: str = Field(default="", max_length=100)
+    dismissed: bool = False
+
+
+class SessionIn(Schema):
+    action: Literal["start", "pause", "resume", "finish", "cancel", "manual"]
+    id: int | None = None
+    mode: Literal["focus", "stopwatch", "break"] = "focus"
+    subtopic_id: int | None = None
+    topic_id: int | None = None
+    task_id: int | None = None
+    started: datetime | None = None
+    minutes: int = Field(default=25, ge=1, le=1440)
+
+
+class Answer(Schema):
+    question_id: int
+    choice: str
+
+
+class Bookmark(Schema):
+    question_id: int
+    saved: bool
+
+
+def profile(user):
+    return StudyProfile.objects.filter(user=user).first() or StudyProfile(user=user)
+
+
+def sessions(user):
+    return StudySession.objects.filter(user=user, history_hidden=False).order_by("-started").values(
+        "id", "started", "ended", "running_since", "seconds", "mode", "target", "topic_id", "subtopic_id", "task_id")
+
+
+def task_list(user):
+    return StudyTask.objects.filter(user=user).order_by("day", "id")
+
+
+class Deadline(Schema):
+    deadline: date
+
+
+@router.post("/deadline")
+@transaction.atomic
+def set_deadline(request, payload: Deadline):
+    if payload.deadline < timezone.localdate():
+        raise HttpError(400, "Choose today or a later date.")
+    plan = Roadmap.for_user(request.auth)
+    plan.deadline = payload.deadline
+    plan.save(update_fields=["deadline"])
+    return {"ok": True}
+
+
+@router.get("/dashboard")
+def dashboard(request):
+    user = request.auth
+    data = analyse(user)
+    prefs = profile(user)
+    tasks = list(task_list(user))
+    plan, _ = Roadmap.objects.get_or_create(user=user, defaults={"initial": lambda: Roadmap.count_notes(user)})
+    roadmap = dict(start=plan.start, initial=plan.initial, history=plan.history,
+                   deadline=plan.deadline or max(date(2027, 5, 25), plan.start))
+    return dict(**data, roadmap=roadmap, user_id=user.pk, profile=model_to_dict(prefs, exclude=["id", "user"]), configured=bool(prefs.pk),
+                tasks=list(task_list(user).filter(dismissed=False).values()),
+                sessions=list(sessions(user)), server_time=timezone.now(),
+                bookmarks=list(QuestionBookmark.objects.filter(user=user).values_list("question_id", flat=True)),
+                suggestions=suggestions(user, data, prefs, tasks))
+
+
+class ActivityIn(Schema):
+    seconds: int = Field(ge=1, le=60)
+    topic_id: int | None = None
+    subtopic_id: int | None = None
+
+
+@router.post("/activity")
+@transaction.atomic
+def activity(request, payload: ActivityIn):
+    """Record a short, closed interval, clipping overlap from other tabs."""
+    user = request.auth
+    if payload.subtopic_id:
+        sub = get_object_or_404(Subtopic, pk=payload.subtopic_id)
+        if payload.topic_id and sub.topic_id != payload.topic_id:
+            raise HttpError(400, "Subject and subtopic do not match.")
+        payload.topic_id = sub.topic_id
+    elif payload.topic_id:
+        get_object_or_404(SyllabusTopic, pk=payload.topic_id)
+    type(user).objects.select_for_update().get(pk=user.pk)
+    # Explicit sessions, including paused sessions and breaks, own the clock.
+    if StudySession.objects.filter(user=user, ended=None).exists():
+        return {"seconds": 0}
+    end = timezone.now()
+    start = end - timedelta(seconds=payload.seconds)
+    last = StudySession.objects.filter(user=user, ended__isnull=False).order_by("-ended").first()
+    if last:
+        start = max(start, last.ended)
+    if (end - start).total_seconds() < 0.5:
+        return {"seconds": 0}
+    if (last and not last.history_hidden and last.mode == "auto" and last.topic_id == payload.topic_id
+            and last.subtopic_id == payload.subtopic_id and start - last.ended < timedelta(seconds=3)
+            and timezone.localdate(end) == timezone.localdate(last.started)):
+        session = last
+    else:
+        session = StudySession(user=user, started=start, mode="auto",
+                               topic_id=payload.topic_id, subtopic_id=payload.subtopic_id)
+    session.segments.append([start.isoformat(), end.isoformat()])
+    session.ended = end
+    session.seconds = round(sum((datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds()
+                                for a, b in session.segments))
+    session.save()
+    return {"seconds": session.seconds}
+
+
+@router.get("/profile")
+def get_profile(request):
+    return model_to_dict(profile(request.auth), exclude=["id", "user"])
+
+
+@router.post("/profile")
+def set_profile(request, payload: Preferences):
+    StudyProfile.objects.update_or_create(user=request.auth, defaults=payload.dict())
+    return {"ok": True}
+
+
+@router.get("/analytics")
+def analytics(request):
+    return analyse(request.auth)
+
+
+@router.get("/recommendations")
+def recommendations(request):
+    user = request.auth
+    return suggestions(user, analyse(user), profile(user), list(task_list(user)))
+
+
+@router.get("/achievements")
+def achievements(request):
+    return list(AchievementUnlock.objects.filter(user=request.auth).values("code", "created"))
+
+
+@router.get("/tasks")
+def tasks(request):
+    return list(task_list(request.auth).filter(dismissed=False).values())
+
+
+@router.get("/revisions")
+def revisions(request):
+    return list(task_list(request.auth).filter(kind="revision", dismissed=False).values())
+
+
+@router.post("/tasks")
+@transaction.atomic
+def save_task(request, payload: TaskIn):
+    user = request.auth
+    if not payload.title.strip():
+        raise HttpError(400, "Add a task title.")
+    if payload.topic_id:
+        get_object_or_404(SyllabusTopic, id=payload.topic_id)
+    if payload.subtopic_id:
+        get_object_or_404(Subtopic, id=payload.subtopic_id, topic_id=payload.topic_id)
+    task = get_object_or_404(StudyTask, user=user, id=payload.id) if payload.id else StudyTask(user=user)
+    if task.completed:
+        raise HttpError(409, "Completed tasks are saved in your history.")
+    if not task.pk and payload.suggestion and task_list(user).filter(day=payload.day, suggestion=payload.suggestion).exists():
+        return {"ok": True}
+    for key, value in payload.dict(exclude={"id"}).items():
+        setattr(task, key, value)
+    task.save()
+    return {"id": task.pk}
+
+
+@router.post("/tasks/{task_id}/complete")
+@transaction.atomic
+def complete(request, task_id: int):
+    user = request.auth
+    task = get_object_or_404(StudyTask, pk=task_id, user=user, dismissed=False)
+    if task.completed:
+        return {"ok": True}
+    task.completed = timezone.now()
+    task.save(update_fields=["completed"])
+    if task.kind == "study" and task.topic_id:
+        for offset in (1, 3, 7, 14, 30):
+            review = StudyTask.objects.create(user=user, topic_id=task.topic_id, subtopic_id=task.subtopic_id,
+                day=timezone.localdate() + timedelta(days=offset), title=f"Review {task.title}"[:200],
+                minutes=min(15, task.minutes), kind="revision")
+            RevisionSchedule.objects.create(user=user, task=review, source=task, interval=offset)
+    analyse(user, save=True)
+    return {"ok": True}
+
+
+@router.get("/attempts")
+def attempts(request):
+    return list(QuestionAttempt.objects.filter(user=request.auth).values())
+
+
+@router.post("/attempts")
+@transaction.atomic
+def answer(request, payload: Answer):
+    q = get_object_or_404(Question, id=payload.question_id)
+    if payload.choice not in (q.options or {}):
+        raise HttpError(400, "Select an available answer.")
+    score = payload.choice == q.official_answer if q.official_answer in q.options else None
+    QuestionAttempt.objects.create(user=request.auth, question=q, choice=payload.choice, correct=score)
+    from apps.accounts.models import UserSubtopicProgress
+    for sid in q.subtopics.filter(parent__isnull=False).values_list("pk", flat=True):
+        UserSubtopicProgress.objects.update_or_create(
+            user=request.auth, subtopic_id=sid, defaults={"practised": True}
+        )
+    analyse(request.auth, save=True)
+    return {"correct": score}
+
+
+@router.get("/bookmarks")
+def bookmarks(request):
+    return list(QuestionBookmark.objects.filter(user=request.auth).values_list("question_id", flat=True))
+
+
+@router.post("/bookmarks")
+def bookmark(request, payload: Bookmark):
+    q = get_object_or_404(Question, id=payload.question_id)
+    if payload.saved:
+        QuestionBookmark.objects.get_or_create(question=q, user=request.auth)
+    else:
+        QuestionBookmark.objects.filter(question=q, user=request.auth).delete()
+    return {"ok": True}
+
+
+@router.get("/sessions")
+def get_sessions(request):
+    return list(sessions(request.auth))
+
+
+@router.post("/sessions/clear")
+def clear_history(request):
+    hidden = StudySession.objects.filter(
+        user=request.auth, ended__isnull=False, history_hidden=False
+    ).update(history_hidden=True)
+    return {"hidden": hidden}
+
+
+@router.post("/sessions")
+@transaction.atomic
+def change_session(request, payload: SessionIn):
+    user = request.auth
+    type(user).objects.select_for_update().get(pk=user.pk)
+    now = timezone.now()
+    action = payload.action
+    owned = StudySession.objects.filter(user=user)
+    if action in ("manual", "start"):
+        if payload.topic_id:
+            get_object_or_404(SyllabusTopic, id=payload.topic_id)
+        if payload.task_id:
+            task = get_object_or_404(StudyTask, user=user, pk=payload.task_id)
+            payload.topic_id = task.topic_id
+            payload.subtopic_id = task.subtopic_id
+        if payload.subtopic_id:
+            get_object_or_404(Subtopic, pk=payload.subtopic_id, topic_id=payload.topic_id)
+        if owned.filter(ended=None).exists():
+            raise HttpError(409, "Finish the active timer first.")
+        s = StudySession(user=user, mode=payload.mode, started=now, running_since=now,
+                         task_id=payload.task_id, topic_id=payload.topic_id, subtopic_id=payload.subtopic_id)
+        if action == "manual":
+            if not payload.started or timezone.is_naive(payload.started):
+                raise HttpError(400, "Choose a start time.")
+            s.started = payload.started
+            s.seconds = payload.minutes * 60
+            s.ended = s.started + timedelta(seconds=s.seconds)
+            if s.ended > now or owned.filter(started__lt=s.ended, ended__gt=s.started).exists():
+                raise HttpError(409, "Choose past study time that does not overlap another session.")
+            s.mode = "manual"
+            s.running_since = None
+            s.segments = [[s.started.isoformat(), s.ended.isoformat()]]
+        elif s.mode != "stopwatch":
+            s.target = payload.minutes * 60
+    else:
+        s = get_object_or_404(owned, pk=payload.id)
+        if s.ended:
+            return {"id": s.id}
+        if action == "cancel":
+            s.delete()
+            return {"ok": True}
+        if action == "resume":
+            if not s.running_since:
+                s.running_since = now
+        else:
+            end = now
+            if s.running_since:
+                if s.target:
+                    end = min(now, s.running_since + timedelta(seconds=s.target - s.seconds))
+                s.segments.append([s.running_since.isoformat(), end.isoformat()])
+                s.seconds = int(sum((datetime.fromisoformat(b)-datetime.fromisoformat(a)).total_seconds()
+                                    for a, b in s.segments))
+                s.running_since = None
+            if action == "finish" or (s.target and s.seconds >= s.target):
+                s.ended = end
+    try:
+        s.save()
+    except IntegrityError:
+        raise HttpError(409, "Another timer is active.")
+    if s.ended:
+        analyse(user, save=True)
+    return {"id": s.pk, "seconds": s.seconds}
