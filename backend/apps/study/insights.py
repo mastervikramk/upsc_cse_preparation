@@ -21,14 +21,20 @@ def split_segments(segments):
             cursor = timezone.localtime(until)
 
 
-def analyse(user, save=False):
+def practice_themes(paper):
+    themes = Subtopic.objects.filter(parent__isnull=False).exclude(topic__exam_stage="mains")
+    # Older GS taxonomies predate the paper field.
+    return themes.filter(topic__paper__in=[paper, ""] if paper == "prelims_gs" else [paper])
+
+
+def analyse(user, save=False, paper="prelims_gs"):
     today = timezone.localdate()
     days = defaultdict(lambda: dict(seconds=0, questions=set(), revisions=0, scored=0, right=0, tasks=0, sessions=0))
     subjects = defaultdict(lambda: dict(seconds=0, scored=0, right=0, missed=[], attempted=0))
     latest = {}
     wrong = defaultdict(int)
     consecutive = defaultdict(int)
-    attempts = QuestionAttempt.objects.filter(user=user)
+    attempts = QuestionAttempt.objects.filter(user=user, question__paper=paper)
     for a in attempts.order_by("id"):
         day = days[timezone.localdate(a.created)]
         day["questions"].add(a.question_id)
@@ -106,7 +112,7 @@ def analyse(user, save=False):
         streak = 0
     done = set(UserSubtopicProgress.completed(user).values_list("subtopic_id", flat=True))
     groups = defaultdict(set)
-    for tid, sid in Subtopic.objects.filter(parent__isnull=False).values_list("topic_id", "id"):
+    for tid, sid in practice_themes(paper).values_list("topic_id", "id"):
         groups[tid].add(sid)
     earned = {
         "first": total > 0, "hour": total >= 3600, "explorer": len(latest) >= 50,
@@ -125,14 +131,14 @@ def analyse(user, save=False):
     return dict(
         revision_ids=sorted(due, key=lambda qid: due[qid]), breakdown=dict(micro_stats),
         repeated_ids=[qid for qid, count in wrong.items() if count >= 2 and latest[qid].correct is False],
-        bank_size=Question.objects.filter(exam_type="prelims").count(),
+        bank_size=Question.objects.filter(exam_type="prelims", paper=paper).count(),
         today=today.isoformat(), daily=daily, subjects=dict(subjects), weak_topics=weak_topics, streak=streak, longest=longest,
         seconds=total, attempts={k: dict(choice=v.choice, correct=v.correct) for k, v in latest.items()},
         awards=list(AchievementUnlock.objects.filter(user=user).order_by("id").values("code", "created")),
     )
 
 
-def suggestions(user, insights, profile, tasks):
+def suggestions(user, insights, profile, tasks, paper="prelims_gs"):
     today = timezone.localdate()
     planned = [t for t in tasks if t.day == today and not t.dismissed]
     pending = sum(t.minutes for t in planned if not t.completed)
@@ -158,7 +164,7 @@ def suggestions(user, insights, profile, tasks):
         if info["scored"] >= 5 and info["right"] / info["scored"] < .6:
             candidates.append((key, None, "Strengthen a weak area", "Below 60% estimated accuracy", "practice", None, 20))
     scheduled = [t.subtopic_id for t in tasks if not t.dismissed and t.day >= today and t.subtopic_id]
-    unfinished = Subtopic.objects.filter(parent__isnull=False).exclude(pk__in=done).exclude(pk__in=scheduled).annotate(
+    unfinished = practice_themes(paper).exclude(pk__in=done).exclude(pk__in=scheduled).annotate(
         weight=Count("questions")).order_by("-weight", "id")
     for micro in unfinished:
         candidates.append((micro.topic_id, micro.id, micro.name, f"{micro.weight} past questions", "study", None, 25))

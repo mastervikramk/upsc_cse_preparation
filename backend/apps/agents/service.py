@@ -31,6 +31,11 @@ def _build_pyq_context(label: str, pyqs: list[Question], cfg: LLMConfig) -> str:
         "You analyze UPSC Prelims PYQs. Extract every tested fact, concept, year reference, "
         "and why wrong options are traps. Be concise and factual."
     )
+    if pyqs[0].paper == "csat":
+        extract_system = (
+            "Analyse UPSC CSAT problems by skill, method, year and distractor. "
+            "Identify shortcuts and passage evidence. Flag missing figures and uncertain keys."
+        )
     for idx, chunk in enumerate(chunks, start=1):
         lines = "\n".join(_format_pyq_line(q) for q in chunk)
         summary = chat_complete(
@@ -43,7 +48,7 @@ def _build_pyq_context(label: str, pyqs: list[Question], cfg: LLMConfig) -> str:
     return "\n\n".join(batch_summaries)
 
 
-def _synthesize_notes(label: str, total_pyqs: int, pyq_context: str, cfg: LLMConfig) -> str:
+def _synthesize_notes(label: str, total_pyqs: int, pyq_context: str, cfg: LLMConfig, csat=False) -> str:
     system_prompt = (
         "You are a UPSC CSE Prelims mentor creating exam-focused revision notes in simple, easy-to-read language. "
         "Use short sentences and clear bullet points. Treat unverified keys as tentative. "
@@ -59,6 +64,13 @@ def _synthesize_notes(label: str, total_pyqs: int, pyq_context: str, cfg: LLMCon
         "## 4. Quick Revision\n"
         "- Give five concise takeaways for handwritten notes. Do not invent dates or citations."
     )
+    if csat:
+        system_prompt = (
+            "Create concise UPSC CSAT revision notes. Teach the method with worked examples, "
+            "time-saving checks and common traps. For comprehension, distinguish textual evidence "
+            "from assumptions. Use only supplied years. Treat unverified answers as tentative. "
+            "Do not invent missing diagrams. End with a short practice checklist."
+        )
     user_prompt = f"Topic: {label}\nTotal PYQs: {total_pyqs}\n\nPYQ Data & Insights:\n{pyq_context}"
     return chat_complete(system_prompt, user_prompt, cfg=cfg)
 
@@ -90,7 +102,7 @@ def get_or_generate_topic_note(
         model_name = "offline-preview"
     else:
         pyq_context = _build_pyq_context(topic.name, pyqs, cfg)
-        markdown = _synthesize_notes(topic.name, len(pyqs), pyq_context, cfg)
+        markdown = _synthesize_notes(topic.name, len(pyqs), pyq_context, cfg, topic.paper == "csat")
         model_name = cfg.model
 
     obj, _ = TopicNote.objects.update_or_create(
@@ -140,7 +152,7 @@ def get_or_generate_subtopic_note(
         model_name = "offline-preview"
     else:
         pyq_context = _build_pyq_context(label, pyqs, cfg)
-        markdown = _synthesize_notes(label, len(pyqs), pyq_context, cfg)
+        markdown = _synthesize_notes(label, len(pyqs), pyq_context, cfg, subtopic.topic.paper == "csat")
         model_name = cfg.model
 
     obj, _ = SubtopicNote.objects.update_or_create(
@@ -170,7 +182,18 @@ def chat_with_context(
         )
 
     context_parts = ["You are a concise UPSC CSE Prelims tutor. Answer based on the context below."]
-    if question is not None:
+    if question is not None and question.exam_type == "mains":
+        context_parts = [
+            "You are a UPSC Mains tutor. Discuss the question, directives, argument structure, "
+            "evidence, counterpoints and examples. Do not invent official answers or citations.",
+            f"{question.year} {question.get_paper_display()}: {question.question_text}",
+        ]
+    elif question is not None:
+        if question.paper == "csat":
+            context_parts.append(
+                "Teach the quickest reliable CSAT method. Explain eliminations using passage evidence "
+                "or calculations. Ask for missing figure data if necessary. Check the key independently."
+            )
         opts = "\n".join(f"{k}. {v}" for k, v in (question.options or {}).items())
         context_parts.append(
             f"Active Question ({question.year} {question.get_paper_display()}):\n{question.question_text}\n"

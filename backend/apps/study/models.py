@@ -10,6 +10,17 @@ class Owned(models.Model):
         abstract = True
 
 
+class RevisionSheet(Owned):
+    theme = models.ForeignKey("syllabus.Subtopic", on_delete=models.CASCADE)
+    reference = models.CharField(max_length=80)
+    reviews = models.PositiveIntegerField(default=0)
+    due = models.DateField()
+    last_review = models.DateField(null=True)
+
+    class Meta:
+        unique_together = ("user", "theme")
+
+
 class StudyProfile(Owned):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     goal = models.PositiveIntegerField(default=60)

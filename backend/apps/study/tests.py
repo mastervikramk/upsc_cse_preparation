@@ -9,6 +9,40 @@ from .models import StudySession, StudyTask, AchievementUnlock, QuestionAttempt
 
 
 class StudyTests(TestCase):
+    def test_csat_progress_is_independent(self):
+        q = Question.objects.create(year=2024, exam_type="prelims", paper="csat",
+                                    question_text="Example", options={"A": "1", "B": "2"}, official_answer="A")
+        self.send("attempts", question_id=q.pk, choice="B")
+        self.send("bookmarks", question_id=q.pk, saved=True)
+        gs = self.dashboard()
+        csat = self.client.get("/api/study/dashboard?csat=true").json()
+        self.assertEqual(gs["bank_size"], 0)
+        self.assertEqual(gs["attempts"], {})
+        self.assertEqual(gs["bookmarks"], [])
+        self.assertEqual(csat["bank_size"], 1)
+        self.assertFalse(csat["attempts"][str(q.pk)]["correct"])
+        self.assertEqual(csat["bookmarks"], [q.pk])
+
+    def test_sheet_plan(self):
+        from unittest.mock import patch
+        path = "/api/study/overlap"
+        self.topic.paper = "prelims_gs"
+        self.topic.order = 1
+        self.topic.save()
+        self.assertIn(self.micro.pk, [t["id"] for t in self.client.get(path).json()["themes"]])
+        key = f"overlap/{self.micro.pk}"
+        today = timezone.localdate()
+        result = self.send(key, reference="ECO-03")
+        self.assertEqual(result["due"], (today + timedelta(days=1)).isoformat())
+        self.assertEqual(self.send(key, recall="good")["reviews"], 1)
+        self.assertEqual(self.send(key, recall="good")["reviews"], 1)
+        with patch("apps.study.api.timezone.localdate", return_value=today + timedelta(days=3)):
+            result = self.send(key, recall="again")
+            self.assertEqual(result["due"], (today + timedelta(days=4)).isoformat())
+        other = get_user_model().objects.create_user("second-reader")
+        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
+        self.assertEqual(self.client.get(path).json()["sheets"], [])
+
     def setUp(self):
         self.user = get_user_model().objects.create_user("student")
         self.topic = SyllabusTopic.objects.create(name="Economy", slug="economy")

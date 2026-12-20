@@ -1,4 +1,8 @@
+import json
 from datetime import date, datetime, timedelta
+from django.conf import settings
+from django.db.models import Q
+from .models import RevisionSheet
 from typing import Literal
 
 from django.db import IntegrityError, transaction
@@ -17,6 +21,55 @@ from .models import (Roadmap, StudyProfile, StudySession, StudyTask, RevisionSch
                      QuestionAttempt, QuestionBookmark, AchievementUnlock)
 
 router = Router(auth=TokenAuth())
+
+
+def sheet_themes():
+    return Subtopic.objects.filter(
+        Q(topic__paper="prelims_gs", topic__parent=None, topic__order__gt=0, parent__isnull=False)
+        | Q(topic__paper__in=["gs1", "gs2", "gs3", "gs4"], parent__isnull=False)
+        | Q(topic__paper="essay", parent=None)
+    )
+
+
+@router.get("/overlap")
+def overlap(request):
+    mapping = json.loads((settings.BASE_DIR.parent / "data/json/study_overlap.json").read_text("utf8"))
+    themes = list(sheet_themes().select_related("topic", "parent"))
+    lookup = {t.slug: t.id for t in themes}
+    return dict(today=timezone.localdate(), themes=[
+        dict(id=t.id, name=t.name, subject=t.topic.name, topic=t.topic_id, group=t.parent.name if t.parent else "",
+             paper=t.topic.paper, links=[lookup[k] for k in mapping.get(t.slug, []) if k in lookup])
+        for t in themes
+    ], sheets=list(RevisionSheet.objects.filter(user=request.auth).values(
+        "theme_id", "reference", "reviews", "due", "last_review")))
+
+
+class SheetChange(Schema):
+    reference: str | None = Field(default=None, max_length=80)
+    recall: Literal["again", "good"] | None = None
+
+
+@router.post("/overlap/{pk}")
+@transaction.atomic
+def update_sheet(request, pk: int, payload: SheetChange):
+    theme = get_object_or_404(sheet_themes(), pk=pk)
+    today = timezone.localdate()
+    key = dict(user=request.auth, theme=theme)
+    if payload.recall:
+        sheet = get_object_or_404(RevisionSheet.objects.select_for_update(), **key)
+        if sheet.last_review != today:
+            sheet.reviews += 1
+            gap = [3, 7, 14, 30][min(sheet.reviews - 1, 3)] if payload.recall == "good" else 1
+            sheet.due = today + timedelta(days=gap)
+            sheet.last_review = today
+            sheet.save()
+    elif payload.reference and payload.reference.strip():
+        sheet, _ = RevisionSheet.objects.get_or_create(**key, defaults=dict(due=today + timedelta(days=1)))
+        sheet.reference = payload.reference.strip()
+        sheet.save()
+    else:
+        raise HttpError(400, "Enter a sheet reference.")
+    return RevisionSheet.objects.values("theme_id", "reference", "reviews", "due", "last_review").get(**key)
 
 
 class Preferences(Schema):
@@ -89,9 +142,10 @@ def set_deadline(request, payload: Deadline):
 
 
 @router.get("/dashboard")
-def dashboard(request):
+def dashboard(request, csat: bool = False):
+    paper = "csat" if csat else "prelims_gs"
     user = request.auth
-    data = analyse(user)
+    data = analyse(user, paper=paper)
     prefs = profile(user)
     tasks = list(task_list(user))
     plan, _ = Roadmap.objects.get_or_create(user=user, defaults={"initial": lambda: Roadmap.count_notes(user)})
@@ -100,8 +154,9 @@ def dashboard(request):
     return dict(**data, roadmap=roadmap, user_id=user.pk, profile=model_to_dict(prefs, exclude=["id", "user"]), configured=bool(prefs.pk),
                 tasks=list(task_list(user).filter(dismissed=False).values()),
                 sessions=list(sessions(user)), server_time=timezone.now(),
-                bookmarks=list(QuestionBookmark.objects.filter(user=user).values_list("question_id", flat=True)),
-                suggestions=suggestions(user, data, prefs, tasks))
+                bookmarks=list(QuestionBookmark.objects.filter(user=user, question__paper=paper).values_list("question_id", flat=True)),
+                mains_bookmarks=list(QuestionBookmark.objects.filter(user=user, question__exam_type="mains").values_list("question_id", flat=True)),
+                suggestions=suggestions(user, data, prefs, tasks, paper=paper))
 
 
 class ActivityIn(Schema):

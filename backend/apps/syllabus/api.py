@@ -1,3 +1,5 @@
+from typing import Literal
+
 from django.db.models import Count, F, Max, Min, Q
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
@@ -15,11 +17,11 @@ class ExamCount(Schema):
 
 
 @router.get("/prelims-counts", response=list[ExamCount])
-def prelims_counts(request):
+def prelims_counts(request, paper: Literal["prelims_gs", "csat"] = "prelims_gs"):
     # Each question links to a group and its microtheme. Use only the latter.
     return (
         Question.objects.filter(
-            exam_type="prelims", paper="prelims_gs", subtopics__parent__isnull=False,
+            exam_type="prelims", paper=paper, subtopics__parent__isnull=False,
         )
         .values("year", group=F("subtopics__parent_id"))
         .annotate(count=Count("pk", distinct=True))
@@ -163,16 +165,16 @@ def list_topic_subtopics(request, topic_id: int):
 
 
 @router.get("/full-tree", response=list[FullTopicTreeOut])
-def full_syllabus_tree(request):
-    total = Question.objects.filter(exam_type="prelims", paper="prelims_gs").count()
-    gs = Q(questions__exam_type="prelims", questions__paper="prelims_gs")
+def full_syllabus_tree(request, paper: Literal["prelims_gs", "csat"] = "prelims_gs"):
+    total = Question.objects.filter(exam_type="prelims", paper=paper).count()
+    gs = Q(questions__exam_type="prelims", questions__paper=paper)
     roots = list(
-        SyllabusTopic.objects.filter(parent__isnull=True, paper="prelims_gs", order__gt=0)
+        SyllabusTopic.objects.filter(parent__isnull=True, paper=paper, order__gt=0)
         .annotate(q_count=Count("questions", filter=gs, distinct=True))
         .order_by("order", "name")
     )
     all_subs = list(
-        Subtopic.objects.all()
+        Subtopic.objects.filter(topic__paper=paper)
         .annotate(
             q_count=Count("questions", filter=gs, distinct=True),
             q_3y=Count("questions", filter=Q(questions__year__gte=2024), distinct=True),
@@ -228,7 +230,7 @@ def full_syllabus_tree(request):
 
 @router.get("/summary", response=list[TopicSummaryRow])
 def topic_summary(request):
-    prelims = Question.objects.filter(exam_type=Question.ExamType.PRELIMS)
+    prelims = Question.objects.filter(exam_type=Question.ExamType.PRELIMS, paper="prelims_gs")
     total_all = max(1, prelims.count())
     total_since_2011 = max(1, prelims.filter(year__gte=2011).count())
     total_3y = max(1, prelims.filter(year__gte=2024).count())

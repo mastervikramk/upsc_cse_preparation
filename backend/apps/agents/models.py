@@ -1,6 +1,17 @@
 from django.db import models
+from django.conf import settings
 
 from apps.syllabus.models import Subtopic, SyllabusTopic
+
+
+class MainsNote(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    theme = models.ForeignKey(Subtopic, on_delete=models.CASCADE)
+    detailed = models.TextField()
+    revision = models.TextField()
+
+    class Meta:
+        unique_together = ("user", "theme")
 
 
 class TopicNote(models.Model):

@@ -4,6 +4,7 @@ from ninja import Query, Router, Schema
 
 from apps.syllabus.models import Subtopic, SyllabusTopic
 from .models import Question
+from .csat_pages import PAGES
 
 router = Router()
 
@@ -33,6 +34,7 @@ class QuestionOut(Schema):
     options: dict[str, str] | None
     official_answer: str
     marks: int | None
+    scan_pages: list[int]
     source_pdf_url: str
     topics: list[TopicTagOut]
     subtopics: list[SubtopicTagOut]
@@ -74,6 +76,7 @@ def _serialize_question(q: Question) -> dict:
         "official_answer": q.official_answer,
         "is_verified": q.is_verified,
         "marks": q.marks,
+        "scan_pages": PAGES.get((q.year, q.question_number), []) if q.paper == "csat" else [],
         "source_pdf_url": q.source_pdf_url,
         "topics": [{"id": t.id, "name": t.name, "slug": t.slug} for t in q.topics.all()],
         "subtopics": [

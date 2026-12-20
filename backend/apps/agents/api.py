@@ -8,6 +8,7 @@ from apps.accounts.auth import TokenAuth
 from apps.questions.models import Question
 from apps.syllabus.models import Subtopic, SyllabusTopic
 from .llm import LLMConfig, chat_complete
+from .models import MainsNote
 from .service import (
     chat_with_context,
     get_or_generate_subtopic_note,
@@ -19,6 +20,50 @@ router = Router(auth=TokenAuth())
 
 class GenerateIn(Schema):
     refresh: bool = False
+
+
+@router.get("/mains/{pk}/notes")
+def saved_mains_notes(request, pk: int):
+    return MainsNote.objects.filter(user=request.auth, theme_id=pk).values(
+        "detailed", "revision"
+    ).first() or {}
+
+
+@router.post("/mains/{pk}/notes")
+def mains_notes(request, pk: int, payload: GenerateIn):
+    theme = get_object_or_404(Subtopic, pk=pk, topic__exam_stage="mains")
+    if theme.children.exists():
+        raise HttpError(400, "Select a microtheme.")
+    key = dict(user=request.auth, theme=theme)
+    note = MainsNote.objects.filter(**key).first()
+    if not note or payload.refresh:
+        cfg = LLMConfig.from_request(request)
+        if not cfg.is_ready:
+            raise HttpError(400, "Add an AI key in Settings to generate notes.")
+        questions = Question.objects.filter(exam_type="mains", subtopics=theme).order_by("-year")
+        examples = "\n".join(f"{q.year}: {q.question_text[:650]}" for q in questions[:12])
+        focus = {
+            "essay": "Include a thesis, counterarguments, anecdotes and a worked essay outline.",
+            "gs4": "Include ethical principles, thinkers, stakeholders, dilemmas and a justified decision.",
+        }.get(theme.topic.paper, "Include dimensions, challenges, concrete examples, reforms and an answer outline.")
+        content = chat_complete(
+            "Write descriptive and analytical UPSC Mains study notes in Markdown for this microtheme. "
+            "Use clear headings and explanatory paragraphs. Define the concept and describe its context. "
+            "Explain causes, consequences, competing perspectives and trade-offs, using concrete Indian examples. "
+            "Draw out recurring demands of the supplied past questions and demonstrate how to address them. "
+            "Conclude with a balanced synthesis and actionable ways forward where relevant. "
+            "give arguments and counterarguments, and avoid invented facts, statistics or citations. "
+            + focus + " Then write a separate quick revision sheet of concise bullets. "
+            "Separate the two sections with the exact marker <<<REVISION>>>.",
+            f"{theme.topic.paper} / {theme.topic.name} / {theme.parent or ''} / {theme.name}\n{examples}", cfg=cfg,
+        )
+        detailed, _, revision = content.partition("<<<REVISION>>>")
+        if not detailed.strip() or not revision.strip():
+            raise HttpError(502, "Incomplete notes returned. Please try again.")
+        note, _ = MainsNote.objects.update_or_create(
+            **key, defaults=dict(detailed=detailed.strip(), revision=revision.strip())
+        )
+    return dict(detailed=note.detailed, revision=note.revision)
 
 
 class BriefOut(Schema):
