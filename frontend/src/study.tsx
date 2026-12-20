@@ -116,9 +116,11 @@ export type Data = {
   sessions: Session[];
   suggestions: Task[];
   bookmarks: number[];
+  mains_bookmarks: number[];
   attempts: Record<number, { choice: string; correct: boolean | null }>;
 };
 export type Target = {
+  csat?: boolean;
   topic_id?: number | null;
   subtopic_id?: number | null;
   resume?: boolean;
@@ -174,6 +176,7 @@ export const empty: Data = {
   sessions: [],
   suggestions: [],
   bookmarks: [],
+  mains_bookmarks: [],
   attempts: {},
 };
 export function study<T>(auth: AuthSession, path: string, body?: unknown) {
@@ -189,11 +192,14 @@ export function study<T>(auth: AuthSession, path: string, body?: unknown) {
 export const Study = createContext<{
   data: Data;
   auth: AuthSession | null;
+  csat: boolean;
+  selectMode: (mode: string) => void;
   tree: FullTopicTree[];
   summary: TopicSummaryRow[];
   done: Set<number>;
   target: Target;
   go: (page: Page, target?: Target) => void;
+  practiceTheme: (paper: string, topic: number, id: number) => void;
   post: (path: string, body: unknown, msg?: string) => Promise<boolean>;
   login: () => void;
   accountOpen: boolean;

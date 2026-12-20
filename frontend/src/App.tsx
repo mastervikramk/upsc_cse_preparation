@@ -41,6 +41,8 @@ import { FloatingTimer, Milestones } from "./FocusTools";
 import { useActivity, pendingActivity } from "./activity";
 import { Practice, Reader } from "./Library";
 import { Syllabus } from "./Syllabus";
+import { Mains } from "./Mains";
+import { CSAT } from "./CSAT";
 import { Companion, badges } from "./Companion";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/dm-sans";
@@ -58,6 +60,18 @@ function current(): Page {
   return nav.find(([p]) => p === hash)?.[0] || "Home";
 }
 export default function App() {
+  const [mode, setMode] = useState(
+    () => localStorage.getItem("prep.mode") || "Prelims",
+  );
+  const mains = mode === "Mains",
+    csat = mode === "CSAT";
+  function selectMode(next: string) {
+    if (next === mode) return;
+    localStorage.setItem("prep.mode", next);
+    setMode(next);
+    setFocusScope({});
+    go(page);
+  }
   const [auth, setAuth] = useState(loadAuth);
   const [tree, setTree] = useState<FullTopicTree[]>([]),
     [summary, setSummary] = useState<TopicSummaryRow[]>([]);
@@ -82,6 +96,8 @@ export default function App() {
     reading?.subtopic_id,
     !!reading && !account && !data.sessions.some((s) => !s.ended),
   );
+  const currentPaper = useRef(csat);
+  currentPaper.current = csat;
   const activeToken = useRef(auth?.token);
   activeToken.current = auth?.token;
   function go(p: Page, t: Target = {}) {
@@ -116,14 +132,19 @@ export default function App() {
     if (!a) go("Home");
   }
   async function refresh() {
-    if (!auth || activeToken.current !== auth.token) return;
+    if (
+      !auth ||
+      activeToken.current !== auth.token ||
+      currentPaper.current !== csat
+    )
+      return;
     const v = ++version.current;
     try {
       const [d, progress] = await Promise.all([
-        study<Data>(auth, "dashboard"),
+        study<Data>(auth, csat ? "dashboard?csat=true" : "dashboard"),
         fetchProgress(auth.token),
       ]);
-      if (version.current !== v) return;
+      if (version.current !== v || currentPaper.current !== csat) return;
       today.current = d.today;
       if (
         seenAwards.current &&
@@ -179,9 +200,7 @@ export default function App() {
       await toggleProgress(auth.token, id, change);
       await refresh();
       notify(
-        "stage" in change
-          ? "Syllabus progress saved"
-          : "Confidence updated",
+        "stage" in change ? "Syllabus progress saved" : "Confidence updated",
       );
       return true;
     } catch (e) {
@@ -190,8 +209,12 @@ export default function App() {
     }
   }
   useEffect(() => {
-    fetchFullTree()
-      .then(setTree)
+    let active = true;
+    setTree([]);
+    fetchFullTree(csat)
+      .then((tree) => {
+        if (active) setTree(tree);
+      })
       .catch((e) => error(String(e)));
     fetchTopicSummary()
       .then(setSummary)
@@ -202,8 +225,11 @@ export default function App() {
       setMenu(false);
     }
     window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
-  }, []);
+    return () => {
+      active = false;
+      window.removeEventListener("popstate", back);
+    };
+  }, [csat]);
   useEffect(() => {
     refresh();
     function resume() {
@@ -217,7 +243,7 @@ export default function App() {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", resume);
     };
-  }, [auth]);
+  }, [auth, csat]);
   useEffect(() => {
     if (page === "My Study" || page === "Home")
       void pendingActivity().then(refresh);
@@ -261,11 +287,31 @@ export default function App() {
         auth,
         data,
         tree,
+        csat,
+        selectMode,
         summary,
         done,
         stages,
         target,
         go,
+        practiceTheme: (paper, topic, id) => {
+          const isMains = paper !== "prelims_gs" && paper !== "csat";
+          const next = isMains
+            ? "Mains"
+            : paper === "csat"
+              ? "CSAT"
+              : "Prelims";
+          localStorage.setItem("prep.mode", next);
+          if (isMains) localStorage.setItem("prep.paper", paper);
+          setMode(next);
+          setFocusScope({});
+          go(
+            "Practice",
+            isMains
+              ? { filter: paper, subtopic_id: id }
+              : { topic_id: topic, subtopic_id: id },
+          );
+        },
         post,
         login,
         read,
@@ -346,6 +392,17 @@ export default function App() {
               )}
             </div>
           </header>
+          <div className="exam-mode" role="group" aria-label="Exam mode">
+            {["Prelims", "CSAT", "Mains"].map((label) => (
+              <button
+                key={label}
+                aria-pressed={mode === label}
+                onClick={() => selectMode(label)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {problem && (
             <div role="alert" className="error-banner">
               {problem}
@@ -356,7 +413,7 @@ export default function App() {
           )}
           <main
             data-page={page}
-            key={page + JSON.stringify(target) + auth?.username}
+            key={mode + page + JSON.stringify(target) + auth?.username}
           >
             {!access ? (
               <section className="card locked">
@@ -371,12 +428,18 @@ export default function App() {
               </section>
             ) : auth && !data.server_time ? (
               <p>Loading your workspace…</p>
+            ) : mains ? (
+              <Mains page={page} />
             ) : page === "Home" ? (
               <Home />
             ) : page === "Syllabus" ? (
               <Syllabus />
             ) : page === "Practice" ? (
-              <Practice />
+              target.csat ? (
+                <CSAT />
+              ) : (
+                <Practice />
+              )
             ) : (
               <MyStudy />
             )}

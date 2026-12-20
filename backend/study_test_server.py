@@ -39,6 +39,19 @@ def main():
                 QuestionAttempt.objects.create(user=learner, question=q, choice="B",
                     correct=False, created=timezone.now() - timedelta(days=2))
 
+    call_command("import_csat")
+    topic = SyllabusTopic.objects.create(name="History", slug="mains-history", paper="gs1", exam_stage="mains")
+    group = Subtopic.objects.create(name="Indian culture", slug="mains-culture", topic=topic)
+    leaf = Subtopic.objects.create(name="Dance", slug="mains-dance", topic=topic, parent=group)
+    prompt = Question.objects.create(year=2025, exam_type="mains", paper="gs1", marks=10, question_number=1,
+                                     question_text="Discuss Indian dance.", primary_microtheme=leaf)
+    prompt.subtopics.add(group, leaf)
+    prompt.topics.add(topic)
+    other = Subtopic.objects.create(name="Sculpture", slug="mains-sculpture", topic=topic, parent=group)
+    second = Question.objects.create(year=2024, exam_type="mains", paper="gs1", marks=10, question_number=1,
+                                     question_text="Discuss Indian sculpture.", primary_microtheme=other)
+    second.subtopics.add(group, other)
+    second.topics.add(topic)
     # Deterministic six-digit codes only in this in-memory test server.
     with patch("apps.accounts.credentials.secrets.randbelow", return_value=12345):
         call_command("runserver", "127.0.0.1:8021", use_reloader=False)

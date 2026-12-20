@@ -1,0 +1,73 @@
+.sheet-plan {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sheet-plan .sheet-tabs,
+.sheet-plan .sheet-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.sheet-plan .sheet-tabs button,
+.sheet-plan .sheet-link {
+  background: var(--soft);
+  padding: 9px 14px;
+  border-radius: 18px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--forest);
+  white-space: normal;
+}
+.sheet-plan .sheet-tabs button[aria-pressed="true"],
+.sheet-plan .sheet-link:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.sheet-plan .sheet-filters :is(input, select) {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px;
+  background: var(--ivory);
+  font: inherit;
+}
+.sheet-plan details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding: 8px 0;
+}
+.sheet-plan summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font: 600 17px var(--display);
+}
+.sheet-plan .sheet-entry {
+  padding: 10px 16px;
+  border: 0;
+  background: var(--paper);
+  border-radius: 16px;
+}
+.sheet-plan .sheet-entry summary {
+  font-size: 15px;
+}
+.sheet-plan .sheet-entry h4 {
+  margin: 15px 0 0;
+  color: var(--forest);
+}
+.sheet-plan .sheet-entry p {
+  margin: 5px 0 10px;
+}
+.sheet-plan .sheet-link {
+  margin: 4px 0;
+}
+.sheet-plan small {
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.sheet-plan strong {
+  color: var(--forest);
+}

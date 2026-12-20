@@ -74,6 +74,7 @@ export interface Question {
   question_text: string;
   options: Record<string, string> | null;
   official_answer: string;
+  scan_pages?: number[];
   source_pdf_url: string;
   topics: TopicTag[];
   subtopics: SubtopicTag[];
@@ -183,7 +184,7 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
-function aiHeaders(token: string, llm: LLMSettings): Record<string, string> {
+export function aiHeaders(token: string, llm: LLMSettings): Record<string, string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
@@ -221,8 +222,8 @@ export function fetchTopicSubtopics(topicId: number): Promise<SubtopicGroup[]> {
   return request(`/api/syllabus/topics/${topicId}/subtopics`);
 }
 
-export function fetchFullTree(): Promise<FullTopicTree[]> {
-  return request("/api/syllabus/full-tree");
+export function fetchFullTree(csat = false): Promise<FullTopicTree[]> {
+  return request("/api/syllabus/full-tree" + (csat ? "?paper=csat" : ""));
 }
 
 export type Stage = "read" | "notes" | "practised" | "revised";

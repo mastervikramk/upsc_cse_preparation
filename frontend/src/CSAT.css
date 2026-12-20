@@ -1,0 +1,90 @@
+.csat .between,
+.csat-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.csat-controls button,
+.csat-controls select,
+.csat-controls a,
+.csat-choice button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 9px 12px;
+  background: var(--soft);
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.csat button[aria-pressed="true"] {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.csat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(285px, 32%);
+  gap: 16px;
+  align-items: start;
+}
+.csat-layout .card {
+  padding: 16px;
+  min-width: 0;
+  border-radius: 24px;
+}
+.csat-page {
+  overflow: auto;
+  height: 76dvh;
+  margin-top: 12px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.csat-page img {
+  display: block;
+  max-width: none;
+  margin: auto;
+}
+.csat-sheet progress {
+  width: 100%;
+  accent-color: var(--forest);
+  margin-top: 12px;
+}
+.csat-sheet .csat-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 12px 0;
+}
+.csat-sheet .csat-controls button {
+  font-size: 12px;
+  padding: 9px 2px;
+}
+.csat-choice {
+  display: grid;
+  grid-template-columns: 30px repeat(4, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0;
+}
+.csat-choice button {
+  padding: 8px;
+}
+@container (max-width:800px) {
+  .csat-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .csat-page {
+    height: 59dvh;
+  }
+  .csat-reader .csat-controls {
+    gap: 4px;
+  }
+  .csat-reader .csat-controls > * {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+}

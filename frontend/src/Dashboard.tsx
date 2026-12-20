@@ -6,15 +6,22 @@ import { Trends } from "./StudyCurve";
 import { lastPlace } from "./Library";
 import { useStudy, duration, pct, Subject, Meter } from "./study";
 import "./Progress.css";
+import { Overlap } from "./Overlap";
 
 export function Home() {
-  const { auth, data, go } = useStudy();
-  const place = auth && lastPlace(data.user_id);
+  const { auth, data, go, csat } = useStudy();
+  const place = auth && lastPlace(data.user_id, csat);
   return (
     <div className="stack">
       <section className="hero welcome-hero">
         <div>
-          <h1>{auth ? "Welcome, " + auth.username : "UPSC Prelims"}</h1>
+          <h1>
+            {auth
+              ? "Welcome, " + auth.username
+              : csat
+                ? "UPSC CSAT"
+                : "UPSC Prelims"}
+          </h1>
           {!place && (
             <p>
               Explore past papers by subject and see which subtopics come up
@@ -28,6 +35,13 @@ export function Home() {
         <Roadmap />
       </section>
       <ExamStats />
+      <button
+        className="card between"
+        onClick={() => go("Practice", { csat: true })}
+      >
+        <strong>CSAT · GS Paper II</strong> Past papers &amp; answer keys{" "}
+        <ArrowRight />
+      </button>
     </div>
   );
 }
@@ -105,6 +119,7 @@ export function MyStudy() {
           today · {duration(data.seconds)} all time
         </span>
       </div>
+      <Overlap />
       <RevisionPicks />
       <Agenda />
       <h2>My progress</h2>

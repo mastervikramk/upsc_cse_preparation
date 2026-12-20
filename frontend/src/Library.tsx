@@ -1,3 +1,4 @@
+import { PracticeDivider } from "./PracticeDivider";
 import { NotesCheck } from "./Syllabus";
 import { useState, useEffect, useRef } from "react";
 import { News, StudyNotes } from "./Reference";
@@ -19,7 +20,7 @@ import { useActivity } from "./activity";
 
 const initialQuery = {
   q: "",
-  paper: "",
+  paper: "prelims_gs",
   year_from: 1995,
   year_to: 2026,
   page: 1,
@@ -39,16 +40,21 @@ type Place = {
 };
 const places = new WeakMap<object, Map<string, Place>>();
 const guest = {};
-export function lastPlace(user: number): Place | undefined {
+export function lastPlace(user: number, csat = false): Place | undefined {
   try {
     const place = JSON.parse(
-      localStorage.getItem("practice-place-" + user) || "null",
+      localStorage.getItem((csat ? "csat-place-" : "practice-place-") + user) ||
+        "null",
     );
     if (place?.query && place.query.page > 0) return place;
   } catch {}
 }
 
 export function Practice() {
+  const { go, csat, selectMode } = useStudy();
+  const defaults = csat
+    ? { ...initialQuery, paper: "csat", year_from: 2011 }
+    : initialQuery;
   const {
     data,
     auth,
@@ -60,7 +66,7 @@ export function Practice() {
     accountOpen,
     setFocusScope,
   } = useStudy();
-  const placeKey = JSON.stringify(target);
+  const placeKey = defaults.paper + JSON.stringify(target);
   const [positions] = useState(() => {
     const owner = auth || guest;
     const entries = places.get(owner) || new Map<string, Place>();
@@ -68,7 +74,7 @@ export function Practice() {
     return entries;
   });
   const previous = useRef(
-    target.resume ? lastPlace(data.user_id) : positions.get(placeKey),
+    target.resume ? lastPlace(data.user_id, csat) : positions.get(placeKey),
   );
   const [test, setTest] = useState(previous.current?.test || false);
   const [tab, setTab] = useState("Notes");
@@ -100,7 +106,11 @@ export function Practice() {
       .filter(([, a]) => a.correct === false)
       .map(([id]) => +id),
   );
-  const [query, setQuery] = useState(previous.current?.query || initialQuery);
+  const [query, setQuery] = useState({
+    ...defaults,
+    ...previous.current?.query,
+    paper: defaults.paper,
+  });
   const [items, setItems] = useState<Question[]>([]),
     [total, setTotal] = useState(0);
   const [busy, setBusy] = useState(false),
@@ -171,7 +181,7 @@ export function Practice() {
       if (data.user_id && !["Revision", "Repeated"].includes(filter)) {
         try {
           localStorage.setItem(
-            "practice-place-" + data.user_id,
+            (csat ? "csat-place-" : "practice-place-") + data.user_id,
             JSON.stringify(place),
           );
         } catch {}
@@ -236,9 +246,14 @@ export function Practice() {
   }, [query, topic, sub, selected]);
   const current = items.find((q) => q.id === activeId) || items[0];
   const tag = current?.subtopics[0];
+  const skill = csat && current?.subtopics.find((s) => s.parent_id);
   const dest = {
     topic_id: topic || current?.topics[0]?.id,
-    subtopic_id: sub || (topic && !activeId ? null : tag?.parent_id || tag?.id),
+    subtopic_id:
+      sub ||
+      (topic && !activeId
+        ? null
+        : (skill && skill.id) || tag?.parent_id || tag?.id),
   };
   const scope = pinned || dest;
   useEffect(() => {
@@ -279,8 +294,11 @@ export function Practice() {
     <div className="stack">
       <div className="study-tools">
         <div className="between">
-          <h1>Practice</h1>
+          <h1>{csat ? "CSAT practice" : "Practice"}</h1>
           <div className="practice-modes">
+            <button onClick={() => go("Practice", { csat: true })}>
+              CSAT papers
+            </button>
             {!test && (
               <button
                 className="mobile-chat"
@@ -335,9 +353,10 @@ export function Practice() {
           <select
             aria-label="Paper"
             value={query.paper}
-            onChange={(e) => reset({ paper: e.target.value })}
+            onChange={(e) =>
+              selectMode(e.target.value === "csat" ? "CSAT" : "Prelims")
+            }
           >
-            <option value="">All papers</option>
             <option value="prelims_gs">Prelims GS</option>
             <option value="csat">CSAT</option>
           </select>
@@ -348,8 +367,8 @@ export function Practice() {
                 value={query[k]}
                 onChange={(e) => reset({ [k]: +e.target.value })}
               >
-                {Array.from({ length: 32 }, (_, i) => (
-                  <option key={i}>{1995 + i}</option>
+                {Array.from({ length: 2027 - defaults.year_from }, (_, i) => (
+                  <option key={i}>{defaults.year_from + i}</option>
                 ))}
               </select>
             </label>
@@ -450,7 +469,36 @@ export function Practice() {
                       )}
                     </div>
                   </div>
-                  <p>{q.question_text}</p>
+                  {q.scan_pages?.length ? (
+                    <details open className="question-scan">
+                      <summary>
+                        Original figure or passage · booklet numbering may
+                        differ
+                      </summary>
+                      {q.scan_pages.map((page) => {
+                        const url =
+                          "/api/csat/papers/" + q.year + "/paper/" + page;
+                        return (
+                          <a
+                            key={page}
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <img
+                              loading="lazy"
+                              style={{ width: "100%" }}
+                              src={url}
+                              alt={"Original CSAT scan, page " + page}
+                            />
+                          </a>
+                        );
+                      })}
+                    </details>
+                  ) : null}
+                  <p style={csat ? { whiteSpace: "pre-line" } : undefined}>
+                    {q.question_text}
+                  </p>
                   {Object.entries(q.options || {}).map(([key, text]) => (
                     <button
                       key={key}
@@ -485,7 +533,11 @@ export function Practice() {
                   <div className="between">
                     <small>
                       {!valid
-                        ? "Answer unavailable · Unscored"
+                        ? csat
+                          ? q.year <= 2013
+                            ? "Decision making · Unscored"
+                            : "Dropped · Unscored"
+                          : "Answer unavailable · Unscored"
                         : (choice
                             ? (choice === q.official_answer
                                 ? "Correct"
@@ -496,7 +548,9 @@ export function Practice() {
                             : "") +
                           (q.is_verified
                             ? "Verified key"
-                            : "Unverified answer key")}
+                            : csat
+                              ? "PrepLord key · Unverified"
+                              : "Unverified answer key")}
                     </small>
                     {choice && (
                       <button onClick={() => pick({ ...picked, [q.id]: "" })}>
@@ -533,40 +587,7 @@ export function Practice() {
             </div>
           )}
         </div>
-        <div
-          className="practice-divider"
-          role="separator"
-          aria-label="Resize study panels"
-          tabIndex={0}
-          aria-orientation="vertical"
-          aria-valuemin={35}
-          aria-valuemax={65}
-          aria-valuenow={width}
-          onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
-          onPointerMove={(e) => {
-            if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-            const box = desk.current!.getBoundingClientRect();
-            const value = Math.min(
-              65,
-              Math.max(
-                35,
-                Math.round((100 * (e.clientX - box.left)) / box.width),
-              ),
-            );
-            resize(value);
-            localStorage.setItem("practice-width", String(value));
-          }}
-          onKeyDown={(e) => {
-            if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-            e.preventDefault();
-            const value = Math.min(
-              65,
-              Math.max(35, width + (e.key === "ArrowLeft" ? -2 : 2)),
-            );
-            resize(value);
-            localStorage.setItem("practice-width", String(value));
-          }}
-        />
+        <PracticeDivider width={width} resize={resize} />
         <aside className="reference card" aria-label="Study reference">
           <div className="between">
             <button
@@ -649,7 +670,7 @@ export function Practice() {
                         setSub(scope.subtopic_id);
                         setFilter("All");
                         reset({
-                          ...initialQuery,
+                          ...defaults,
                           year_from: year,
                           year_to: year,
                         });

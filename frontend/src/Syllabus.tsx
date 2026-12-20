@@ -32,7 +32,7 @@ export function NotesCheck({ id }: { id: number }) {
 }
 
 export function Syllabus() {
-  const { tree, data, stages, done, auth, login, go, toggle, target } =
+  const { csat, tree, data, stages, done, auth, login, go, toggle, target } =
     useStudy();
   const [open, setOpen] = useState(target.topic_id);
   const [filter, setFilter] = useState("All");
@@ -116,7 +116,7 @@ export function Syllabus() {
       </section>
       <small>
         Percentages in brackets show the share of all {total.toLocaleString()}{" "}
-        Prelims GS questions across all years.
+        {csat ? "CSAT" : "Prelims GS"} questions across all years.
       </small>
       <div className="track-tools">
         <input

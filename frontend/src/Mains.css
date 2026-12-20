@@ -1,0 +1,245 @@
+.exam-mode,
+.mp-tabs,
+.mp-actions,
+.mp-controls,
+.mp-head,
+.mp-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exam-mode,
+.mp-tabs {
+  background: var(--soft);
+  border-radius: 24px;
+  padding: 5px;
+  width: fit-content;
+  gap: 2px;
+  max-width: 100%;
+}
+.exam-mode {
+  margin-bottom: 22px;
+}
+.exam-mode button,
+.mp-tabs button,
+.mp-actions button,
+.mp-actions a,
+.mp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 9px 15px;
+  font-weight: 650;
+  color: var(--forest);
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  text-decoration: none;
+}
+.exam-mode button[aria-pressed="true"],
+.mp-tabs button[aria-pressed="true"],
+.mp-actions button:hover,
+.mp-actions a:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.mains {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.mp-head {
+  justify-content: space-between;
+}
+.mains small {
+  font-weight: 750;
+  color: var(--forest);
+  letter-spacing: 0.06em;
+}
+.mp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mp-stats button {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  padding: clamp(12px, 2vw, 26px);
+  text-align: left;
+  color: var(--forest);
+}
+.mp-stats button:first-child {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.mp-stats button:last-child {
+  background: #ffdfab;
+}
+.mp-stats strong {
+  display: block;
+  font-size: clamp(20px, 2.4vw, 36px);
+  margin-bottom: 6px;
+}
+.mains details,
+.mp-theme {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.mains summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 5px 0;
+}
+.mp-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 68px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+summary:has(.mp-line) {
+  list-style: none;
+}
+.mp-line > :nth-child(2),
+.mp-line > :last-child {
+  text-align: right;
+  color: var(--forest);
+}
+.mp-line > :last-child {
+  color: #a34317;
+}
+.mp-line i {
+  display: block;
+  height: 7px;
+  border-radius: 6px;
+  margin-top: 5px;
+}
+.mp-actions,
+.mp-progress {
+  margin: 14px 0;
+}
+.mp-actions button,
+.mp-actions a {
+  background: var(--soft);
+  text-align: left;
+}
+.mp-actions svg,
+.mp-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.mains label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: capitalize;
+}
+.mains input,
+.mains select,
+.mains textarea {
+  accent-color: var(--forest);
+  background: var(--ivory);
+  border: 1px solid var(--sand);
+  padding: 10px;
+  border-radius: 12px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.mains input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+.mp-controls > * {
+  flex: 1 1 155px;
+}
+.mains textarea {
+  width: 100%;
+  min-height: 92px;
+  margin-block: 12px;
+}
+.mp-question > p {
+  white-space: pre-line;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.mp-progress {
+  text-transform: capitalize;
+}
+.mp-progress progress {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--forest);
+}
+.mp-ring {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 24px auto;
+}
+.mp-ring strong {
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  border-radius: 50%;
+  height: 120px;
+  width: 120px;
+}
+@media (max-width: 650px) {
+  .mp-tabs button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .mp-stats {
+    gap: 6px;
+  }
+  .mp-stats button {
+    border-radius: 16px;
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+  .mp-stats strong {
+    font-size: 17px;
+  }
+  .mp-line {
+    grid-template-columns: minmax(0, 1fr) 60px 50px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+.mains .track-item label {
+  text-transform: none;
+}
+.mains .track-item .between {
+  flex-wrap: wrap;
+}
+.mains .track-item button {
+  color: var(--forest);
+  font-weight: 650;
+}
+.mains .track-checks select {
+  padding: 6px 10px;
+}
+@container (max-width:800px) {
+  .mains .track-checks {
+    display: flex;
+  }
+}
+
+.mains .mp-question > .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mains .mp-question > p {
+  cursor: pointer;
+}

@@ -19,7 +19,7 @@ const palette = [
 ];
 
 export function ExamStats() {
-  const { tree, go } = useStudy();
+  const { tree, go, csat } = useStudy();
   const [data, setData] = useState<Count[]>();
   const [failed, setFailed] = useState(false);
   const [period, setPeriod] = useState("all");
@@ -28,9 +28,12 @@ export function ExamStats() {
 
   useEffect(() => {
     const controller = new AbortController();
-    request<Count[]>("/api/syllabus/prelims-counts", {
-      signal: controller.signal,
-    })
+    request<Count[]>(
+      "/api/syllabus/prelims-counts" + (csat ? "?paper=csat" : ""),
+      {
+        signal: controller.signal,
+      },
+    )
       .then(setData)
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
@@ -48,7 +51,9 @@ export function ExamStats() {
     return <section className="card">Loading Prelims statistics…</section>;
   if (!data.length)
     return (
-      <section className="card">No tagged Prelims GS questions yet.</section>
+      <section className="card">
+        No tagged {csat ? "CSAT" : "Prelims GS"} questions yet.
+      </section>
     );
 
   const years = [...new Set(data.map((d) => d.year))].sort((a, b) => b - a);
@@ -95,10 +100,15 @@ export function ExamStats() {
   }
 
   return (
-    <section className="card exam" aria-label="Prelims GS distribution">
+    <section
+      className="card exam"
+      aria-label={csat ? "CSAT distribution" : "Prelims GS distribution"}
+    >
       <header>
         <div>
-          <small>PRELIMS · GENERAL STUDIES</small>
+          <small>
+            {csat ? "CSAT · GENERAL STUDIES II" : "PRELIMS · GENERAL STUDIES"}
+          </small>
           <h2>{subject ? subject.name : "Question share by subject"}</h2>
         </div>
         <select
@@ -112,7 +122,9 @@ export function ExamStats() {
           <option value="all">
             All years · {years[years.length - 1]}–{latest}
           </option>
-          {latest >= 2011 && <option value="modern">2011–{latest}</option>}
+          {!csat && latest >= 2011 && (
+            <option value="modern">2011–{latest}</option>
+          )}
           <option value="recent">
             Last 5 years · {latest - 4}–{latest}
           </option>
