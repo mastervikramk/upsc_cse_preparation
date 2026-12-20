@@ -1,0 +1,91 @@
+{
+  "Constitution and Polity": {
+    "Parliament, functioning of Executive & Judiciary": [
+      "Judiciary",
+      "Parliament",
+      "Tribunal",
+      "Parliamentary Committees",
+      "Rajya Sabha",
+      "Union Executive",
+      "Legislative Councils",
+      "State Executive"
+    ],
+    "Federalism": [
+      "Local Bodies",
+      "Centre-State Relations",
+      "Special provisions",
+      "Federalism & Decentralisation",
+      "Emergency Provisions"
+    ],
+    "Various Bodies": [
+      "Statutory Bodies",
+      "Constitutional Bodies"
+    ],
+    "Indian Constitution & SOP": [
+      "Fundamental Rights",
+      "Separation of powers",
+      "Philosophy of Constitution",
+      "DPSP",
+      "Preamble"
+    ],
+    "RPA act & Election": [
+      "Elections & Reform",
+      "RPA",
+      "Political Parties"
+    ],
+    "Comparison of Constitution": [
+      "India & USA Comparison",
+      "India & France Comparison",
+      "India & UK Comparison"
+    ]
+  },
+  "Governance & Social Justice": {
+    "Health, Education, poverty and hunger": [
+      "Poverty, Hunger & Development",
+      "Education",
+      "Health Policy & Governance",
+      "Women"
+    ],
+    "NGOs, SHGs, various groups": [
+      "NGO & others",
+      "SHG",
+      "Development process and industry"
+    ],
+    "Government policies & Welfare schemes": [
+      "Welfare Schemes & Issues"
+    ],
+    "Governance, Transparency & Accountability, Citizens Cha…": [
+      "E governance",
+      "Civil Services",
+      "Citizens' Charters",
+      "Transparency & Accountability",
+      "Corporate Governance & CSR",
+      "Governance"
+    ]
+  },
+  "International Relations": {
+    "Bilateral, regional & global groupings & agreements & …": [
+      "UN Organisations",
+      "Global Issues & Trade",
+      "Diaspora",
+      "I2U2/AUKUS/QUAD",
+      "India-Africa Relations",
+      "India-USA Relations",
+      "India-Japan Relations",
+      "NATO",
+      "SCO",
+      "India-Israel Relations"
+    ],
+    "Policies & Politics": [
+      "Neighbourhood First policy",
+      "Central Asia",
+      "Look West",
+      "South-South",
+      "Act East"
+    ],
+    "India and its neighborhood": [
+      "SAARC Countries",
+      "India - China Relations"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "Part A": {
+    "Ethics in Administration & Governance": [
+      "Governance & Philosophy",
+      "Ethics in IR",
+      "Ethics in Administration",
+      "Corruption",
+      "Transparency & Accountability",
+      "Laws & Rules",
+      "Rules & Conscience",
+      "Codes of Conduct & Ethics",
+      "Conflict of Interest",
+      "Corporate Governance & CSR"
+    ],
+    "Moral thinkers & Philosophers": [
+      "Indian",
+      "Western",
+      "Asian"
+    ],
+    "Aptitude & Values for Civil Service": [
+      "Foundational Values",
+      "Ethical Dilemmas"
+    ],
+    "Ethics and Human Interface": [
+      "Determinants & Consequences",
+      "Ethics",
+      "Role of Family, Society & Others"
+    ],
+    "Attitude & Emotional intelligence": [
+      "Emotional Intelligence",
+      "Attitude",
+      "Social Influence & Persuasion"
+    ]
+  },
+  "Case Studies": {
+    "Ethics in Administration & Governance": [
+      "Ethics in Administration and Governance (Case Studies)",
+      "Corporate Governance and Ethics in Private Sector (Case Studies)",
+      "Crisis and Disaster Management (Case Studies)",
+      "International Relations and Ethics (Case Studies)",
+      "Media and Journalism Ethics (Case Studies)",
+      "Technology and Ethics (Case Studies)"
+    ],
+    "Ethics and Human Interface": [
+      "Environmental Ethics (Case Studies)",
+      "Ethical Dilemmas and Personal Integrity (Case Studies)",
+      "Health and Medical Ethics (Case Studies)"
+    ],
+    "Aptitude & Values for Civil Service": [
+      "Public Service Delivery (Case Studies)"
+    ],
+    "Attitude & Emotional intelligence": [
+      "Social and Community Issues (Case Studies)"
+    ]
+  }
+}

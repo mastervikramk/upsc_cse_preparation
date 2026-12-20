@@ -1,0 +1,93 @@
+{
+  "Society & Social Issues": {
+    "Women, Population, Poverty & Development, Urbanization": [
+      "Urbanisation",
+      "Women",
+      "Poverty, Hunger & Development",
+      "Population related issues",
+      "Education"
+    ],
+    "Indian Society": [
+      "Tribe",
+      "Caste",
+      "Salient features",
+      "Diversity",
+      "Family and marriage"
+    ],
+    "Globalization": [
+      "Globalisation and its impact"
+    ],
+    "Social Empowerment, Communalism, Regionalism, …": [
+      "Regionalism",
+      "Secularism",
+      "Communalism",
+      "Social Empowerment"
+    ]
+  },
+  "History": {
+    "Modern India & Freedom struggle": [
+      "Personalities",
+      "British Policies",
+      "Eve of British Conquest",
+      "Gandhian Phase",
+      "Socio Religious Reform",
+      "Women Movement",
+      "East India Company Rule",
+      "Final Phase",
+      "Moderate Phase",
+      "Global Context of Freedom Struggle"
+    ],
+    "Indian culture": [
+      "Dynastic Art",
+      "Ancient India & Cultural Miscellany",
+      "Architecture",
+      "Religion & Bhakti-Sufi",
+      "Sculpture",
+      "Literature",
+      "Pre Vedic",
+      "Vedic",
+      "Dance"
+    ],
+    "History of the world": [
+      "Colonialism and Decolonization",
+      "Industrial Revolution",
+      "World Wars",
+      "American & French Revolution",
+      "Russian Revolution"
+    ],
+    "Post Independence": [
+      "Political History",
+      "Formation of states",
+      "Movements",
+      "Nation Building"
+    ]
+  },
+  "Geography": {
+    "Resources, Industries, Agriculture": [
+      "Location based",
+      "Energy resource",
+      "Water",
+      "Geopolitics",
+      "Agriculture",
+      "Vegetations"
+    ],
+    "Physical Geography, Climatology": [
+      "Climate & weather phenomena",
+      "Climate Change Impact & Policy",
+      "Distribution of oceans & continents",
+      "Landforms",
+      "Geomorphology",
+      "Sustainable Development",
+      "Drainage System",
+      "Ecosystems"
+    ],
+    "Geophysical phenomena, Oceanography": [
+      "Cyclones",
+      "Oceanography",
+      "Landslides",
+      "Volcanoes",
+      "Cryosphere",
+      "Tsunami"
+    ]
+  }
+}

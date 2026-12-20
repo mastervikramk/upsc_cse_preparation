@@ -1,0 +1,105 @@
+{
+  "Indian Economy": {
+    "Agriculture, PDS, Food processing & Land Reforms": [
+      "Cropping pattern & Irrigation",
+      "Land Reforms",
+      "Food Security",
+      "Food processing",
+      "Agriculture Marketing",
+      "Agriculture Schemes",
+      "Subsidies & Issues",
+      "Technology in Agriculture",
+      "Animal husbandry",
+      "PDS"
+    ],
+    "Planning, Resources, Growth & Employment": [
+      "Inclusive Growth",
+      "Economic & Industrial Schemes",
+      "Economy Conceptual",
+      "Employment",
+      "Growth & Development",
+      "Digital Economy"
+    ],
+    "Liberalisation, Industrial Policy & Growth, Infrastruct…": [
+      "Manufacturing",
+      "Energy",
+      "Infrastructure",
+      "Liberalisation"
+    ],
+    "Government Budgeting": [
+      "Budget",
+      "Taxation"
+    ],
+    "Investment models": [
+      "FDI",
+      "PPP"
+    ]
+  },
+  "Internal Security": {
+    "Border Management, Organized crime & Terroris…": [
+      "Border management",
+      "Terrorism",
+      "Maritime Security",
+      "Organized Crime",
+      "Security forces",
+      "Airspace"
+    ],
+    "Development & Extremism, State and Non-State actors": [
+      "Left Wing Extremism",
+      "NE Insurgency",
+      "State Actors",
+      "J&K",
+      "Radicalisation",
+      "Security Acts",
+      "Mob violence"
+    ],
+    "Social Media, Cyber security & Money-laundering": [
+      "Cyber Security",
+      "Social Media",
+      "Money laundering"
+    ]
+  },
+  "Science & Technology": {
+    "Applications, IPR": [
+      "Health Science & Biotech",
+      "Space",
+      "Biotech",
+      "Emerging Tech",
+      "IPR",
+      "IT & Computer",
+      "Nanotechnology",
+      "Material Science",
+      "Nuclear",
+      "Defence"
+    ],
+    "Development, Achievements & Indigenization": [
+      "R&D",
+      "Achievements",
+      "Nobel Prize"
+    ]
+  },
+  "Environment and Biodiversity": {
+    "Conservation, Pollution & EIA": [
+      "Initiatives",
+      "Ecosystems",
+      "Climate Change Impact & Policy",
+      "Pollution",
+      "Renewable Energy",
+      "EIA",
+      "Sustainable Development"
+    ]
+  },
+  "Disaster Management": {
+    "Disaster Management": [
+      "Risk and vulnerability",
+      "Cloudbursts Management",
+      "Earthquake Management",
+      "Sendai Framework",
+      "Urban Floods Management",
+      "Dam Failures & Others",
+      "Drought Management",
+      "Landslides Management",
+      "Tsunami Management"
+    ]
+  }
+}
