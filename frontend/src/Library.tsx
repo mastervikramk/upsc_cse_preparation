@@ -1,3 +1,5 @@
+import { Figure } from "./Motion";
+import { useIndicator } from "./navigation";
 import { PracticeDivider } from "./PracticeDivider";
 import { NotesCheck } from "./Syllabus";
 import { useState, useEffect, useRef } from "react";
@@ -14,7 +16,14 @@ import {
   loadLLMSettings,
   TopicNoteResponse,
 } from "./api";
-import { Target, PageTitle, useStudy, TopicSelect, MicroSelect, Modal } from "./study";
+import {
+  Target,
+  PageTitle,
+  useStudy,
+  TopicSelect,
+  MicroSelect,
+  Modal,
+} from "./study";
 import { MarkdownView } from "./MarkdownView";
 import { useActivity } from "./activity";
 
@@ -66,7 +75,9 @@ export function Practice() {
     accountOpen,
     setFocusScope,
   } = useStudy();
-  const placeKey = defaults.paper + JSON.stringify(target);
+  // The paper is already in the prefix, whether we arrived via Home or the paper picker.
+  const placeKey =
+    defaults.paper + JSON.stringify({ ...target, paperKey: undefined });
   const [positions] = useState(() => {
     const owner = auth || guest;
     const entries = places.get(owner) || new Map<string, Place>();
@@ -78,11 +89,19 @@ export function Practice() {
   );
   const [test, setTest] = useState(previous.current?.test || false);
   const [tab, setTab] = useState("Notes");
+  const practiceModes = useIndicator<HTMLDivElement>(test);
+  const referenceTabs = useIndicator<HTMLDivElement>(tab);
+  const referenceOptions = [
+    "Notes",
+    ...(csat ? [] : ["Current affairs"]),
+    "Discuss",
+    "General chat",
+  ];
   const [activeId, setActiveId] = useState(previous.current?.question);
   const [pinned, pin] = useState<Target | undefined>(previous.current?.pinned);
   const [wide, setWide] = useState(false);
   const [font, setFont] = useState(17);
-  const [mobileReader, showReader] = useState(false);
+  const [mobileReader, showReader] = useState(!!target.notes);
   const [width, resize] = useState(
     () => Number(localStorage.getItem("practice-width")) || 49,
   );
@@ -97,6 +116,7 @@ export function Practice() {
   const [filter, setFilter] = useState(
     previous.current?.filter || target.filter || "All",
   );
+  const filters = useIndicator<HTMLDivElement>(filter);
   const [queue] = useState({
     Revision: data.revision_ids,
     Repeated: data.repeated_ids,
@@ -113,11 +133,14 @@ export function Practice() {
   });
   const [items, setItems] = useState<Question[]>([]),
     [total, setTotal] = useState(0);
-  const [busy, setBusy] = useState(false),
+  const lastSearch = useRef(query.q);
+  const [busy, setBusy] = useState(true),
     [saving, setSaving] = useState(false);
   const [picked, pick] = useState<Record<number, string>>({});
-  const subset =
-    filter === "Revision" || filter === "Repeated"
+  const [specific, showSpecific] = useState(target.question_id);
+  const subset = specific
+    ? [specific]
+    : filter === "Revision" || filter === "Repeated"
       ? queue[filter]
       : filter === "Mistakes"
         ? ids
@@ -130,6 +153,7 @@ export function Practice() {
   function reset(change: Partial<typeof query> = {}) {
     setBusy(true);
     previous.current = undefined;
+    showSpecific(undefined);
     setActiveId(undefined);
     if (!pinned && tab !== "General chat") setTab("Notes");
     showReader(false);
@@ -187,7 +211,7 @@ export function Practice() {
         } catch {}
       }
     };
-    if (el?.clientHeight) {
+    if (el?.clientHeight && !wide) {
       save();
       el.addEventListener("scroll", save);
       return () => el.removeEventListener("scroll", save);
@@ -212,33 +236,38 @@ export function Practice() {
   useEffect(() => {
     let active = true;
     setBusy(true);
-    const id = setTimeout(async () => {
-      try {
-        const res =
-          selected === ""
-            ? { items: [], total: 0 }
-            : await fetchQuestions({
-                ...query,
-                topic_id: topic,
-                subtopic_id: sub,
-                ids: selected,
-                page: subset ? 1 : query.page,
-                page_size: subset ? 400 : query.page_size,
-              });
-        if (active) {
-          if (filter === "Revision") {
-            const order = new Map(queue.Revision.map((id, i) => [id, i]));
-            res.items.sort((a, b) => order.get(a.id)! - order.get(b.id)!);
+    const typing = lastSearch.current !== query.q;
+    lastSearch.current = query.q;
+    const id = setTimeout(
+      async () => {
+        try {
+          const res =
+            selected === ""
+              ? { items: [], total: 0 }
+              : await fetchQuestions({
+                  ...query,
+                  topic_id: topic,
+                  subtopic_id: sub,
+                  ids: selected,
+                  page: subset ? 1 : query.page,
+                  page_size: subset ? 400 : query.page_size,
+                });
+          if (active) {
+            if (filter === "Revision") {
+              const order = new Map(queue.Revision.map((id, i) => [id, i]));
+              res.items.sort((a, b) => order.get(a.id)! - order.get(b.id)!);
+            }
+            setItems(res.items);
+            setTotal(res.total);
           }
-          setItems(res.items);
-          setTotal(res.total);
+        } catch (e) {
+          if (active) error(String(e));
+        } finally {
+          if (active) setBusy(false);
         }
-      } catch (e) {
-        if (active) error(String(e));
-      } finally {
-        if (active) setBusy(false);
-      }
-    }, 150);
+      },
+      typing ? 150 : 0,
+    );
     return () => {
       active = false;
       clearTimeout(id);
@@ -292,15 +321,17 @@ export function Practice() {
   );
   return (
     <div className="stack">
-      <div className="study-tools">
+      <div className="study-tools" data-panel="filters">
         <div className="between">
           <PageTitle>
             <h1>{csat ? "CSAT practice" : "Practice"}</h1>
           </PageTitle>
-          <div className="practice-modes">
-            <button onClick={() => go("Practice", { csat: true })}>
-              CSAT papers
-            </button>
+          <div ref={practiceModes} className="practice-modes">
+            {csat && (
+              <button onClick={() => go("Practice", { csat: true })}>
+                CSAT papers
+              </button>
+            )}
             {!test && (
               <button
                 className="mobile-chat"
@@ -352,20 +383,22 @@ export function Practice() {
               reset();
             }}
           />
-          {(["year_from", "year_to"] as const).map((k) => (
-            <label key={k}>
-              {k === "year_from" ? "From" : "To"}{" "}
-              <select
-                value={query[k]}
-                onChange={(e) => reset({ [k]: +e.target.value })}
-              >
-                {Array.from({ length: 2027 - defaults.year_from }, (_, i) => (
-                  <option key={i}>{defaults.year_from + i}</option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <div className="tabs">
+          <div className="practice-years">
+            {(["year_from", "year_to"] as const).map((k) => (
+              <label key={k}>
+                {k === "year_from" ? "From" : "To"}{" "}
+                <select
+                  value={query[k]}
+                  onChange={(e) => reset({ [k]: +e.target.value })}
+                >
+                  {Array.from({ length: 2027 - defaults.year_from }, (_, i) => (
+                    <option key={i}>{defaults.year_from + i}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <div ref={filters} className="tabs">
             {[
               "All",
               "Bookmarks",
@@ -395,10 +428,31 @@ export function Practice() {
           </div>
         </div>
       </div>
+      {specific && (
+        <button className="text-action" onClick={() => reset()}>
+          Show all questions
+        </button>
+      )}
       <p>
-        {busy ? "Loading…" : total + " questions"} · This page — {right}{" "}
-        correct, {scored.length - right} incorrect,{" "}
-        {answered.length - scored.length} unscored
+        {busy && !items.length ? (
+          "Loading…"
+        ) : (
+          <Figure id="practice.total" value={total} suffix=" questions" />
+        )}{" "}
+        · This page — <Figure id="practice.right" value={right} ms={300} />{" "}
+        correct,{" "}
+        <Figure
+          id="practice.incorrect"
+          value={scored.length - right}
+          ms={300}
+        />{" "}
+        incorrect,{" "}
+        <Figure
+          id="practice.unscored"
+          value={answered.length - scored.length}
+          ms={300}
+        />{" "}
+        unscored
       </p>
       <div
         ref={desk}
@@ -410,154 +464,158 @@ export function Practice() {
         }
         style={{ gridTemplateColumns: width + "% 18px minmax(0,1fr)" }}
       >
-        <div ref={list} className="question-list stack">
+        <div
+          ref={list}
+          className="question-list stack"
+          aria-busy={busy}
+          inert={busy}
+        >
           {!busy && !items.length && (
             <section className="card">
               No questions here yet. Try another filter or subject.
             </section>
           )}
-          {!busy &&
-            items.map((q) => {
-              const choice = picked[q.id];
-              const valid =
-                !!q.official_answer && !!q.options?.[q.official_answer];
-              const saved = data.bookmarks.includes(q.id);
-              return (
-                <article
-                  className="card question"
-                  key={q.id}
-                  data-current={!test && current === q}
-                  onClick={() => {
-                    setActiveId(q.id);
-                  }}
-                >
-                  <div className="between">
-                    <span className="tag">
-                      {q.year} · {q.paper_label} · Q{q.question_number || q.id}
-                    </span>
-                    <div className="row">
-                      <button
-                        aria-label="Bookmark"
-                        aria-pressed={saved}
-                        onClick={() =>
-                          post("bookmarks", {
-                            question_id: q.id,
-                            saved: !saved,
-                          })
-                        }
-                      >
-                        <Bookmark fill={saved ? "currentColor" : "none"} />
-                      </button>
-                      {!test && (
-                        <button onClick={() => openQuestion(q, "Notes")}>
-                          <BookOpen /> Notes
-                        </button>
-                      )}
-                      {!test && (
-                        <button onClick={() => openQuestion(q, "Discuss")}>
-                          <MessagesSquare />
-                          Discuss
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  {q.scan_pages?.length ? (
-                    <details open className="question-scan">
-                      <summary>
-                        Original figure or passage · booklet numbering may
-                        differ
-                      </summary>
-                      {q.scan_pages.map((page) => {
-                        const url =
-                          "/api/csat/papers/" + q.year + "/paper/" + page;
-                        return (
-                          <a
-                            key={page}
-                            href={url}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <img
-                              loading="lazy"
-                              style={{ width: "100%" }}
-                              src={url}
-                              alt={"Original CSAT scan, page " + page}
-                            />
-                          </a>
-                        );
-                      })}
-                    </details>
-                  ) : null}
-                  <p style={csat ? { whiteSpace: "pre-line" } : undefined}>
-                    {q.question_text}
-                  </p>
-                  {Object.entries(q.options || {}).map(([key, text]) => (
+          {items.map((q) => {
+            const choice = picked[q.id];
+            const valid =
+              !!q.official_answer && !!q.options?.[q.official_answer];
+            const saved = data.bookmarks.includes(q.id);
+            return (
+              <article
+                className="card question"
+                key={q.id}
+                data-current={!test && current === q}
+                onClick={() => {
+                  setActiveId(q.id);
+                }}
+              >
+                <div className="between">
+                  <span className="tag">
+                    {q.year} · {csat ? "GS II (CSAT)" : "GS I"} · Q
+                    {q.question_number || q.id}
+                  </span>
+                  <div className="row">
                     <button
-                      key={key}
-                      disabled={saving || !!choice}
-                      className={
-                        "option " +
-                        (choice && valid && key === q.official_answer
-                          ? "correct"
-                          : choice === key
-                            ? valid
-                              ? "wrong"
-                              : "chosen"
-                            : "")
+                      aria-label="Bookmark"
+                      aria-pressed={saved}
+                      onClick={() =>
+                        post("bookmarks", {
+                          question_id: q.id,
+                          saved: !saved,
+                        })
                       }
-                      onClick={async () => {
-                        setSaving(true);
-                        if (
-                          !auth ||
-                          (await post("attempts", {
-                            question_id: q.id,
-                            choice: key,
-                          }))
-                        )
-                          pick((prev) => ({ ...prev, [q.id]: key }));
-                        setSaving(false);
-                      }}
                     >
-                      <b>{key}</b>
-                      {text}
+                      <Bookmark fill={saved ? "currentColor" : "none"} />
                     </button>
-                  ))}
-                  <div className="between">
-                    <small>
-                      {!valid
-                        ? csat
-                          ? q.year <= 2013
-                            ? "Decision making · Unscored"
-                            : "Dropped · Unscored"
-                          : "Answer unavailable · Unscored"
-                        : (choice
-                            ? (choice === q.official_answer
-                                ? "Correct"
-                                : "Incorrect") +
-                              " · Answer " +
-                              q.official_answer +
-                              " · "
-                            : "") +
-                          (q.is_verified
-                            ? "Verified key"
-                            : csat
-                              ? "PrepLord key · Unverified"
-                              : "Unverified answer key")}
-                    </small>
-                    {choice && (
-                      <button onClick={() => pick({ ...picked, [q.id]: "" })}>
-                        Try again
+                    {!test && (
+                      <button onClick={() => openQuestion(q, "Notes")}>
+                        <BookOpen /> Notes
+                      </button>
+                    )}
+                    {!test && (
+                      <button onClick={() => openQuestion(q, "Discuss")}>
+                        <MessagesSquare />
+                        Discuss
                       </button>
                     )}
                   </div>
-                  <small>{q.subtopics.map((s) => s.name).join(" / ")}</small>
-                  {!test &&
-                    q.subtopics
-                      .filter((s) => s.parent_id)
-                      .map((m) => <NotesCheck key={m.id} id={m.id} />)}
-                </article>
-              );
-            })}
+                </div>
+                {q.scan_pages?.length ? (
+                  <details open className="question-scan">
+                    <summary>
+                      Original figure or passage · booklet numbering may differ
+                    </summary>
+                    {q.scan_pages.map((page) => {
+                      const url =
+                        "/api/csat/papers/" + q.year + "/paper/" + page;
+                      return (
+                        <a
+                          key={page}
+                          href={url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <img
+                            loading="lazy"
+                            style={{ width: "100%" }}
+                            src={url}
+                            alt={"Original CSAT scan, page " + page}
+                          />
+                        </a>
+                      );
+                    })}
+                  </details>
+                ) : null}
+                <p style={csat ? { whiteSpace: "pre-line" } : undefined}>
+                  {q.question_text}
+                </p>
+                {Object.entries(q.options || {}).map(([key, text]) => (
+                  <button
+                    key={key}
+                    disabled={saving || !!choice}
+                    className={
+                      "option " +
+                      (choice && valid && key === q.official_answer
+                        ? "correct"
+                        : choice === key
+                          ? valid
+                            ? "wrong"
+                            : "chosen"
+                          : "")
+                    }
+                    onClick={async () => {
+                      setSaving(true);
+                      if (
+                        !auth ||
+                        (await post("attempts", {
+                          question_id: q.id,
+                          choice: key,
+                        }))
+                      )
+                        pick((prev) => ({ ...prev, [q.id]: key }));
+                      setSaving(false);
+                    }}
+                  >
+                    <b>{key}</b>
+                    {text}
+                  </button>
+                ))}
+                <div className="between">
+                  <small>
+                    {!valid
+                      ? csat
+                        ? q.year <= 2013
+                          ? "Decision making · Unscored"
+                          : "Dropped · Unscored"
+                        : "Answer unavailable · Unscored"
+                      : (choice
+                          ? (choice === q.official_answer
+                              ? "Correct"
+                              : "Incorrect") +
+                            " · Answer " +
+                            q.official_answer +
+                            " · "
+                          : "") +
+                        (q.is_verified
+                          ? "Verified key"
+                          : csat
+                            ? "PrepLord key · Unverified"
+                            : "Unverified answer key")}
+                  </small>
+                  {choice && (
+                    <button onClick={() => pick({ ...picked, [q.id]: "" })}>
+                      Try again
+                    </button>
+                  )}
+                </div>
+                <small>{q.subtopics.map((s) => s.name).join(" / ")}</small>
+                {!test &&
+                  q.subtopics
+                    .filter((s) => s.parent_id)
+                    .map((m) => <NotesCheck key={m.id} id={m.id} />)}
+              </article>
+            );
+          })}
           {pages > 1 && (
             <div className="between">
               <button
@@ -623,18 +681,16 @@ export function Practice() {
               </button>
             </div>
           </div>
-          <div className="reference-tabs">
-            {["Notes", "Current affairs", "Discuss", "General chat"].map(
-              (name) => (
-                <button
-                  key={name}
-                  aria-pressed={tab === name}
-                  onClick={() => setTab(name)}
-                >
-                  {name}
-                </button>
-              ),
-            )}
+          <div ref={referenceTabs} className="reference-tabs">
+            {referenceOptions.map((name) => (
+              <button
+                key={name}
+                aria-pressed={tab === name}
+                onClick={() => setTab(name)}
+              >
+                {name}
+              </button>
+            ))}
           </div>
           {!auth ? (
             <button className="primary" onClick={login}>
@@ -680,7 +736,7 @@ export function Practice() {
               >
                 <Reader inline target={{}} close={() => setTab("Notes")} />
               </div>
-              {tab === "Current affairs" && (
+              {!csat && tab === "Current affairs" && (
                 <div className="reference-body" style={{ fontSize: font }}>
                   {label ? (
                     <News key={path} path={path} label={label} />

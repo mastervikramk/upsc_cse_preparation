@@ -1,6 +1,24 @@
 .mobile-chat {
   display: none;
 }
+.practice-years {
+  display: flex;
+  gap: 12px;
+}
+@container (max-width: 440px) {
+  .study-tools .filters > select,
+  .practice-years {
+    width: 100%;
+  }
+  .practice-years label,
+  .practice-years select {
+    flex: auto;
+    min-width: 0;
+  }
+  .practice-years select {
+    padding-inline: 8px;
+  }
+}
 @media (max-width: 900px) {
   .mobile-chat {
     display: inline-flex;
@@ -23,16 +41,28 @@
   grid-template-rows: minmax(0, 1fr);
   scroll-margin-top: 12px;
 }
-.practice-desk.testing,
-.practice-desk.expanded {
-  grid-template-columns: 100% !important;
-}
-.testing .reference,
-.testing .practice-divider,
-.expanded .question-list,
-.expanded .practice-divider,
 .return-questions {
   display: none;
+}
+@media (min-width: 901px) {
+  .practice-desk {
+    overflow: clip;
+    transition: grid-template-columns 350ms var(--page-ease);
+  }
+  .practice-desk:has(.practice-divider:active) {
+    transition: none;
+  }
+  .practice-desk.testing {
+    grid-template-columns: 100% 0px minmax(0, 1fr) !important;
+  }
+  .practice-desk.expanded {
+    grid-template-columns: 0% 0px minmax(0, 1fr) !important;
+  }
+  .practice-desk.testing .reference,
+  .practice-desk:is(.expanded, .testing) .practice-divider,
+  .practice-desk.expanded .question-list {
+    visibility: hidden;
+  }
 }
 .question-list,
 .reference-body {
@@ -80,9 +110,6 @@
   flex-direction: column;
   border-radius: 24px;
   min-width: 0;
-}
-.practice-desk.testing .reference {
-  display: none;
 }
 .reference > .between {
   gap: 4px;
@@ -162,9 +189,14 @@
   }
   .practice-divider,
   .expand-notes,
+  .practice-desk.testing .reference,
   .practice-desk:not(.reading) .reference,
   .practice-desk.reading .question-list {
     display: none;
+  }
+  .practice-desk.reading .reference,
+  .practice-desk:not(.reading) .question-list {
+    animation: enter-panel 220ms ease-out;
   }
   .return-questions {
     display: inline-flex;

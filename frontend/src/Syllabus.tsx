@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { ChevronDown, NotebookPen } from "lucide-react";
 import { Preparation } from "./api";
-import { Meter, Subject, duration, pct, useStudy } from "./study";
+import { Meter, Subject, duration, pct, PageTitle, useStudy } from "./study";
 import "./Syllabus.css";
+import { Figure } from "./Motion";
+import { useReorder } from "./navigation";
 
 const legend = [
   "Unrated",
@@ -27,6 +29,30 @@ export function NotesCheck({ id }: { id: number }) {
         <NotebookPen size={16} />
         {entry?.notes ? "Notes prepared ✓" : "Mark notes prepared"}
       </button>
+    </div>
+  );
+}
+
+function SubjectFold({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: ReactNode;
+}) {
+  const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
+  return (
+    <div
+      className="syllabus-fold"
+      data-open={open}
+      inert={!open}
+      aria-hidden={!open}
+      onTransitionEnd={(e) => {
+        if (e.target === e.currentTarget && !open) setMounted(false);
+      }}
+    >
+      <div>{mounted && children}</div>
     </div>
   );
 }
@@ -89,12 +115,25 @@ export function Syllabus() {
       (a, b) =>
         Number(b.id === target.topic_id) - Number(a.id === target.topic_id),
     );
+  const list = useReorder<HTMLDivElement>(
+    matches.map((t) => t.id + ":" + t.groups.length).join(",") + filter + term,
+  );
+  if (!tree.length) return <div role="status">Loading syllabus…</div>;
   return (
-    <div className="stack tracker">
-      <section className="track-head">
+    <div className="stack tracker" ref={list}>
+      <section className="track-head" data-panel="syllabus">
         <div className="between">
-          <h1>My syllabus</h1>
-          <strong>{pct(prepared, all.length)} notes prepared</strong>
+          <PageTitle>
+            <h1>My syllabus</h1>
+          </PageTitle>
+          <strong>
+            <Figure
+              id="syllabus.pct"
+              value={(100 * prepared) / (all.length || 1)}
+              suffix="%"
+            />{" "}
+            notes prepared
+          </strong>
         </div>
         <Meter
           id="syllabus.meter"
@@ -108,7 +147,9 @@ export function Syllabus() {
             [rated, "Confidence rated"],
           ].map(([n, title]) => (
             <div key={title}>
-              <b>{n}</b>
+              <b>
+                <Figure id={"syllabus." + title} value={Number(n)} />
+              </b>
               <span>{title}</span>
             </div>
           ))}
@@ -119,9 +160,10 @@ export function Syllabus() {
       </section>
       <small>
         Percentages in brackets show the share of all {total.toLocaleString()}{" "}
-        {csat ? "CSAT" : "Prelims GS"} questions across all years.
+        {csat ? "Prelims GS II (CSAT)" : "Prelims GS I"} questions across all
+        years.
       </small>
-      <div className="track-tools">
+      <div className="track-tools" data-panel="filters">
         <input
           type="search"
           aria-label="Search syllabus"
@@ -209,8 +251,13 @@ export function Syllabus() {
               </span>
               <span>
                 <small>
-                  {covered}/{micro.length} notes prepared ·{" "}
-                  {pct(covered, micro.length)}
+                  <Figure id={"subject.covered." + t.id} value={covered} />/
+                  {micro.length} notes prepared ·{" "}
+                  <Figure
+                    id={"subject.pct." + t.id}
+                    value={(100 * covered) / (micro.length || 1)}
+                    suffix="%"
+                  />
                 </small>
                 <Meter
                   id={"subject.meter." + t.id}
@@ -243,99 +290,97 @@ export function Syllabus() {
                 }),
               )}
             </div>
-            {expanded && (
-              <>
-                <div className="between track-actions">
-                  <small>
-                    {duration(stats?.seconds || 0)} studied · Accuracy{" "}
-                    {stats?.scored ? pct(stats.right, stats.scored) : "—"}
-                  </small>
-                  <div className="row">
-                    <button
-                      className="primary"
-                      onClick={() => go("Practice", dest)}
-                    >
-                      Practice
-                    </button>
-                  </div>
+            <SubjectFold open={expanded}>
+              <div className="between track-actions">
+                <small>
+                  {duration(stats?.seconds || 0)} studied · Accuracy{" "}
+                  {stats?.scored ? pct(stats.right, stats.scored) : "—"}
+                </small>
+                <div className="row">
+                  <button
+                    className="primary"
+                    onClick={() => go("Practice", dest)}
+                  >
+                    Practice
+                  </button>
                 </div>
-                {t.groups.map((g) => {
-                  const sub = { ...dest, subtopic_id: g.id };
-                  return (
-                    <details key={g.id} open={searching}>
-                      <summary>
-                        {g.name} {share(g.question_count)}{" "}
-                        <small>
-                          {g.children.filter((m) => done.has(m.id)).length}/
-                          {g.children.length} notes prepared
-                        </small>
-                      </summary>
-                      <div className="row">
-                        <button onClick={() => go("Practice", sub)}>
-                          {g.question_count} PYQs →
-                        </button>
-                      </div>
-                      {g.visible.map((m) => {
-                        const row = stages[m.id];
-                        const target = { ...dest, subtopic_id: m.id };
-                        return (
-                          <div className="track-item" key={m.id}>
-                            <div className="between">
-                              <b>
-                                {m.name} {share(m.question_count)}
-                              </b>
-                              <div className="row">
-                                <button onClick={() => go("Practice", target)}>
-                                  {m.question_count} PYQs →
-                                </button>
-                              </div>
-                            </div>
-                            <div className="track-checks">
-                              <label>
-                                <input
-                                  type="checkbox"
-                                  aria-label={m.name + " Notes prepared"}
-                                  checked={!!row?.notes}
-                                  onChange={(e) =>
-                                    toggle(m.id, {
-                                      stage: "notes",
-                                      completed: e.target.checked,
-                                    })
-                                  }
-                                />
-                                Notes prepared
-                              </label>
-                              <label className="confidence-choice">
-                                Confidence
-                                <select
-                                  aria-label={"Confidence for " + m.name}
-                                  value={row?.confidence ?? ""}
-                                  onChange={(e) =>
-                                    toggle(m.id, {
-                                      confidence:
-                                        e.target.value === ""
-                                          ? null
-                                          : Number(e.target.value),
-                                    })
-                                  }
-                                >
-                                  <option value="">Unrated</option>
-                                  {[0, 1, 2, 3, 4, 5].map((n) => (
-                                    <option key={n} value={n}>
-                                      {n} / 5
-                                    </option>
-                                  ))}
-                                </select>
-                              </label>
+              </div>
+              {t.groups.map((g) => {
+                const sub = { ...dest, subtopic_id: g.id };
+                return (
+                  <details key={g.id} open={searching}>
+                    <summary>
+                      {g.name} {share(g.question_count)}{" "}
+                      <small>
+                        {g.children.filter((m) => done.has(m.id)).length}/
+                        {g.children.length} notes prepared
+                      </small>
+                    </summary>
+                    <div className="row">
+                      <button onClick={() => go("Practice", sub)}>
+                        {g.question_count} PYQs →
+                      </button>
+                    </div>
+                    {g.visible.map((m) => {
+                      const row = stages[m.id];
+                      const target = { ...dest, subtopic_id: m.id };
+                      return (
+                        <div className="track-item" key={m.id}>
+                          <div className="between">
+                            <b>
+                              {m.name} {share(m.question_count)}
+                            </b>
+                            <div className="row">
+                              <button onClick={() => go("Practice", target)}>
+                                {m.question_count} PYQs →
+                              </button>
                             </div>
                           </div>
-                        );
-                      })}
-                    </details>
-                  );
-                })}
-              </>
-            )}
+                          <div className="track-checks">
+                            <label>
+                              <input
+                                type="checkbox"
+                                aria-label={m.name + " Notes prepared"}
+                                checked={!!row?.notes}
+                                onChange={(e) =>
+                                  toggle(m.id, {
+                                    stage: "notes",
+                                    completed: e.target.checked,
+                                  })
+                                }
+                              />
+                              Notes prepared
+                            </label>
+                            <label className="confidence-choice">
+                              Confidence
+                              <select
+                                aria-label={"Confidence for " + m.name}
+                                value={row?.confidence ?? ""}
+                                onChange={(e) =>
+                                  toggle(m.id, {
+                                    confidence:
+                                      e.target.value === ""
+                                        ? null
+                                        : Number(e.target.value),
+                                  })
+                                }
+                              >
+                                <option value="">Unrated</option>
+                                {[0, 1, 2, 3, 4, 5].map((n) => (
+                                  <option key={n} value={n}>
+                                    {n} / 5
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </details>
+                );
+              })}
+            </SubjectFold>
           </section>
         );
       })}

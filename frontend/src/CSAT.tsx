@@ -8,15 +8,17 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { request } from "./api";
-import { useStudy } from "./study";
+import { PageTitle, useStudy } from "./study";
 import "./CSAT.css";
+import { Figure, Progress } from "./Motion";
+import { useIndicator } from "./navigation";
 
 type Paper = { year: number; paper: number; key: number };
 const blank = "-".repeat(80);
 const count = (value = blank) => value.replace(/-/g, "").length;
 
 export function CSAT() {
-  const { auth, go, login, csat } = useStudy();
+  const { auth, go, login } = useStudy();
   const [papers, setPapers] = useState<Paper[]>();
   const [sheets, setSheets] = useState<Record<string, string>>({});
   const [year, choose] = useState(Number(localStorage.getItem("csat-year")));
@@ -53,11 +55,14 @@ export function CSAT() {
       active = false;
     };
   }, [auth?.id]);
+  const tabs = useIndicator<HTMLDivElement>(String(!!papers) + key);
   const paper = papers?.find((p) => p.year === year) || papers?.[0];
   if (!paper)
     return (
       <section className="card">
-        <h1>CSAT</h1>
+        <PageTitle>
+          <h1>CSAT</h1>
+        </PageTitle>
         <p>
           {error ||
             (papers ? "No local CSAT papers available." : "Loading papers…")}
@@ -97,18 +102,20 @@ export function CSAT() {
     }
   }
   return (
-    <div className="stack csat">
+    <div className="stack csat" data-panel="reader">
       <div className="between">
         <div>
           <small>PRELIMS · GS PAPER II</small>
-          <h1>CSAT practice</h1>
+          <PageTitle>
+            <h1>CSAT practice</h1>
+          </PageTitle>
         </div>
         <button onClick={() => go("Practice")}>
           <ArrowLeft />
-          {csat ? "Interactive practice" : "GS practice"}
+          Interactive practice
         </button>
       </div>
-      <div className="csat-controls">
+      <div className="csat-controls" ref={tabs}>
         <select
           aria-label="CSAT year"
           value={y}
@@ -204,6 +211,7 @@ export function CSAT() {
                 }
                 src={src}
                 style={{ width: zoom + "%" }}
+                onLoad={(e) => e.currentTarget.classList.add("loaded")}
                 onError={() => setBroken(src)}
               />
             )}
@@ -212,9 +220,12 @@ export function CSAT() {
         <aside className="card csat-sheet">
           <div className="between">
             <h2>Answer sheet</h2>
-            <b>{count(answers)}/80</b>
+            <b>
+              <Figure id="csat.answered" value={count(answers)} />
+              /80
+            </b>
           </div>
-          <progress max={80} value={count(answers)} />
+          <Progress id="csat.meter" max={80} value={count(answers)} />
           {key ? (
             <p>
               Match the booklet series on the cover before checking your
