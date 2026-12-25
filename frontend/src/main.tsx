@@ -4,6 +4,7 @@ import App from "./App";
 import { loadSession } from "./api";
 import "./index.css";
 import "./Contours.css";
+import "./motion.css";
 
 const root = createRoot(document.getElementById("root")!);
 loadSession()

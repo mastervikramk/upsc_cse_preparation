@@ -64,7 +64,7 @@
   overflow-wrap: anywhere;
 }
 .exam-list button.lit { background: var(--soft); }
-.exam-list i { width: 9px; height: 9px; border-radius: 50%; }
+.exam-list button > i { width: 9px; height: 9px; border-radius: 50%; }
 .exam-list strong, .exam-count { text-align: right; }
 .exam-count { color: var(--muted); font-weight: 400; }
 .exam-list button svg { width: 14px; height: 14px; }
@@ -74,7 +74,7 @@
   border-radius: 5px;
   background: var(--soft);
 }
-.exam-list em { display: block; height: 100%; min-width: 2px; border-radius: inherit; }
+.exam-list .motion-bar { height: 100%; border-radius: inherit; }
 @container (max-width: 670px) {
   .exam-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .exam-wheel { width: min(100%, 256px); }

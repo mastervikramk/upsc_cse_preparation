@@ -104,7 +104,6 @@
 .trend-bars {
   height: 126px;
   display: flex;
-  gap: 6px;
   border-bottom: 1px solid var(--sand);
   margin: 14px 0 8px;
   background: repeating-linear-gradient(
@@ -116,10 +115,24 @@
 .trend-bars button {
   align-items: flex-end;
   padding: 0;
+  margin-inline: 3px;
   flex: 1;
+  transition:
+    flex-grow 350ms var(--page-ease),
+    margin 350ms var(--page-ease);
   border-radius: 7px 7px 0 0;
 }
+.trend-bars button[aria-hidden="true"] {
+  flex-grow: 0;
+  min-width: 0;
+  margin-inline: 0;
+}
+.trend-bars button[data-empty="true"] i {
+  opacity: 0.16;
+}
 .trend-bars i {
+  transition: background-color 0.15s;
+  height: 100%;
   width: 100%;
   max-width: 35px;
   border-radius: 6px 6px 0 0;

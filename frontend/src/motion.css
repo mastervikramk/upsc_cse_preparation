@@ -1,0 +1,186 @@
+/* The animated fills stay full-size in layout. Only their painted extent changes. */
+.motion-number {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+.motion-number::before,
+.motion-number > span {
+  grid-area: 1 / 1;
+}
+.motion-number::before {
+  content: attr(data-size);
+  visibility: hidden;
+  pointer-events: none;
+}
+.motion-bar,
+.motion-column {
+  display: block;
+  width: 100%;
+  transform-origin: left center;
+}
+.motion-column {
+  transform-origin: center bottom;
+}
+
+.sliding {
+  isolation: isolate;
+  --pill-color: var(--forest);
+  position: relative;
+}
+.sliding::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: var(--pill-width);
+  height: var(--pill-height);
+  border-radius: 28px;
+  transform: translate(var(--pill-x), var(--pill-y));
+  background: var(--pill-color);
+}
+.sliding.moving::before {
+  transition:
+    transform 280ms var(--page-ease),
+    width 280ms var(--page-ease),
+    height 280ms var(--page-ease);
+}
+nav.sliding {
+  --pill-color: var(--orange);
+}
+.tabs.sliding {
+  --pill-color: var(--ink);
+}
+.practice-modes.sliding {
+  --pill-color: var(--ivory);
+}
+.study-tools .practice-modes.sliding > button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--forest);
+}
+.sliding > button:is(.active, [aria-pressed="true"]),
+.rail .sliding > button.active:hover,
+.sheet-plan .sliding > button[aria-pressed="true"],
+.csat .sliding > button[aria-pressed="true"],
+.reference .sliding > button[aria-pressed="true"] {
+  background: transparent;
+}
+.sliding > button {
+  transition:
+    color 180ms,
+    transform 150ms,
+    background-color 150ms;
+}
+nav.sliding > button.active,
+.practice-modes.sliding > button[aria-pressed="true"] {
+  transition-delay: 80ms, 0ms, 0ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes surface-in {
+    from {
+      transform: translateY(6px) scale(0.975);
+    }
+    to {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes confirm {
+    0% {
+      scale: 0.92;
+    }
+    65% {
+      scale: 1.07;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  @keyframes enter-panel {
+    from {
+      translate: 8px 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  dialog[open] {
+    animation: surface-in 220ms ease-out;
+  }
+  .student-signin,
+  .reference-body:not([hidden]),
+  .csat-page img.loaded {
+    animation: enter-panel 220ms ease-out;
+  }
+  .csat-page img {
+    transition: width 280ms var(--page-ease);
+  }
+  .agenda-entry input:checked,
+  .track-checks input:checked,
+  .notes-check button[aria-pressed="true"] svg,
+  .question button[aria-pressed="true"] svg {
+    animation: confirm 150ms ease-out;
+  }
+  .track-title > svg,
+  .performance summary > svg {
+    transition: transform 300ms var(--page-ease);
+  }
+  .track-map button {
+    transition:
+      background-color 300ms var(--page-ease),
+      transform 150ms;
+  }
+  details::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    overflow: clip;
+    transition:
+      height 300ms var(--page-ease),
+      content-visibility 300ms allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  .syllabus-fold {
+    transition: grid-template-rows 300ms var(--page-ease);
+  }
+  .marks-slot {
+    transition: grid-template-rows 350ms var(--page-ease);
+  }
+  .essay-slot {
+    transition: height 350ms var(--page-ease);
+  }
+}
+.essay-slot {
+  height: 0;
+  overflow: clip;
+  display: grid;
+}
+.essay-slot[data-open="true"] {
+  height: 228px;
+}
+.marks-slot,
+.syllabus-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.marks-slot[data-open="true"],
+.syllabus-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.marks-slot > div,
+.syllabus-fold > div {
+  overflow: clip;
+  min-height: 0;
+}
+@starting-style {
+  .marks-chart.ready .marks-slot[data-open="true"] {
+    grid-template-rows: 0fr;
+  }
+}
+@media (forced-colors: active) {
+  .sliding button:is(.active, [aria-pressed="true"]) {
+    outline: 2px solid Highlight;
+  }
+}

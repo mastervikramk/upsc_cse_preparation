@@ -1,10 +1,23 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { request } from "./api";
-import { useStudy } from "./study";
+import { Modal, useStudy } from "./study";
 import "./ExamStats.css";
+import { Bar, Figure, Ring } from "./Motion";
+import { usePanel, useReorder } from "./navigation";
 
 type Count = { year: number; group: number; count: number };
+const countsByPaper = new Map<boolean, Count[]>();
+export async function prepareCounts(csat: boolean, signal: AbortSignal) {
+  const counts =
+    countsByPaper.get(csat) ??
+    (await request<Count[]>(
+      "/api/syllabus/prelims-counts" + (csat ? "?paper=csat" : ""),
+      { signal },
+    ));
+  if (!signal.aborted) countsByPaper.set(csat, counts);
+  return counts;
+}
 const palette = [
   "#246351",
   "#f36a28",
@@ -18,23 +31,28 @@ const palette = [
   "#454568",
 ];
 
-export function ExamStats() {
+export function ExamStats({
+  onSubject,
+}: {
+  onSubject?: (id?: number) => void;
+}) {
+  const [expanded, expand] = useState(false);
   const { tree, go, csat } = useStudy();
-  const [data, setData] = useState<Count[]>();
+  const [data, setData] = useState(() => countsByPaper.get(csat));
   const [failed, setFailed] = useState(false);
   const [period, setPeriod] = useState("all");
   const [selected, select] = useState<number>();
   const [highlight, setHighlight] = useState<number>();
 
+  const order = [selected, period, tree.length, data?.length].join("|");
+  const list = useReorder<HTMLDivElement>(order);
+  const panel = usePanel<HTMLElement>(order);
   useEffect(() => {
     const controller = new AbortController();
-    request<Count[]>(
-      "/api/syllabus/prelims-counts" + (csat ? "?paper=csat" : ""),
-      {
-        signal: controller.signal,
-      },
-    )
-      .then(setData)
+    prepareCounts(csat, controller.signal)
+      .then((counts) => {
+        if (!controller.signal.aborted) setData(counts);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
@@ -47,12 +65,12 @@ export function ExamStats() {
         Couldn’t load Prelims statistics. Refresh to try again.
       </section>
     );
-  if (!data)
+  if (!data || !tree.length)
     return <section className="card">Loading Prelims statistics…</section>;
   if (!data.length)
     return (
       <section className="card">
-        No tagged {csat ? "CSAT" : "Prelims GS"} questions yet.
+        No tagged {csat ? "GS II (CSAT)" : "GS I"} questions yet.
       </section>
     );
 
@@ -80,35 +98,33 @@ export function ExamStats() {
       }));
   const ranked = items.filter((i) => i.n).sort((a, b) => b.n - a.n);
   const total = ranked.reduce((sum, i) => sum + i.n, 0);
-  let offset = 0;
   const slices = ranked.map((item, i) => {
     const share = (100 * item.n) / total;
-    const slice = {
+    return {
       ...item,
-      offset,
       share,
-      label: share.toFixed(1) + "%",
       color: palette[i] || `hsl(${i * 137.5} 46% 46%)`,
     };
-    offset += share;
-    return slice;
   });
   const current = slices.find((s) => s.id === highlight);
   function choose(id?: number) {
     setHighlight(undefined);
     select(id);
+    onSubject?.(id);
   }
 
   return (
     <section
       className="card exam"
-      aria-label={csat ? "CSAT distribution" : "Prelims GS distribution"}
+      ref={panel}
+      data-panel="distribution"
+      aria-label={
+        csat ? "Prelims GS II (CSAT) distribution" : "Prelims GS I distribution"
+      }
     >
       <header>
         <div>
-          <small>
-            {csat ? "CSAT · GENERAL STUDIES II" : "PRELIMS · GENERAL STUDIES"}
-          </small>
+          <small>{csat ? "PRELIMS · GS II (CSAT)" : "PRELIMS · GS I"}</small>
           <h2>{subject ? subject.name : "Question share by subject"}</h2>
         </div>
         <select
@@ -120,7 +136,8 @@ export function ExamStats() {
           }}
         >
           <option value="all">
-            All years · {years[years.length - 1]}–{latest}
+            All years · {years.length > 1 ? years[years.length - 1] + "–" : ""}
+            {latest}
           </option>
           {!csat && latest >= 2011 && (
             <option value="modern">2011–{latest}</option>
@@ -158,38 +175,40 @@ export function ExamStats() {
       ) : (
         <div className="exam-grid">
           <div className="exam-wheel">
-            <svg viewBox="0 0 240 240" aria-hidden="true">
-              {slices.map((s) => (
-                <circle
-                  key={s.id}
-                  cx="120"
-                  cy="120"
-                  r="94"
-                  fill="none"
-                  transform="rotate(-90 120 120)"
-                  pathLength="100"
-                  stroke={s.color}
-                  strokeWidth={current === s ? 43 : 36}
-                  strokeDasharray={`${s.share - (slices.length === 1 ? 0 : Math.min(0.32, s.share / 6))} 100`}
-                  strokeDashoffset={-s.offset}
-                  opacity={!current || current === s ? 1 : 0.48}
-                  onMouseEnter={() => setHighlight(s.id)}
-                  onMouseLeave={() => setHighlight(undefined)}
-                  onClick={() => (subject ? setHighlight(s.id) : choose(s.id))}
-                />
-              ))}
-            </svg>
+            <Ring
+              id="exam.ring"
+              slices={slices}
+              active={current && slices.indexOf(current)}
+              highlight={(i) =>
+                setHighlight(i == null ? undefined : slices[i].id)
+              }
+              choose={(i) =>
+                subject ? setHighlight(slices[i].id) : choose(slices[i].id)
+              }
+            />
             <div>
               <span>
                 {current?.name ||
                   (subject ? "In this subject" : "All subjects")}
               </span>
-              <strong>{current?.label || total.toLocaleString("en-IN")}</strong>
+              <strong>
+                {current ? (
+                  <Figure
+                    id="exam.highlight"
+                    value={current.share}
+                    suffix="%"
+                    digits={1}
+                    ms={300}
+                  />
+                ) : (
+                  <Figure id="exam.total" value={total} />
+                )}
+              </strong>
               <span>{current ? current.n + " of " + total : "questions"}</span>
             </div>
           </div>
-          <div className="exam-list" key={selected ?? "all"}>
-            {slices.map((s) => (
+          <div className="exam-list" ref={list} key={selected ?? "all"}>
+            {(onSubject ? slices.slice(0, 5) : slices).map((s) => (
               <button
                 key={s.id}
                 className={current === s ? "lit" : ""}
@@ -201,16 +220,64 @@ export function ExamStats() {
               >
                 <i style={{ background: s.color }} />
                 <span>{s.name}</span>
-                <span className="exam-count">{s.n}</span>
-                <strong>{s.label}</strong>
+                <span className="exam-count">
+                  <Figure
+                    id={"exam.count." + selected + "." + s.id}
+                    value={s.n}
+                  />
+                </span>
+                <strong>
+                  <Figure
+                    id={"exam.share." + selected + "." + s.id}
+                    value={s.share}
+                    digits={1}
+                    suffix="%"
+                  />
+                </strong>
                 {!subject && <ChevronRight aria-hidden="true" />}
                 <b>
-                  <em style={{ background: s.color, width: s.share + "%" }} />
+                  <Bar
+                    id={"exam.bar." + selected + "." + s.id}
+                    color={s.color}
+                    value={s.share}
+                  />
                 </b>
               </button>
             ))}
           </div>
         </div>
+      )}
+      {onSubject && slices.length > 5 && (
+        <button className="text-action exam-more" onClick={() => expand(true)}>
+          View all {slices.length} {subject ? "subtopics" : "subjects"}{" "}
+          <ChevronRight />
+        </button>
+      )}
+      {expanded && (
+        <Modal close={() => expand(false)}>
+          <h2>{subject?.name ?? "All subjects"}</h2>
+          <div className="exam-list">
+            {slices.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => {
+                  expand(false);
+                  if (subject)
+                    go("Practice", { topic_id: subject.id, subtopic_id: s.id });
+                  else choose(s.id);
+                }}
+              >
+                <i style={{ background: s.color }} />
+                <span>{s.name}</span>
+                <span className="exam-count">
+                  {s.n.toLocaleString("en-IN")}
+                </span>
+                <strong>{s.share.toFixed(1)}%</strong>
+                <ChevronRight aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </Modal>
       )}
     </section>
   );

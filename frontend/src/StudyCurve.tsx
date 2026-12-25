@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import { Bar, Figure, useChartSlots } from "./Motion";
+import { useState } from "react";
 import { useStudy, add, dateLabel, pct } from "./study";
 
 export function Trends() {
@@ -26,6 +27,7 @@ export function Trends() {
       scored: sum("scored"),
     };
   });
+  const slots = useChartSlots(bins);
   const index =
     active ?? bins.reduce((last, b, i) => (b.questions ? i : last), 0);
   const point = bins[index] || bins[0];
@@ -50,17 +52,29 @@ export function Trends() {
       <p>
         {point.first}
         {point.first !== point.last ? " – " + point.last : ""} ·{" "}
-        {point.questions} questions ·{" "}
-        {point.scored
-          ? pct(point.right, point.scored) + " accuracy"
-          : "No scored attempts"}
+        <Figure
+          id="trend.count"
+          value={point.questions}
+          ms={active == null ? 550 : 300}
+        />{" "}
+        questions ·{" "}
+        {point.scored ? (
+          <Figure
+            id="trend.accuracy"
+            value={(100 * point.right) / point.scored}
+            suffix="% accuracy"
+            ms={active == null ? 550 : 300}
+          />
+        ) : (
+          "No scored attempts"
+        )}
       </p>
       <div className="trend-grid">
         {["Questions attempted", "Accuracy"].map((label, chart) => (
           <div key={label}>
             <b>{label}</b>
             <div className="trend-bars">
-              {bins.map((b, i) => {
+              {slots.map((b, i) => {
                 const value = chart
                   ? b.scored
                     ? (100 * b.right) / b.scored
@@ -71,7 +85,10 @@ export function Trends() {
                   : String(b.questions);
                 return (
                   <button
-                    key={b.first}
+                    key={i}
+                    aria-hidden={i >= count}
+                    inert={i >= count}
+                    data-empty={!(chart ? b.scored : b.questions)}
                     aria-label={
                       label + " " + b.first + " to " + b.last + " " + caption
                     }
@@ -80,11 +97,10 @@ export function Trends() {
                     onFocus={() => setActive(i)}
                     onMouseEnter={() => setActive(i)}
                   >
-                    <i
-                      style={{
-                        height: Math.max(3, value) + "%",
-                        opacity: (chart ? b.scored : b.questions) ? 1 : 0.16,
-                      }}
+                    <Bar
+                      id={"trend." + chart + "." + i}
+                      vertical
+                      value={i < count ? value : 0}
                     />
                   </button>
                 );
