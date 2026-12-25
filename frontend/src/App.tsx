@@ -32,6 +32,7 @@ import {
   duration,
 } from "./study";
 import { Account } from "./Account";
+import { AccountSecurity } from "./AccountSecurity";
 import { usePageMotion } from "./navigation";
 import { MotionSession } from "./Motion";
 import { prepareCounts } from "./ExamStats";
@@ -142,8 +143,11 @@ export default function App({ initial }: { initial: AuthSession | null }) {
   const panel = usePageMotion(route);
   const [data, setData] = useState<Data>(empty),
     [done, setDone] = useState(new Set<number>());
+  const [security, showSecurity] = useState(location.hash === "#Security");
   const [signInNotice, setSignInNotice] = useState("");
-  const [account, showAccount] = useState(false);
+  const [account, showAccount] = useState(
+    location.hash === "#Security" && !initial,
+  );
   const [stages, setStages] = useState<Record<number, Preparation>>({});
   const [reading, setReading] = useState<Target | null>(null);
   const [focusScope, setFocusScope] = useState<Target>({});
@@ -157,7 +161,7 @@ export default function App({ initial }: { initial: AuthSession | null }) {
     auth,
     reading?.topic_id,
     reading?.subtopic_id,
-    !!reading && !account && !data.sessions.some((s) => !s.ended),
+    !!reading && !account && !security && !data.sessions.some((s) => !s.ended),
   );
   const compactData = page === "Home";
   const syncKey = workspacePath(page, paperKey);
@@ -273,6 +277,7 @@ export default function App({ initial }: { initial: AuthSession | null }) {
     setData(empty);
     setDone(new Set());
     setStages({});
+    if (!a) showSecurity(false);
     closeDrawer();
     setReading(null);
     seenAwards.current = undefined;
@@ -285,6 +290,11 @@ export default function App({ initial }: { initial: AuthSession | null }) {
     changeUser(null);
     setSignInNotice(message);
     showAccount(true);
+  }
+  function closeSecurity() {
+    showSecurity(false);
+    if (location.hash === "#Security")
+      history.replaceState(history.state, "", "#Home");
   }
   useEffect(() => {
     function expire() {
@@ -504,7 +514,7 @@ export default function App({ initial }: { initial: AuthSession | null }) {
         login,
         read,
         toggle,
-        accountOpen: account || search || drawer,
+        accountOpen: account || security || search || drawer,
         setFocusScope,
         error,
         problem,
@@ -521,6 +531,7 @@ export default function App({ initial }: { initial: AuthSession | null }) {
               pending={pending}
               search={() => showSearch(true)}
               onPaper={choosePaper}
+              security={() => showSecurity(true)}
               awards={() => showMilestones(true)}
               logout={() =>
                 void authRequest("logout")
@@ -617,8 +628,12 @@ export default function App({ initial }: { initial: AuthSession | null }) {
                 close={() => {
                   showAccount(false);
                   setSignInNotice("");
+                  if (!auth && !security) closeSecurity();
                 }}
               />
+            )}
+            {security && auth && !account && (
+              <AccountSecurity close={closeSecurity} signedOut={signedOut} />
             )}
             {reading && (
               <Reader target={reading} close={() => setReading(null)} />

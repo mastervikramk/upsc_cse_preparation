@@ -11,6 +11,7 @@ import {
   ChevronsUpDown,
   CalendarDays,
   Settings,
+  ShieldCheck,
   Medal,
   LogOut,
   BookOpen,
@@ -75,6 +76,7 @@ type Props = {
   drawer: boolean;
   close: () => void;
   search: () => void;
+  security: () => void;
   awards: () => void;
   logout: () => void;
   onPaper: (id: string) => Promise<boolean>;
@@ -85,6 +87,7 @@ export function Sidebar({
   drawer,
   close,
   search,
+  security,
   awards,
   logout,
   onPaper,
@@ -320,6 +323,10 @@ export function Sidebar({
           <button onClick={() => launch(login)}>
             <Settings />
             Settings
+          </button>
+          <button onClick={() => launch(security)}>
+            <ShieldCheck />
+            Account Security
           </button>
           <button onClick={() => launch(awards)}>
             <Medal />

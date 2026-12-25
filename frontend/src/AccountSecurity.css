@@ -1,0 +1,43 @@
+.security-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--forest);
+  padding-right: 36px;
+  font: 650 25px/1.2 var(--display);
+  letter-spacing: -0.025em;
+}
+.security-heading svg {
+  flex: none;
+}
+.security-info,
+.security-overview {
+  display: grid;
+  gap: 14px;
+}
+.security-info {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 22px;
+  border-radius: 22px;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.security-info small {
+  color: var(--ivory);
+}
+.security-info strong {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.security-overview .soft {
+  padding-block: 14px;
+}
+.security-form h2 {
+  font-size: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .security-overview {
+    animation: enter-panel 220ms ease-out;
+  }
+}
