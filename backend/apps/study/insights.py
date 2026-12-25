@@ -27,7 +27,7 @@ def practice_themes(paper):
     return themes.filter(topic__paper__in=[paper, ""] if paper == "prelims_gs" else [paper])
 
 
-def analyse(user, save=False, paper="prelims_gs"):
+def practice_results(user, paper):
     today = timezone.localdate()
     days = defaultdict(lambda: dict(seconds=0, questions=set(), revisions=0, scored=0, right=0, tasks=0, sessions=0))
     subjects = defaultdict(lambda: dict(seconds=0, scored=0, right=0, missed=[], attempted=0))
@@ -83,6 +83,21 @@ def analyse(user, save=False, paper="prelims_gs"):
         dict(id=s.id, name=s.name, topic_id=s.topic_id, **micro_stats[s.id])
         for s in Subtopic.objects.filter(pk__in=weak, parent__isnull=False)
     ], key=lambda s: s["right"] / s["scored"])
+    return dict(
+        days=days, subjects=subjects, breakdown=dict(micro_stats), weak_topics=weak_topics,
+        revision_ids=sorted(due, key=lambda qid: due[qid]),
+        repeated_ids=[qid for qid, count in wrong.items() if count >= 2 and latest[qid].correct is False],
+        bank_size=Question.objects.filter(exam_type="prelims", paper=paper).count(),
+        attempts={k: dict(choice=v.choice, correct=v.correct) for k, v in latest.items()},
+    )
+
+
+def analyse(user, save=False, paper="prelims_gs"):
+    today = timezone.localdate()
+    practice = practice_results(user, paper)
+    days = practice.pop("days")
+    subjects = practice.pop("subjects")
+    latest = practice["attempts"]
     for task in StudyTask.objects.filter(user=user, completed__isnull=False):
         day = days[timezone.localdate(task.completed)]
         day["tasks"] += 1
@@ -129,22 +144,23 @@ def analyse(user, save=False, paper="prelims_gs"):
         AchievementUnlock.objects.bulk_create(
             [AchievementUnlock(user=user, code=k) for k, v in earned.items() if v], ignore_conflicts=True)
     return dict(
-        revision_ids=sorted(due, key=lambda qid: due[qid]), breakdown=dict(micro_stats),
-        repeated_ids=[qid for qid, count in wrong.items() if count >= 2 and latest[qid].correct is False],
-        bank_size=Question.objects.filter(exam_type="prelims", paper=paper).count(),
-        today=today.isoformat(), daily=daily, subjects=dict(subjects), weak_topics=weak_topics, streak=streak, longest=longest,
-        seconds=total, attempts={k: dict(choice=v.choice, correct=v.correct) for k, v in latest.items()},
+        **practice, today=today.isoformat(), daily=daily, subjects=dict(subjects), streak=streak, longest=longest,
+        seconds=total,
         awards=list(AchievementUnlock.objects.filter(user=user).order_by("id").values("code", "created")),
     )
 
 
-def suggestions(user, insights, profile, tasks, paper="prelims_gs"):
-    today = timezone.localdate()
+def remaining_minutes(profile, tasks, today, seconds):
     planned = [t for t in tasks if t.day == today and not t.dismissed]
     pending = sum(t.minutes for t in planned if not t.completed)
     completed = sum(t.minutes for t in planned if t.completed)
+    return max(0, profile.available - pending - max(completed, (seconds + 59) // 60))
+
+
+def suggestions(user, insights, profile, tasks, paper="prelims_gs"):
+    today = timezone.localdate()
     spent = next((d["seconds"] for d in insights["daily"] if d["day"] == today.isoformat()), 0)
-    budget = profile.available - pending - max(completed, (spent + 59) // 60)
+    budget = remaining_minutes(profile, tasks, today, spent)
     blocked = {t.suggestion for t in tasks if t.day == today}
     done = UserSubtopicProgress.completed(user).values_list("subtopic_id", flat=True)
     candidates = []

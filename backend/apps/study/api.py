@@ -18,6 +18,7 @@ from apps.accounts.auth import StudentAuth
 from apps.questions.models import Question
 from apps.syllabus.models import SyllabusTopic, Subtopic
 from .insights import analyse, suggestions
+from . import workspace
 from .models import (Roadmap, StudyProfile, StudySession, StudyTask, RevisionSchedule,
                      QuestionAttempt, QuestionBookmark, AchievementUnlock)
 
@@ -119,12 +120,6 @@ def profile(user):
     return StudyProfile.objects.filter(user=user).first() or StudyProfile(user=user)
 
 
-def sessions(user):
-    return StudySession.objects.filter(user=user, history_hidden=False).order_by("-started").values(
-        "id", "started", "ended", "running_since", "seconds", "mode", "target", "topic_id", "subtopic_id", "task_id",
-        "break_started", "break_minutes")
-
-
 def task_list(user):
     return StudyTask.objects.filter(user=user).order_by("day", "id")
 
@@ -151,15 +146,35 @@ def dashboard(request, csat: bool = False):
     data = analyse(user, paper=paper)
     prefs = profile(user)
     tasks = list(task_list(user))
-    plan, _ = Roadmap.objects.get_or_create(user=user, defaults={"initial": lambda: Roadmap.count_notes(user)})
-    roadmap = dict(start=plan.start, initial=plan.initial, history=plan.history,
-                   deadline=plan.deadline or max(date(2027, 5, 25), plan.start))
+    roadmap = workspace.roadmap(user)
     return dict(**data, roadmap=roadmap, user_id=user.pk, profile=model_to_dict(prefs, exclude=["id", "user"]), configured=bool(prefs.pk),
-                tasks=list(task_list(user).filter(dismissed=False).values()),
-                sessions=list(sessions(user)), server_time=timezone.now(),
+                tasks=workspace.task_rows(user),
+                sessions=list(workspace.session_rows(user)), server_time=timezone.now(),
                 bookmarks=list(QuestionBookmark.objects.filter(user=user, question__paper=paper).values_list("question_id", flat=True)),
                 mains_bookmarks=list(QuestionBookmark.objects.filter(user=user, question__exam_type="mains").values_list("question_id", flat=True)),
                 suggestions=suggestions(user, data, prefs, tasks, paper=paper))
+
+
+@router.get("/overview")
+def overview(request, paper: workspace.Paper = "prelims_gs"):
+    return workspace.overview(request.auth, paper)
+
+
+@router.get("/activity-series")
+def activity_series(request, days: int = 7):
+    if days not in (7, 30, 90):
+        raise HttpError(400, "Choose 7, 30 or 90 days.")
+    return workspace.activity_series(request.auth, days)
+
+
+@router.get("/weekly-review")
+def weekly_review(request, paper: workspace.Paper = "prelims_gs"):
+    return workspace.weekly_review(request.auth, paper)
+
+
+@router.get("/revision-queue")
+def revision_queue(request, paper: workspace.Paper = "prelims_gs"):
+    return workspace.revision_queue(request.auth, paper)
 
 
 class ActivityIn(Schema):
@@ -322,7 +337,7 @@ def bookmark(request, payload: Bookmark):
 
 @router.get("/sessions")
 def get_sessions(request):
-    return list(sessions(request.auth))
+    return list(workspace.session_rows(request.auth))
 
 
 @router.post("/sessions/clear")

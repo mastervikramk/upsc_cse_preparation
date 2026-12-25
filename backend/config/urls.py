@@ -10,8 +10,10 @@ from apps.questions.mains import router as mains_router
 from apps.questions.csat import router as csat_router
 from apps.syllabus.api import router as syllabus_router
 from apps.study.api import router as study_router
+from apps.study.workspace import search
 
 api = NinjaAPI(title="UPSC Prep API", version="1.0.0")
+api.get("/search", tags=["Search"])(search)
 api.add_router("/auth", accounts_router, tags=["Auth"])
 api.add_router("/syllabus", syllabus_router, tags=["Syllabus"])
 api.add_router("/questions", questions_router, tags=["Questions"])

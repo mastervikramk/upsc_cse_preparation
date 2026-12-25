@@ -10,6 +10,86 @@ from .models import StudySession, StudyTask, AchievementUnlock, QuestionAttempt
 
 
 class StudyTests(TestCase):
+    def test_overview_priority_and_isolation(self):
+        from apps.accounts.models import UserSubtopicProgress
+        self.topic.paper, self.topic.order = "prelims_gs", 1
+        self.topic.save()
+        UserSubtopicProgress.objects.create(user=self.user, subtopic=self.micro, notes=True, confidence=0)
+        q = Question.objects.create(year=2025, exam_type="prelims", paper="prelims_gs", question_text="RBI duties")
+        q.topics.add(self.topic)
+        q.subtopics.add(self.micro)
+        QuestionAttempt.objects.create(user=self.user, question=q, choice="A", correct=False,
+                                       created=timezone.now() - timedelta(days=2))
+        path = "/api/study/overview"
+        summary = self.client.get(path).json()["overview"]
+        self.assertEqual(summary["action"]["kind"], "due")
+        self.assertEqual(summary["subjects"][0]["prepared"], 1)
+        self.assertEqual(summary["confidence"][0], 1)
+        self.assertEqual(self.client.get(path+"?paper=csat").json()["overview"]["attempted"], 0)
+        self.assertEqual(self.client.get("/api/study/revision-queue").json()["ids"], [q.pk])
+        self.assertEqual(self.client.get(path+"?paper=bad").status_code, 422)
+        self.send("tasks", title="Today", minutes=15, kind="practice", day=self.today)
+        self.send("tasks", title="Overdue", minutes=15, kind="revision",
+                  day=(timezone.localdate()-timedelta(days=1)).isoformat())
+        self.assertEqual(self.client.get(path+"?paper=gs1").json()["overview"]["action"]["title"], "Overdue")
+        self.send("sessions", action="start", mode="stopwatch")
+        self.assertEqual(self.client.get(path).json()["overview"]["action"]["kind"], "timer")
+        self.client.logout()
+        self.assertEqual(self.client.get(path).status_code, 401)
+        self.assertIn("Question", [r["kind"] for r in self.client.get("/api/search?q=RBI").json()])
+
+    def test_activity_series_and_review(self):
+        from .workspace import midnight
+        end = midnight(timezone.localdate())
+        start = end - timedelta(minutes=5)
+        StudySession.objects.create(user=self.user, started=start, ended=end, seconds=300,
+            history_hidden=True, mode="focus", segments=[[start.isoformat(), end.isoformat()]])
+        self.assertEqual(self.client.get("/api/study/activity-series?days=5").status_code, 400)
+        for span in (7, 30, 90):
+            result = self.client.get(f"/api/study/activity-series?days={span}").json()
+            self.assertEqual(len(result["days"]), span)
+            self.assertEqual(result["total"], 300)
+            self.assertEqual(result["days"][-2]["seconds"], 300)
+            self.assertEqual(result["days"][-1]["seconds"], 0)
+        weekly = self.client.get("/api/study/weekly-review?paper=essay").json()
+        self.assertEqual(weekly["goal"], (timezone.localdate().weekday()+1)*3600)
+        self.assertEqual(weekly["current"]["seconds"], 300 if timezone.localdate().weekday() else 0)
+
+    def test_weekly_actions_fit_remaining_time(self):
+        from .models import StudyProfile
+        from apps.accounts.models import UserSubtopicProgress
+        self.topic.paper, self.topic.order = "prelims_gs", 1
+        self.topic.save()
+        UserSubtopicProgress.objects.create(user=self.user, subtopic=self.micro, confidence=0)
+        StudyProfile.objects.create(user=self.user, available=45)
+        self.send("tasks", title="Paper practice", kind="practice", minutes=36, day=self.today)
+        url = "/api/study/weekly-review"
+        suggestion, = self.client.get(url).json()["actions"]
+        self.assertEqual(suggestion["minutes"], 9)
+        self.send("tasks", **suggestion)
+        self.assertFalse(self.client.get(url).json()["actions"])
+
+    def test_weekly_actions_are_owned_and_deduplicated(self):
+        from apps.accounts.models import UserSubtopicProgress
+        from apps.agents.models import MainsNote
+        self.topic.paper, self.topic.exam_stage = "gs1", "mains"
+        self.topic.save()
+        UserSubtopicProgress.objects.create(user=self.user, subtopic=self.micro, confidence=1)
+        MainsNote.objects.create(user=self.user, theme=self.micro, detailed="Only me", revision="Private")
+        url = "/api/study/weekly-review?paper=gs1"
+        action, = self.client.get(url).json()["actions"]
+        self.send("tasks", **action)
+        self.send("tasks", **action)
+        self.assertEqual(StudyTask.objects.count(), 1)
+        self.assertFalse(self.client.get(url).json()["actions"])
+        StudyTask.objects.update(completed=timezone.now())
+        self.assertFalse(self.client.get(url).json()["actions"])
+        search = "/api/search?q=RBI"
+        self.assertIn("Notes", [r["kind"] for r in self.client.get(search).json()])
+        login_student(self.client, get_user_model().objects.create_user("visitor"))
+        self.assertNotIn("Notes", [r["kind"] for r in self.client.get(search).json()])
+        self.assertEqual(self.client.get("/api/study/overview?paper=gs1").json()["tasks"], [])
+
     def test_csat_progress_is_independent(self):
         q = Question.objects.create(year=2024, exam_type="prelims", paper="csat",
                                     question_text="Example", options={"A": "1", "B": "2"}, official_answer="A")
