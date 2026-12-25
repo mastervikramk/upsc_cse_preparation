@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ template.subject }}</title>
+<style>
+@media only screen and (max-width:480px) {
+  .pad {padding:24px 18px!important}
+  .title {font-size:26px!important}
+  .code {font-size:29px!important;letter-spacing:5px!important}
+}
+</style>
+</head>
+<body style="margin:0;background:#f7efe4;color:#141311;font:16px/1.55 Arial,sans-serif">
+<div hidden style="display:none;max-height:0;overflow:hidden;opacity:0">{{ template.preview }}{% for i in "12345678901234567890123456789012345678901234567890123456789012345678901234567890" %}&zwnj;&nbsp;{% endfor %}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7efe4;padding:24px 10px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fff9f0;border:1px solid #ded3c4;border-radius:24px;overflow:hidden">
+<tr><td align="left" style="background:#203d34;color:#fff9f0;padding:22px 28px;font:bold 22px Arial,sans-serif;border-radius:24px 24px 0 0">
+<span aria-hidden="true" style="display:inline-block;text-align:center;background:#ff620f;color:#141311;border-radius:50%;width:34px;line-height:34px">★</span>&nbsp; UPSC Prep</td></tr>
+<tr><td class="pad" align="left" style="padding:34px 36px;font:16px/1.55 Arial,sans-serif;color:#141311;overflow-wrap:anywhere;word-break:break-word">
+<p style="margin:0 0 10px;font-size:12px;letter-spacing:1.4px;color:#79502b;font-weight:bold">{% if billing %}BILLING{% elif kind == 'welcome' %}GETTING STARTED{% else %}ACCOUNT SECURITY{% endif %}</p>
+<h1 class="title" style="margin:0 0 16px;font-size:31px;line-height:1.15;color:#203d34">{{ heading }}</h1>
+<p style="margin:0 0 22px">{{ template.body }}</p>
+{% if code %}
+<div class="code" style="margin:16px 0;padding:19px 8px;background:#203d34;border-radius:15px;color:#fff9f0;font:bold 36px monospace;letter-spacing:9px;text-align:center">{{ code }}</div>
+<p>Expires 10 minutes after your request. Use only the latest code.</p>
+<p style="padding:14px;background:#ffdfab;color:#382611;border-radius:12px">{{ warning }}</p>
+<p>If you didn’t request this code, ignore this email.</p>
+{% elif kind == "welcome" %}
+{% for step in steps %}<p style="padding:10px 0;margin:0;border-bottom:1px solid #ded3c4"><b style="color:#934117">0{{ forloop.counter }}</b>&nbsp;&nbsp;{{ step }}</p>{% endfor %}
+<p>Small, consistent sessions add up. We wish you the best for your journey.</p>
+{% elif security %}
+<p style="font-weight:bold;color:#203d34">{{ date }}</p>
+{% if kind == "new_browser" %}<p>If you recognize this sign-in, no action is needed.</p>{% else %}<p>All your devices have been signed out.</p>{% endif %}
+{% endif %}
+{% if details %}
+<table width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;font:15px/1.45 Arial,sans-serif;color:#203d34">
+{% for label,value in details %}<tr>
+<th scope="row" width="40%" align="left" style="padding:10px 0;border-bottom:1px solid #ded3c4">{{ label }}</th>
+<td align="right" style="padding:10px 0;border-bottom:1px solid #ded3c4;overflow-wrap:anywhere;word-break:break-word">{{ value }}</td>
+</tr>{% endfor %}
+</table>
+{% endif %}
+{% if attachment and kind != "invoice.issued" %}<p>Your PDF is attached.</p>{% endif %}
+{% if security %}<p>{{ safety }}</p>{% endif %}
+{% if template.action %}<p style="margin:26px 0 8px"><a href="{{ url }}" style="display:inline-block;padding:14px 21px;background:#203d34;color:#fff9f0;font-weight:bold;text-decoration:none;border-radius:28px">{{ template.action }} →</a></p>{% endif %}
+</td></tr>
+<tr><td align="left" style="border-top:1px solid #ded3c4;padding:20px 28px;font:14px/1.6 Arial,sans-serif;color:#514b42">
+<b>Team UPSC Prep</b><br>Need help? <a href="mailto:{{ support }}" style="color:#203d34">Contact support</a>
+</td></tr>
+</table></td></tr></table>
+</body></html>

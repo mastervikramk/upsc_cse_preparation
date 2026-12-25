@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase, override_settings
 from .llm import LLMConfig
 
-from apps.accounts.models import AuthToken
+from apps.accounts.testing import login_student
 from apps.syllabus.models import SyllabusTopic
 from .models import TopicNote
 from .news import official_news
@@ -25,9 +25,8 @@ class ReferenceTests(TestCase):
         topic = SyllabusTopic.objects.create(name="History", slug="history")
         url = f"/api/ai/reference/topics/{topic.id}"
         user = get_user_model().objects.create_user(username="learner")
-        token = AuthToken.create_for_user(user)
         self.assertEqual(self.client.get(url).status_code, 401)
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + token.key
+        login_student(self.client, user)
         self.assertIsNone(self.client.get(url).json()["note"])
         self.assertFalse(TopicNote.objects.exists())
         TopicNote.objects.create(topic=topic, content_markdown="Saved", model_name="test")

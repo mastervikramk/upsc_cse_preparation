@@ -122,7 +122,7 @@ export interface LLMSettings {
 }
 
 export interface AuthSession {
-  token: string;
+  id: number;
   username: string;
 }
 
@@ -141,18 +141,22 @@ export interface QuestionQuery {
 const AUTH_STORAGE_KEY = "upsc_prep_auth";
 const LLM_STORAGE_KEY = "upsc_prep_llm";
 
-export function loadAuth(): AuthSession | null {
-  try {
-    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
+let csrf = "";
+let signedIn = false;
+const sessionChannel =
+  typeof BroadcastChannel === "undefined"
+    ? null
+    : new BroadcastChannel("upsc-session");
+if (sessionChannel) sessionChannel.onmessage = () => location.reload();
 
-export function saveAuth(session: AuthSession | null) {
-  if (session) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-  else localStorage.removeItem(AUTH_STORAGE_KEY);
+export async function loadSession() {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  const session = await request<{ user: AuthSession | null; csrf: string }>(
+    "/api/auth/session",
+  );
+  csrf = session.csrf;
+  signedIn = Boolean(session.user);
+  return session.user;
 }
 
 export function loadLLMSettings(): LLMSettings {
@@ -170,12 +174,28 @@ export function saveLLMSettings(cfg: LLMSettings) {
 }
 
 export async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  if (!url.startsWith("/api/"))
+    throw new Error("Invalid application endpoint.");
+  const headers = new Headers(init?.headers);
+  if (!["GET", "HEAD"].includes(init?.method || "GET"))
+    headers.set("X-CSRFToken", csrf);
+  const res = await fetch(url, {
+    ...init,
+    headers,
+    mode: "same-origin",
+    credentials: "same-origin",
+  });
   if (!res.ok) {
+    if (signedIn && res.status === 401 && url !== "/api/auth/login") {
+      signedIn = false;
+      window.dispatchEvent(new Event("session-expired"));
+    }
     let detail = `Request failed (${res.status})`;
     try {
       const body = await res.json();
-      if (body?.detail) detail = body.detail;
+      if (typeof body?.detail === "string") detail = body.detail;
+      if (res.status === 403 && detail.includes("CSRF"))
+        detail = "Your security check expired. Refresh the page and try again.";
     } catch {
       // ignore
     }
@@ -184,10 +204,9 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
-export function aiHeaders(token: string, llm: LLMSettings): Record<string, string> {
+export function aiHeaders(llm: LLMSettings): Record<string, string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
   };
   if (llm.apiKey) headers["X-LLM-Api-Key"] = llm.apiKey;
   if (llm.baseUrl) headers["X-LLM-Base-Url"] = llm.baseUrl;
@@ -195,19 +214,31 @@ export function aiHeaders(token: string, llm: LLMSettings): Record<string, strin
   return headers;
 }
 
-export function authRequest<T>(action: "code" | "register" | "login" | "password/reset", fields: Record<string, string>) {
-  return request<T>("/api/auth/" + action, {
+type AuthAction =
+  | "code"
+  | "register"
+  | "login"
+  | "password/reset"
+  | "password/change/code"
+  | "password/change"
+  | "logout"
+  | "logout-all";
+
+export async function authRequest<T = { ok: boolean }>(
+  action: AuthAction,
+  fields: Record<string, string> = {},
+) {
+  const response = await request<T & { csrf?: string }>("/api/auth/" + action, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(fields),
   });
-}
-
-export function logoutUser(token: string): Promise<{ ok: boolean }> {
-  return request("/api/auth/logout", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  if (response.csrf) {
+    csrf = response.csrf;
+    signedIn = action === "login" || action === "register";
+    sessionChannel?.postMessage("changed");
+  }
+  return response;
 }
 
 export function fetchTopics(): Promise<TopicNode[]> {
@@ -227,31 +258,35 @@ export function fetchFullTree(csat = false): Promise<FullTopicTree[]> {
 }
 
 export type Stage = "read" | "notes" | "practised" | "revised";
-export type Preparation = Record<Stage, boolean> & { confidence: number | null };
-export type ProgressChange = {stage: Stage; completed: boolean} | {confidence: number | null};
-type TrackerProgress = {completed_subtopic_ids: number[]; stages: Record<number, Preparation>};
-export function fetchProgress(token: string): Promise<TrackerProgress> {
-  return request("/api/auth/progress", {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+export type Preparation = Record<Stage, boolean> & {
+  confidence: number | null;
+};
+export type ProgressChange =
+  { stage: Stage; completed: boolean } | { confidence: number | null };
+type TrackerProgress = {
+  completed_subtopic_ids: number[];
+  stages: Record<number, Preparation>;
+};
+export function fetchProgress(signal?: AbortSignal): Promise<TrackerProgress> {
+  return request("/api/auth/progress", { signal });
 }
 
 export function toggleProgress(
-  token: string,
   subtopicId: number,
-  change: ProgressChange
+  change: ProgressChange,
 ): Promise<TrackerProgress> {
   return request("/api/auth/progress/toggle", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ subtopic_id: subtopicId, ...change }),
   });
 }
 
-export function fetchQuestions(params: QuestionQuery): Promise<QuestionListResponse> {
+export function fetchQuestions(
+  params: QuestionQuery,
+): Promise<QuestionListResponse> {
   const qs = new URLSearchParams();
   if (params.ids) qs.set("ids", params.ids);
   if (params.paper) qs.set("paper", params.paper);
@@ -269,26 +304,24 @@ export function fetchQuestions(params: QuestionQuery): Promise<QuestionListRespo
 
 export function fetchTopicNotes(
   topicId: number,
-  token: string,
   llm: LLMSettings,
-  refresh = false
+  refresh = false,
 ): Promise<TopicNoteResponse> {
   return request(`/api/ai/topics/${topicId}/notes`, {
     method: "POST",
-    headers: aiHeaders(token, llm),
+    headers: aiHeaders(llm),
     body: JSON.stringify({ refresh }),
   });
 }
 
 export function fetchSubtopicNotes(
   subtopicId: number,
-  token: string,
   llm: LLMSettings,
-  refresh = false
+  refresh = false,
 ): Promise<TopicNoteResponse> {
   return request(`/api/ai/subtopics/${subtopicId}/notes`, {
     method: "POST",
-    headers: aiHeaders(token, llm),
+    headers: aiHeaders(llm),
     body: JSON.stringify({ refresh }),
   });
 }
@@ -300,19 +333,18 @@ export function sendChat(
     topic_id?: number;
     subtopic_id?: number;
   },
-  token: string,
-  llm: LLMSettings
+  llm: LLMSettings,
 ): Promise<ChatResponse> {
   return request("/api/ai/chat", {
     method: "POST",
-    headers: aiHeaders(token, llm),
+    headers: aiHeaders(llm),
     body: JSON.stringify(payload),
   });
 }
 
-export function testLLMConnection(token: string, llm: LLMSettings): Promise<TestLLMResponse> {
+export function testLLMConnection(llm: LLMSettings): Promise<TestLLMResponse> {
   return request("/api/ai/test", {
     method: "POST",
-    headers: aiHeaders(token, llm),
+    headers: aiHeaders(llm),
   });
 }

@@ -9,7 +9,7 @@ from ninja import Router, Schema
 from ninja.errors import HttpError
 from pydantic import Field
 
-from apps.accounts.auth import TokenAuth
+from apps.accounts.auth import StudentAuth
 from .models import CsatSheet
 
 router = Router()
@@ -64,12 +64,12 @@ class SheetIn(Schema):
     answers: str = Field(pattern=r"^[ABCD-]{80}$")
 
 
-@router.get("/sheets", auth=TokenAuth())
+@router.get("/sheets", auth=StudentAuth())
 def sheets(request):
     return {str(s.year): s.answers for s in CsatSheet.objects.filter(user=request.auth)}
 
 
-@router.put("/sheets/{year}", auth=TokenAuth())
+@router.put("/sheets/{year}", auth=StudentAuth())
 def save_sheet(request, year: int, payload: SheetIn):
     if not document(year, "paper").is_file():
         raise HttpError(404, "Paper unavailable")

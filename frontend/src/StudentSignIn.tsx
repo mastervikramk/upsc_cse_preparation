@@ -27,18 +27,19 @@ const actions = {
 };
 
 export function StudentSignIn({
+  notice,
   onSuccess,
 }: {
+  notice: string;
   onSuccess: (session: AuthSession) => void;
 }) {
   const [step, setStep] = useState<Step>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(notice);
   const [busy, setBusy] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [consoleMail, setConsoleMail] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const verifying = step === "verify" || step === "reset";
   const recovering = step === "forgot" || step === "reset";
@@ -72,13 +73,12 @@ export function StudentSignIn({
   }
 
   async function sendCode() {
-    const delivery = await authRequest<{ console?: boolean }>("code", {
+    const delivery = await authRequest<{ retry_after: number }>("code", {
       email,
       purpose: recovering ? "reset" : "signup",
     });
-    setConsoleMail(Boolean(delivery.console));
     go(recovering ? "reset" : "verify");
-    setSeconds(60);
+    setSeconds(delivery.retry_after);
     if (verifying)
       setMessage("Request sent. Use the latest code you received.");
   }
@@ -128,7 +128,7 @@ export function StudentSignIn({
               {recovering
                 ? "If you have an account, check "
                 : "If you’re new here, check "}
-              {consoleMail ? "the Django terminal" : <b>{email}</b>} for a six-digit code. It expires in 10 minutes.
+              <b>{email}</b> for a six-digit code. It expires in 10 minutes.
               {!recovering && " Already registered? Sign in instead."}
             </p>
             <input type="hidden" autoComplete="username" value={email} />
@@ -179,8 +179,8 @@ export function StudentSignIn({
             )}
             {step === "forgot" && (
               <p>
-                Enter your registered email address to request a
-                one-time reset code.
+                Enter your registered email address to request a one-time reset
+                code.
               </p>
             )}
             <label>
@@ -215,11 +215,11 @@ export function StudentSignIn({
                   type={visible ? "text" : "password"}
                   name="password"
                   required
-                  minLength={login ? 1 : 8}
+                  minLength={login ? 1 : 15}
                   maxLength={128}
                   autoComplete={login ? "current-password" : "new-password"}
                   placeholder={
-                    login ? "Enter your app password" : "At least 8 characters"
+                    login ? "Enter your app password" : "At least 15 characters"
                   }
                 />
                 <button
@@ -254,8 +254,8 @@ export function StudentSignIn({
               </button>
             ) : (
               <small>
-                Choose a unique password for UPSC Prep. Never enter your email account
-                password here.
+                Use a unique passphrase of 15–128 characters. Never enter your
+                email password here.
               </small>
             )}
           </>

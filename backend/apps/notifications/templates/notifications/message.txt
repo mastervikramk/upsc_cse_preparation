@@ -1,0 +1,27 @@
+{% autoescape off %}UPSC Prep
+{{ heading }}
+
+{{ template.body }}
+{% if code %}
+{{ code }}
+
+Expires 10 minutes after your request. Use only the latest code.
+{{ warning }}
+If you didn’t request this code, ignore this email.
+{% elif kind == "welcome" %}
+{% for step in steps %}0{{ forloop.counter }}  {{ step }}
+{% endfor %}
+Small, consistent sessions add up. We wish you the best for your journey.
+{% elif security %}
+{{ date }}
+{% if kind == "new_browser" %}If you recognize this sign-in, no action is needed.{% else %}All your devices have been signed out.{% endif %}
+{% endif %}
+{% for label,value in details %}{{ label }} — {{ value }}
+{% endfor %}{% if attachment and kind != "invoice.issued" %}Your PDF is attached.
+{% endif %}{% if security %}{{ safety }}
+{% endif %}{% if template.action %}
+{{ template.action }}
+{{ url }}
+{% endif %}
+Team UPSC Prep
+Need help? {{ support }}{% endautoescape %}

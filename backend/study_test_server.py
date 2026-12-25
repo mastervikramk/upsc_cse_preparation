@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 def main():
     os.environ["PYTHON_DOTENV_DISABLED"] = "1"
+    os.environ["UPSC_TEST_WORKSPACE"] = "1"
     os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
     from django.conf import settings
     import django
@@ -53,8 +54,19 @@ def main():
     second.subtopics.add(group, other)
     second.topics.add(topic)
     # Deterministic six-digit codes only in this in-memory test server.
-    with patch("apps.accounts.credentials.secrets.randbelow", return_value=12345):
-        call_command("runserver", "127.0.0.1:8021", use_reloader=False)
+    from apps.accounts.credentials import send_code
+    from apps.notifications.queue import process_one
+
+    def deliver_code(*args):
+        send_code(*args)
+        while process_one():
+            pass
+
+    with patch("apps.notifications.service.new_code", return_value="012345"), patch(
+        "apps.accounts.api.send_code", side_effect=deliver_code
+    ):
+        # Shared in-memory SQLite takes table locks when a study ping overlaps a dashboard read.
+        call_command("runserver", "127.0.0.1:8021", use_reloader=False, use_threading=False)
 
 
 if __name__ == "__main__":

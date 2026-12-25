@@ -1,0 +1,9 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<section class="module">
+<h2>Email delivery · {{ health.provider }} worker {{ health.worker }}</h2>
+<p>Last heartbeat {{ health.heartbeat|default:"unavailable" }} · {{ health.pending }} pending · oldest {{ health.oldest_seconds }} seconds</p>
+<p>{{ health.failed }} failed · {{ health.review }} to review · {{ health.accepted }} accepted · {{ health.delivered }} confirmed delivered</p>
+</section>
+{{ block.super }}
+{% endblock %}

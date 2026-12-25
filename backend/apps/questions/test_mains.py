@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 
-from apps.accounts.models import AuthToken
+from apps.accounts.testing import login_student
 from apps.syllabus.models import Subtopic, SyllabusTopic
 from .models import MainsSource, Question
 
@@ -17,7 +17,7 @@ class MainsTests(TestCase):
                                          year=1995, primary_microtheme=self.theme)
         self.q.subtopics.add(self.theme)
         user = get_user_model().objects.create_user("reader")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(user).key
+        login_student(self.client, user)
 
     def test_bank_and_confidence(self):
         bank = self.client.get("/api/mains/essay").json()
@@ -75,5 +75,5 @@ class MainsTests(TestCase):
         self.assertEqual(saved.status_code, 200)
         self.assertEqual(self.client.get(url).json()["content"], "My reference")
         other = get_user_model().objects.create_user("other")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
+        login_student(self.client, other)
         self.assertEqual(self.client.get(url).json()["content"], "")

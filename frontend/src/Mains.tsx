@@ -753,9 +753,7 @@ function PracticeNotes({ theme }: { theme: Theme }) {
   useEffect(() => {
     if (!auth) return;
     let active = true;
-    request<Partial<Notes>>(url, {
-      headers: { Authorization: "Bearer " + auth.token },
-    })
+    request<Partial<Notes>>(url, {})
       .then((n) => {
         if (active && n.detailed && n.revision)
           setNotes({ detailed: n.detailed, revision: n.revision });
@@ -769,7 +767,7 @@ function PracticeNotes({ theme }: { theme: Theme }) {
     return () => {
       active = false;
     };
-  }, [auth?.token, url]);
+  }, [auth?.id, url]);
   async function load(refresh = false) {
     if (!auth) return login();
     wait(true);
@@ -777,7 +775,7 @@ function PracticeNotes({ theme }: { theme: Theme }) {
     try {
       const result = await request<Notes>("/api/ai/mains/" + id + "/notes", {
         method: "POST",
-        headers: aiHeaders(auth.token, loadLLMSettings()),
+        headers: aiHeaders(loadLLMSettings()),
         body: JSON.stringify({ refresh }),
       });
       setNotes(result);
@@ -857,7 +855,6 @@ function Discussion({ q }: { q: Prompt }) {
     try {
       const response = await sendChat(
         { messages: messages.slice(-12), question_id: q.id },
-        auth.token,
         loadLLMSettings(),
       );
       setHistory([...messages, { role: "assistant", content: response.reply }]);
@@ -925,7 +922,6 @@ function PersonalAnswer({ id }: { id: number }) {
         {
           method: save ? "PUT" : "GET",
           headers: {
-            Authorization: "Bearer " + auth.token,
             "Content-Type": "application/json",
           },
           body: save ? JSON.stringify({ content: draft }) : undefined,

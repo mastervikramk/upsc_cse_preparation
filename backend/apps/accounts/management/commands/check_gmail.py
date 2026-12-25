@@ -11,11 +11,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         if settings.EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend":
-            raise CommandError("SMTP is disabled. Check EMAIL_TO_CONSOLE.")
+            raise CommandError("Gmail is disabled. Use check_email for the configured provider.")
         if settings.EMAIL_HOST != "smtp.gmail.com" or settings.EMAIL_PORT not in (465, 587):
             raise CommandError("This check only connects to smtp.gmail.com on port 587 or 465.")
         if not settings.EMAIL_HOST_USER or not settings.EMAIL_HOST_PASSWORD:
-            raise CommandError("Missing EMAIL_HOST_USER or EMAIL_HOST_PASSWORD.")
+            raise CommandError("Missing UPSC_MAIL_GMAIL_ADDRESS or UPSC_MAIL_GMAIL_APP_PASSWORD.")
         if len(settings.EMAIL_HOST_PASSWORD) != 16 or not settings.EMAIL_HOST_PASSWORD.isascii():
             raise CommandError("Use a 16-character Google App Password for the sender account.")
         try:

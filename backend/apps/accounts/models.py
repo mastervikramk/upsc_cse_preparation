@@ -1,4 +1,4 @@
-import secrets
+import uuid
 
 from django.conf import settings
 from django.db import models
@@ -9,7 +9,9 @@ from apps.syllabus.models import Subtopic
 class EmailChallenge(models.Model):
     email = models.EmailField()
     purpose = models.CharField(max_length=12)
-    digest = models.CharField(max_length=128)
+    generation = models.UUIDField(default=uuid.uuid4, db_index=True)
+    binding = models.CharField(max_length=64, blank=True)
+    digest = models.CharField(max_length=128, blank=True)
     expires_at = models.DateTimeField()
     attempts = models.PositiveSmallIntegerField(default=0)
 
@@ -19,14 +21,33 @@ class EmailChallenge(models.Model):
         ]
 
 
-class AuthToken(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="auth_tokens")
-    key = models.CharField(max_length=64, unique=True, db_index=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+class AccountSecurity(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    version = models.PositiveIntegerField(default=1)
+    previous_login = models.DateTimeField(null=True)
 
-    @classmethod
-    def create_for_user(cls, user) -> "AuthToken":
-        return cls.objects.create(user=user, key=secrets.token_urlsafe(32))
+
+class RecognizedBrowser(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    digest = models.CharField(max_length=64)
+    expires_at = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "digest"], name="recognized_user_browser")
+        ]
+
+
+class SecurityEvent(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    kind = models.CharField(max_length=40)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+
+class RateLimitBucket(models.Model):
+    key = models.CharField(primary_key=True, max_length=64)
+    expires_at = models.DateTimeField(db_index=True)
+    count = models.PositiveIntegerField(default=0)
 
 
 class UserSubtopicProgress(models.Model):

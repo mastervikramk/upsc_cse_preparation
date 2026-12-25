@@ -3,7 +3,7 @@ from collections import defaultdict
 from django.db.models import Case, DecimalField, F, Sum, When
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
-from apps.accounts.auth import TokenAuth
+from apps.accounts.auth import StudentAuth
 from ninja.errors import HttpError
 
 from apps.syllabus.models import Subtopic
@@ -16,13 +16,13 @@ class AnswerIn(Schema):
     content: str
 
 
-@router.get("/answer/{pk}", auth=TokenAuth())
+@router.get("/answer/{pk}", auth=StudentAuth())
 def personal_answer(request, pk: int):
     entry = PersonalAnswer.objects.filter(user=request.auth, question_id=pk).first()
     return {"content": entry.content if entry else ""}
 
 
-@router.put("/answer/{pk}", auth=TokenAuth())
+@router.put("/answer/{pk}", auth=StudentAuth())
 def save_answer(request, pk: int, payload: AnswerIn):
     question = get_object_or_404(Question, pk=pk, exam_type="mains")
     content = payload.content.strip()

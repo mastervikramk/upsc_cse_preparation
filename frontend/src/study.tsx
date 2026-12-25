@@ -183,7 +183,6 @@ export function study<T>(auth: AuthSession, path: string, body?: unknown) {
   return request<T>("/api/study/" + path, {
     method: body ? "POST" : "GET",
     headers: {
-      Authorization: "Bearer " + auth.token,
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,

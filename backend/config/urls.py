@@ -3,6 +3,7 @@ from django.urls import path
 from ninja import NinjaAPI
 
 from apps.accounts.api import router as accounts_router
+from apps.notifications.webhooks import brevo_webhook
 from apps.agents.api import router as agents_router
 from apps.questions.api import router as questions_router
 from apps.questions.mains import router as mains_router
@@ -20,6 +21,7 @@ api.add_router("/ai", agents_router, tags=["AI Agents"])
 api.add_router("/study", study_router, tags=["Study"])
 
 urlpatterns = [
+    path("api/notifications/webhooks/brevo", brevo_webhook),
     path("admin/", admin.site.urls),
     path("api/", api.urls),
 ]

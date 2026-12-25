@@ -4,7 +4,7 @@ import pymupdf
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
-from apps.accounts.models import AuthToken
+from apps.accounts.testing import login_student
 
 
 class CsatTests(TestCase):
@@ -25,8 +25,7 @@ class CsatTests(TestCase):
             sheets = "/api/csat/sheets"
             self.assertEqual(self.client.get(sheets).status_code, 401)
             def login(user):
-                token = AuthToken.create_for_user(get_user_model().objects.create_user(user))
-                self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + token.key
+                login_student(self.client, get_user_model().objects.create_user(user))
             login("one")
             for answers, status in [("D"*79, 422), ("X"*80, 422), ("A"+"-"*79, 200)]:
                 response = self.client.put(sheets+"/2026", {"answers": answers}, content_type="application/json")

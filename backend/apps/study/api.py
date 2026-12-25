@@ -1,6 +1,7 @@
 import json
 from datetime import date, datetime, timedelta
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db.models import Q
 from .models import RevisionSheet
 from typing import Literal
@@ -13,14 +14,14 @@ from ninja import Router, Schema
 from ninja.errors import HttpError
 from pydantic import Field
 
-from apps.accounts.auth import TokenAuth
+from apps.accounts.auth import StudentAuth
 from apps.questions.models import Question
 from apps.syllabus.models import SyllabusTopic, Subtopic
 from .insights import analyse, suggestions
 from .models import (Roadmap, StudyProfile, StudySession, StudyTask, RevisionSchedule,
                      QuestionAttempt, QuestionBookmark, AchievementUnlock)
 
-router = Router(auth=TokenAuth())
+router = Router(auth=StudentAuth())
 
 
 def sheet_themes():
@@ -179,7 +180,7 @@ def activity(request, payload: ActivityIn):
         payload.topic_id = sub.topic_id
     elif payload.topic_id:
         get_object_or_404(SyllabusTopic, pk=payload.topic_id)
-    type(user).objects.select_for_update().get(pk=user.pk)
+    get_user_model().objects.select_for_update().get(pk=user.pk)
     # Explicit sessions, including paused sessions and breaks, own the clock.
     if StudySession.objects.filter(user=user, ended=None).exists():
         return {"seconds": 0}
@@ -336,7 +337,7 @@ def clear_history(request):
 @transaction.atomic
 def change_session(request, payload: SessionIn):
     user = request.auth
-    type(user).objects.select_for_update().get(pk=user.pk)
+    get_user_model().objects.select_for_update().get(pk=user.pk)
     now = timezone.now()
     action = payload.action
     owned = StudySession.objects.filter(user=user)

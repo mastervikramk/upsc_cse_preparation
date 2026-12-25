@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { AuthSession } from "./api";
+import { request, type AuthSession } from "./api";
 
 const pending = new Set<Promise<void>>();
 export function pendingActivity() {
@@ -22,19 +22,15 @@ export function useActivity(
       const seconds = Math.min(30, Math.floor((end - start) / 1000));
       if (seconds < 1) return;
       start = end - ((end - start) % 1000);
-      const task = fetch("/api/study/activity", {
+      const task = request("/api/study/activity", {
         method: "POST",
         keepalive: true,
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Bearer " + auth!.token,
         },
         body: JSON.stringify({ seconds, topic_id: topic, subtopic_id: sub }),
       })
-        .then((response) => {
-          if (!response.ok)
-            console.warn("Study time could not be saved", response.status);
-        })
+        .then(() => {})
         .catch(() => console.warn("Could not sync study time"));
       pending.add(task);
       void task.finally(() => pending.delete(task));

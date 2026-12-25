@@ -20,9 +20,7 @@ import {
   ProgressChange,
   FullTopicTree,
   TopicSummaryRow,
-  loadAuth,
-  saveAuth,
-  logoutUser,
+  authRequest,
   AuthSession,
 } from "./api";
 import {
@@ -59,7 +57,7 @@ function current(): Page {
     return "My Study";
   return nav.find(([p]) => p === hash)?.[0] || "Home";
 }
-export default function App() {
+export default function App({ initial }: { initial: AuthSession | null }) {
   const [mode, setMode] = useState(
     () => localStorage.getItem("prep.mode") || "Prelims",
   );
@@ -72,7 +70,7 @@ export default function App() {
     setFocusScope({});
     go(page);
   }
-  const [auth, setAuth] = useState(loadAuth);
+  const [auth, setAuth] = useState(initial);
   const [tree, setTree] = useState<FullTopicTree[]>([]),
     [summary, setSummary] = useState<TopicSummaryRow[]>([]);
   const [page, setPage] = useState<Page>(current),
@@ -98,8 +96,8 @@ export default function App() {
   );
   const currentPaper = useRef(csat);
   currentPaper.current = csat;
-  const activeToken = useRef(auth?.token);
-  activeToken.current = auth?.token;
+  const activeUser = useRef(auth?.id);
+  activeUser.current = auth?.id;
   function go(p: Page, t: Target = {}) {
     history.pushState(t, "", "#" + p.replace(" ", ""));
     setPage(p);
@@ -122,7 +120,6 @@ export default function App() {
     setData(empty);
     setDone(new Set());
     setStages({});
-    saveAuth(a);
     setMenu(false);
     setReading(null);
     seenAwards.current = undefined;
@@ -134,7 +131,7 @@ export default function App() {
   async function refresh() {
     if (
       !auth ||
-      activeToken.current !== auth.token ||
+      activeUser.current !== auth.id ||
       currentPaper.current !== csat
     )
       return;
@@ -142,7 +139,7 @@ export default function App() {
     try {
       const [d, progress] = await Promise.all([
         study<Data>(auth, csat ? "dashboard?csat=true" : "dashboard"),
-        fetchProgress(auth.token),
+        fetchProgress(),
       ]);
       if (version.current !== v || currentPaper.current !== csat) return;
       today.current = d.today;
@@ -178,7 +175,7 @@ export default function App() {
     try {
       error("");
       const res = await study<{ seconds?: number }>(auth, path, body);
-      if (activeToken.current !== auth.token) return false;
+      if (activeUser.current !== auth.id) return false;
       if (msg)
         notify(
           msg +
@@ -197,7 +194,7 @@ export default function App() {
       return false;
     }
     try {
-      await toggleProgress(auth.token, id, change);
+      await toggleProgress(id, change);
       await refresh();
       notify(
         "stage" in change ? "Syllabus progress saved" : "Confidence updated",
@@ -375,8 +372,9 @@ export default function App() {
                       </button>
                       <button
                         onClick={() => {
-                          void logoutUser(auth.token).catch(() => {});
-                          changeUser(null);
+                          void authRequest("logout")
+                            .then(() => changeUser(null))
+                            .catch((e) => error(String(e)));
                         }}
                       >
                         <LogOut />
@@ -449,6 +447,7 @@ export default function App() {
         {account && (
           <Account
             auth={auth}
+            notice=""
             success={changeUser}
             close={() => showAccount(false)}
           />

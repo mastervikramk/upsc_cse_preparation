@@ -28,14 +28,13 @@ function useReference<T>(path: string) {
     const controller = new AbortController();
     request<T>("/api/ai/" + path, {
       signal: controller.signal,
-      headers: { Authorization: "Bearer " + auth?.token },
     })
       .then(setResult)
       .catch((e) => {
         if (!controller.signal.aborted) setError(String(e));
       });
     return () => controller.abort();
-  }, [path, auth?.token]);
+  }, [path, auth?.id]);
   return { result, error };
 }
 
@@ -130,7 +129,6 @@ export function StudyNotes({
       setGenerated(
         await load(
           scope.subtopic_id || scope.topic_id,
-          auth.token,
           loadLLMSettings(),
           !!note,
         ),

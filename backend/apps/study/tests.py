@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils import timezone
-from apps.accounts.models import AuthToken
+from apps.accounts.testing import login_student
 from apps.questions.models import Question
 from apps.syllabus.models import SyllabusTopic, Subtopic
 from .models import StudySession, StudyTask, AchievementUnlock, QuestionAttempt
@@ -40,7 +40,7 @@ class StudyTests(TestCase):
             result = self.send(key, recall="again")
             self.assertEqual(result["due"], (today + timedelta(days=4)).isoformat())
         other = get_user_model().objects.create_user("second-reader")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
+        login_student(self.client, other)
         self.assertEqual(self.client.get(path).json()["sheets"], [])
 
     def setUp(self):
@@ -48,7 +48,7 @@ class StudyTests(TestCase):
         self.topic = SyllabusTopic.objects.create(name="Economy", slug="economy")
         self.parent = Subtopic.objects.create(topic=self.topic, name="Banks", slug="banks")
         self.micro = Subtopic.objects.create(topic=self.topic, parent=self.parent, name="RBI", slug="rbi")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(self.user).key
+        login_student(self.client, self.user)
         self.today = timezone.localdate().isoformat()
 
     def send(self, path, status=200, **body):
@@ -125,7 +125,7 @@ class StudyTests(TestCase):
         self.assertEqual(result["completed_subtopic_ids"], [])
         self.assertEqual(result["stages"][str(self.micro.pk)]["pages"], "12-18")
         other = get_user_model().objects.create_user("other")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
+        login_student(self.client, other)
         self.assertEqual(self.client.get("/api/auth/progress").json()["stages"], {})
 
     def test_confidence_is_independent_and_zero_is_a_rating(self):
@@ -150,7 +150,7 @@ class StudyTests(TestCase):
         self.send(f'tasks/{t["id"]}/complete')
         self.assertEqual(self.dashboard()["streak"], 1)
         other = get_user_model().objects.create_user("other")
-        self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
+        login_student(self.client, other)
         self.assertFalse(self.dashboard()["tasks"])
         self.send(f'tasks/{task["id"]}/complete', status=404)
 
@@ -245,7 +245,7 @@ class StudyTests(TestCase):
         self.assertEqual(sum(t["minutes"] for t in self.dashboard()["suggestions"]), 10)
 
     def test_guest_access(self):
-        self.client.defaults.clear()
+        self.client.logout()
         self.assertEqual(self.client.get("/api/study/dashboard").status_code, 401)
         self.assertEqual(self.client.get("/api/questions").status_code, 200)
         self.assertEqual(self.client.get("/api/syllabus/full-tree").status_code, 200)
@@ -258,7 +258,7 @@ class StudyTests(TestCase):
         self.assertEqual(data["subjects"][str(self.topic.pk)]["seconds"], data["seconds"])
         self.assertEqual(data["sessions"][0]["mode"], "auto")
         self.send("activity", status=422, seconds=500)
-        self.client.defaults.clear()
+        self.client.logout()
         self.send("activity", status=401, seconds=10)
 
     def test_explicit_timer_suspends_automatic_counting(self):

@@ -51,7 +51,7 @@ export function Overlap() {
       alive = false;
       window.removeEventListener("focus", refresh);
     };
-  }, [auth?.token]);
+  }, [auth?.id]);
   if (!plan) return <p>{error || "Loading revision sheets…"}</p>;
   const linked = new Map<number, Theme[]>();
   for (const t of plan.themes)

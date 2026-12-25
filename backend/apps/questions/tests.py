@@ -2,7 +2,7 @@ from django.core.management import call_command
 from unittest.mock import patch
 from django.test import Client, TestCase, override_settings
 from django.contrib.auth import get_user_model
-from apps.accounts.models import AuthToken
+from apps.accounts.testing import login_student
 
 from apps.questions.models import Question
 from apps.syllabus.models import SyllabusTopic
@@ -46,13 +46,13 @@ class ApiSmokeTests(TestCase):
         )
 
         user = get_user_model().objects.create_user("aspirant1")
-        headers = {"HTTP_AUTHORIZATION": f"Bearer {AuthToken.create_for_user(user).key}"}
+        login_student(self.client, user)
 
-        note_resp = self.client.post(f"/api/ai/topics/{topic.id}/notes", content_type="application/json", **headers)
+        note_resp = self.client.post(f"/api/ai/topics/{topic.id}/notes", content_type="application/json")
         self.assertEqual(note_resp.status_code, 200)
         self.assertEqual(note_resp.json()["content_markdown"], "## Core concepts")
         generate.assert_called_once()
-        saved = self.client.get(f"/api/ai/reference/topics/{topic.id}", **headers)
+        saved = self.client.get(f"/api/ai/reference/topics/{topic.id}")
         self.assertEqual(saved.json()["note"]["content_markdown"], "## Core concepts")
         generate.assert_called_once()
 
@@ -60,7 +60,6 @@ class ApiSmokeTests(TestCase):
             "/api/ai/chat",
             data={"messages": [{"role": "user", "content": "Explain this topic"}], "topic_id": topic.id},
             content_type="application/json",
-            **headers,
         )
         self.assertEqual(chat_resp.status_code, 200)
         self.assertEqual(chat_resp.json()["reply"], "Explanation")

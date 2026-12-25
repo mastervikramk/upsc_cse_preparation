@@ -10,10 +10,12 @@ import {
 import { Modal } from "./study";
 export function Account({
   auth,
+  notice,
   success,
   close,
 }: {
   auth: AuthSession | null;
+  notice: string;
   success: (a: AuthSession) => void;
   close: () => void;
 }) {
@@ -35,7 +37,7 @@ export function Account({
     setLlmTesting(true);
     setLlmTestStatus(null);
     try {
-      const res = await testLLMConnection(auth.token, llm);
+      const res = await testLLMConnection(llm);
       setLlmTestStatus({
         ok: res.ok,
         msg: res.ok ? `Connected (${res.model}): ${res.reply}` : res.reply,
@@ -54,6 +56,7 @@ export function Account({
     <Modal close={close}>
       {!auth ? (
         <StudentSignIn
+          notice={notice}
           onSuccess={(session) => {
             success(session);
             close();

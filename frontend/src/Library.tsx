@@ -749,7 +749,6 @@ export function Reader({
       setNote(
         await (t.subtopic_id ? fetchSubtopicNotes : fetchTopicNotes)(
           t.subtopic_id || t.topic_id,
-          auth.token,
           loadLLMSettings(),
           refresh,
         ),
@@ -775,7 +774,6 @@ export function Reader({
           subtopic_id: t.subtopic_id || undefined,
           question_id: t.question?.id,
         },
-        auth.token,
         loadLLMSettings(),
       );
       setMessages([...next, { role: "assistant", content: res.reply }]);

@@ -4,7 +4,7 @@ from django.core.cache import cache
 from ninja.errors import HttpError
 from .news import official_news
 
-from apps.accounts.auth import TokenAuth
+from apps.accounts.auth import StudentAuth
 from apps.questions.models import Question
 from apps.syllabus.models import Subtopic, SyllabusTopic
 from .llm import LLMConfig, chat_complete
@@ -15,7 +15,7 @@ from .service import (
     get_or_generate_topic_note,
 )
 
-router = Router(auth=TokenAuth())
+router = Router(auth=StudentAuth())
 
 
 class GenerateIn(Schema):

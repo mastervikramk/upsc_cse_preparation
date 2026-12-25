@@ -1,24 +1,20 @@
 import hashlib
-import logging
+import uuid
 import re
 import secrets
 from datetime import timedelta
 
-from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.contrib.auth.hashers import check_password, make_password
-from django.core.cache import cache
-from django.core.mail import send_mail
+from django.contrib.auth.hashers import check_password
+from django.db import transaction
+from django.utils.crypto import salted_hmac
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db.models import F
 from django.utils import timezone
 from ninja.errors import HttpError
 
-from .delivery import delivery_failure
-from .models import EmailChallenge
-
-logger = logging.getLogger(__name__)
+from .models import EmailChallenge, RateLimitBucket
 
 
 def normalize_email(value):
@@ -50,72 +46,69 @@ def student(email):
     )
 
 
-def check_limit(action, identifier, limit, seconds):
-    key = limit_key(action, identifier)
-    if not cache.add(key, 1, timeout=seconds) and cache.incr(key) > limit:
-        raise HttpError(429, "Too many attempts. Wait a few minutes and try again.")
-
-
 def limit_key(action, identifier):
-    return action + ":" + hashlib.sha256(identifier.encode()).hexdigest()
+    return salted_hmac("rate:" + action, identifier, algorithm="sha256").hexdigest()
+
+
+def check_limit(action, identifier, limit, seconds):
+    now = timezone.now()
+    with transaction.atomic():
+        bucket, _ = RateLimitBucket.objects.select_for_update().get_or_create(
+            key=limit_key(action, identifier), defaults={"expires_at": now + timedelta(seconds=seconds)}
+        )
+        if bucket.expires_at <= now:
+            bucket.count = 0
+            bucket.expires_at = now + timedelta(seconds=seconds)
+        if bucket.count >= limit:
+            if limit == 1:
+                raise HttpError(429, "Please wait a minute before requesting another code.")
+            raise HttpError(429, "Too many attempts. Wait a few minutes and try again.")
+        bucket.count += 1
+        bucket.save(update_fields=["count", "expires_at"])
 
 
 def clear_login_failures(email):
-    cache.delete(limit_key("login", email))
+    RateLimitBucket.objects.filter(key=limit_key("login", email)).delete()
+
+
+def binding(request, purpose):
+    if purpose != "change":
+        return ""
+    return salted_hmac("change-session", request.session.session_key, algorithm="sha256").hexdigest()
 
 
 def send_code(request, email, purpose):
-    if settings.EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend" and not (
-        settings.EMAIL_HOST_USER and settings.EMAIL_HOST_PASSWORD
-    ):
+    from apps.notifications.providers import configuration_error
+    from apps.notifications.service import enqueue
+
+    if configuration_error():
         raise HttpError(503, "Email delivery is not configured. Contact the app administrator.")
     check_limit("email-ip", request.META.get("REMOTE_ADDR", ""), 30, 3600)
-    check_limit("email", email, 6, 3600)
-    cooldown = f"code:{purpose}:{email}"
-    if not cache.add(cooldown, True, timeout=60):
-        raise HttpError(429, "Please wait a minute before requesting another code.")
-
-    EmailChallenge.objects.filter(expires_at__lte=timezone.now()).delete()
-    if purpose == "reset" and not student(email).exists():
-        return
-    if purpose == "signup" and get_user_model().objects.filter(username=student_username(email)).exists():
-        return
-
-    code = f"{secrets.randbelow(1_000_000):06d}"
-    digest = make_password(code)
-    challenge, _ = EmailChallenge.objects.update_or_create(
-        email=email, purpose=purpose,
-        defaults={"digest": digest, "attempts": 0, "expires_at": timezone.now() + timedelta(minutes=10)},
-    )
-    action = "create your account" if purpose == "signup" else "reset your password"
-    try:
-        sent = send_mail(
-            "UPSC Prep | Verify your email" if purpose == "signup" else "UPSC Prep | Password reset",
-            f"Use {code} to {action} on UPSC Prep. This code expires in 10 minutes.\n\n"
-            "Never share this code. If you didn't request it, ignore this email.",
-            settings.DEFAULT_FROM_EMAIL, [email],
+    # Eligibility is checked by the worker. Public responses follow the same
+    # database path and never wait for a provider or disclose user existence.
+    with transaction.atomic():
+        # Rejected resends count against the network limit, not the inbox allowance.
+        check_limit("cooldown:" + purpose, email, 1, 60)
+        check_limit("email", email, 6, 3600)
+        challenge, _ = EmailChallenge.objects.update_or_create(
+            email=email, purpose=purpose,
+            defaults={"generation": uuid.uuid4(), "binding": binding(request, purpose),
+                      "digest": "", "attempts": 0, "expires_at": timezone.now() + timedelta(minutes=10)},
         )
-    except (OSError, ValueError) as exc:
-        logger.error("Verification email failed. %s", delivery_failure(exc))
-        sent = 0
-    else:
-        if not sent:
-            logger.error("The mail backend accepted no verification messages.")
-    if not sent:
-        EmailChallenge.objects.filter(pk=challenge.pk, digest=digest).delete()
-        cache.delete(cooldown)
-        raise HttpError(503, "We couldn't send the email. Please try again later.")
+        enqueue(purpose + "_code", str(challenge.generation), challenge=challenge)
 
 
 def verify_code(request, email, purpose, code):
     check_limit("verify-ip", request.META.get("REMOTE_ADDR", ""), 60, 600)
-    active = EmailChallenge.objects.filter(email=email, purpose=purpose, expires_at__gt=timezone.now())
+    active = EmailChallenge.objects.filter(
+        email=email, purpose=purpose, expires_at__gt=timezone.now(), binding=binding(request, purpose)
+    ).exclude(digest="")
     challenge = active.first()
     error = "This code is invalid or expired. Use the latest code or request a new one."
     if not challenge:
         raise HttpError(400, error)
     # Claim a try before checking. A resend replaces the digest and invalidates in-flight checks.
-    current = active.filter(pk=challenge.pk, digest=challenge.digest)
+    current = active.filter(pk=challenge.pk, generation=challenge.generation, digest=challenge.digest)
     if not current.filter(attempts__lt=5).update(attempts=F("attempts") + 1):
         raise HttpError(400, error)
     if not re.fullmatch(r"[0-9]{6}", code) or not check_password(code, challenge.digest):

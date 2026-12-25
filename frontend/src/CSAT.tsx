@@ -39,9 +39,7 @@ export function CSAT() {
         if (active) fail(String(e));
       });
     if (auth)
-      request<Record<string, string>>("/api/csat/sheets", {
-        headers: { Authorization: "Bearer " + auth.token },
-      })
+      request<Record<string, string>>("/api/csat/sheets", {})
         .then((rows) => {
           if (active) {
             setSheets(rows);
@@ -54,7 +52,7 @@ export function CSAT() {
     return () => {
       active = false;
     };
-  }, [auth?.token]);
+  }, [auth?.id]);
   const paper = papers?.find((p) => p.year === year) || papers?.[0];
   if (!paper)
     return (
@@ -88,7 +86,6 @@ export function CSAT() {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Bearer " + auth.token,
         },
         body: JSON.stringify({ answers: next }),
       });
