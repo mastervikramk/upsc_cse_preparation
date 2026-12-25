@@ -85,6 +85,8 @@ class StudySession(Owned):
     task = models.ForeignKey(StudyTask, null=True, on_delete=models.SET_NULL)
     started = models.DateTimeField()
     running_since = models.DateTimeField(null=True)
+    break_started = models.DateTimeField(null=True)
+    break_minutes = models.PositiveIntegerField(null=True)
     ended = models.DateTimeField(null=True)
     target = models.PositiveIntegerField(default=0)
     seconds = models.PositiveIntegerField(default=0)

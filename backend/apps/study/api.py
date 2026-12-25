@@ -93,7 +93,8 @@ class TaskIn(Schema):
 
 
 class SessionIn(Schema):
-    action: Literal["start", "pause", "resume", "finish", "cancel", "manual"]
+    action: Literal["start", "pause", "resume", "finish", "cancel", "manual", "take_break", "expire"]
+    break_minutes: int | None = Field(default=None, ge=1, le=1440)
     id: int | None = None
     mode: Literal["focus", "stopwatch", "break"] = "focus"
     subtopic_id: int | None = None
@@ -119,7 +120,8 @@ def profile(user):
 
 def sessions(user):
     return StudySession.objects.filter(user=user, history_hidden=False).order_by("-started").values(
-        "id", "started", "ended", "running_since", "seconds", "mode", "target", "topic_id", "subtopic_id", "task_id")
+        "id", "started", "ended", "running_since", "seconds", "mode", "target", "topic_id", "subtopic_id", "task_id",
+        "break_started", "break_minutes")
 
 
 def task_list(user):
@@ -371,9 +373,16 @@ def change_session(request, payload: SessionIn):
         if action == "cancel":
             s.delete()
             return {"ok": True}
+        # A background tab can wake after another tab has paused or resumed the session.
+        if action == "expire" and (not s.running_since or not s.target or
+                                   now < s.running_since + timedelta(seconds=s.target - s.seconds)):
+            return {"id": s.pk, "seconds": s.seconds}
+        if action == "take_break" and s.mode not in ("focus", "stopwatch"):
+            raise HttpError(400, "Only study sessions can take a break.")
         if action == "resume":
             if not s.running_since:
                 s.running_since = now
+                s.break_started = s.break_minutes = None
         else:
             end = now
             if s.running_since:
@@ -385,10 +394,14 @@ def change_session(request, payload: SessionIn):
                 s.running_since = None
             if action == "finish" or (s.target and s.seconds >= s.target):
                 s.ended = end
+                s.break_started = s.break_minutes = None
+            elif action == "take_break" and not s.break_started:
+                s.break_started = now
+                s.break_minutes = payload.break_minutes
     try:
         s.save()
     except IntegrityError:
         raise HttpError(409, "Another timer is active.")
     if s.ended:
         analyse(user, save=True)
-    return {"id": s.pk, "seconds": s.seconds}
+    return {"id": s.pk, "seconds": s.seconds, "ended": s.ended}

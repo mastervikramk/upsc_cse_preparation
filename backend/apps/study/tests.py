@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils import timezone
@@ -24,7 +25,6 @@ class StudyTests(TestCase):
         self.assertEqual(csat["bookmarks"], [q.pk])
 
     def test_sheet_plan(self):
-        from unittest.mock import patch
         path = "/api/study/overlap"
         self.topic.paper = "prelims_gs"
         self.topic.order = 1
@@ -153,6 +153,53 @@ class StudyTests(TestCase):
         self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + AuthToken.create_for_user(other).key
         self.assertFalse(self.dashboard()["tasks"])
         self.send(f'tasks/{task["id"]}/complete', status=404)
+
+    def test_timed_break_preserves_linked_session_and_guards_stale_expiry(self):
+        task = self.send("tasks", title="Economy", day=self.today, kind="revision", minutes=25)
+        start = timezone.now().replace(microsecond=0)
+        with patch("apps.study.api.timezone.now", return_value=start) as clock:
+            pk = self.send("sessions", action="start", task_id=task["id"], minutes=25)["id"]
+            clock.return_value = start + timedelta(minutes=10)
+            self.send("sessions", id=pk, action="take_break", break_minutes=5)
+            row = self.dashboard()["sessions"][0]
+            self.assertEqual(row["break_minutes"], 5)
+            self.assertIsNone(row["running_since"])
+            self.assertEqual(row["seconds"], 600)
+            clock.return_value = start + timedelta(minutes=26)
+            self.send("sessions", id=pk, action="expire")
+            self.assertIsNotNone(self.dashboard()["sessions"][0]["break_started"])
+            self.send("sessions", id=pk, action="resume")
+            self.send("sessions", id=pk, action="expire")
+            row = self.dashboard()["sessions"][0]
+            self.assertIsNone(row["break_started"])
+            self.assertIsNone(row["ended"])
+            clock.return_value = start + timedelta(minutes=50)
+            self.send("sessions", id=pk, action="expire")
+            self.send("sessions", id=pk, action="expire")
+        session = StudySession.objects.get(user=self.user)
+        self.assertEqual(session.seconds, 1500)
+        self.assertEqual(session.task_id, task["id"])
+        self.assertEqual(session.ended, start + timedelta(minutes=41))
+        self.assertEqual(len(session.segments), 2)
+
+    def test_stopwatch_open_break_and_finish(self):
+        start = timezone.now().replace(microsecond=0)
+        with patch("apps.study.api.timezone.now", return_value=start) as clock:
+            pk = self.send("sessions", action="start", mode="stopwatch")["id"]
+            self.send("sessions", id=pk, action="take_break", break_minutes=0, status=422)
+            clock.return_value = start + timedelta(seconds=70)
+            self.send("sessions", id=pk, action="take_break")
+            clock.return_value = start + timedelta(minutes=15)
+            self.send("sessions", id=pk, action="take_break", break_minutes=1)
+            self.send("sessions", id=pk, action="expire")
+            row = self.dashboard()["sessions"][0]
+            self.assertIsNone(row["break_minutes"])
+            self.assertIsNotNone(row["break_started"])
+            self.send("sessions", id=pk, action="finish")
+        session = StudySession.objects.get(user=self.user)
+        self.assertEqual(session.seconds, 70)
+        self.assertIsNone(session.break_started)
+        self.assertIsNotNone(session.ended)
 
     def test_session(self):
         pk = self.send("sessions", action="start", minutes=25, topic_id=self.topic.pk, subtopic_id=self.micro.pk)["id"]
