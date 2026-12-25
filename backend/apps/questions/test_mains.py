@@ -5,7 +5,7 @@ from django.test import TestCase, override_settings
 
 from apps.accounts.models import AuthToken
 from apps.syllabus.models import Subtopic, SyllabusTopic
-from .models import Question
+from .models import MainsSource, Question
 
 
 @override_settings(LLM_API_KEY="test-only")
@@ -22,10 +22,33 @@ class MainsTests(TestCase):
     def test_bank_and_confidence(self):
         bank = self.client.get("/api/mains/essay").json()
         self.assertEqual(bank["questions"][0]["tags"], [self.theme.pk])
+        summary = self.client.get("/api/mains/essay?summary=true").json()
+        self.assertEqual(summary["themes"][0]["topic_id"], self.theme.topic_id)
+        self.assertEqual(summary["questions"][0], dict(bank["questions"][0], text="", answer=""))
+        self.assertEqual(bank["questions"][0]["text"], self.q.question_text)
         self.assertEqual(self.client.get("/api/mains/gs1").json()["questions"], [])
         self.client.post("/api/auth/progress/toggle", {"subtopic_id": self.theme.pk, "confidence": 0},
                          content_type="application/json")
         self.assertEqual(self.client.get("/api/auth/progress").json()["stages"][str(self.theme.pk)]["confidence"], 0)
+
+    def test_common_scale_uses_both_windows_and_excludes_provisional_marks(self):
+        for paper, scores in (("gs1", [100, 10, 10, 10]), ("gs2", [0, 50, 40, 25])):
+            topic = SyllabusTopic.objects.create(name=paper, exam_stage="mains", paper=paper, slug=paper)
+            group = Subtopic.objects.create(topic=topic, name="Group", slug=paper)
+            leaf = Subtopic.objects.create(topic=topic, parent=group, name="Theme", slug=paper + "-leaf")
+            for year, score in enumerate(scores, 2023):
+                q = Question.objects.create(exam_type="mains", paper=paper, year=year, marks=score,
+                                            primary_microtheme=leaf, review_microtheme=score == 40)
+            if paper == "gs2":
+                MainsSource.objects.create(question=q, reported_marks=67.75)
+        def scale(paper):
+            return self.client.get("/api/mains/" + paper).json()["gs_marks_max"]
+
+        self.assertEqual(scale("gs1"), 39.25)
+        self.assertEqual(scale("gs2"), 39.25)
+        Question.objects.filter(paper="gs1", year=2023).update(marks=170)
+        self.assertEqual(scale("gs2"), 50)
+        self.assertNotIn("gs_marks_max", self.client.get("/api/mains/essay").json())
 
     @patch("apps.agents.api.chat_complete", return_value="Full<<<REVISION>>>Quick")
     def test_notes(self, complete):
