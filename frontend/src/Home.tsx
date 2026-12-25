@@ -665,10 +665,11 @@ function PersonalHome({ mains, pending }: { mains?: Paper; pending: boolean }) {
   );
 }
 function PrelimsAnalysis() {
+  const [subject, select] = useState<number>();
   return (
     <div className="analysis-grid">
-      <ExamStats />
-      <Roadmap />
+      <ExamStats onSubject={select} />
+      <Roadmap subject={subject} />
     </div>
   );
 }
