@@ -1,5 +1,5 @@
 import { PracticeDivider } from "./PracticeDivider";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import {
   Bookmark,
   BookOpen,
@@ -15,12 +15,20 @@ import {
   sendChat,
 } from "./api";
 import { NotesCheck } from "./Syllabus";
-import { Page, useStudy, Meter, pct } from "./study";
+import { Page, PageTitle, useStudy, Meter } from "./study";
 import { MarkdownView } from "./MarkdownView";
+import { useIndicator, usePanel, useReorder } from "./navigation";
+import { Bar, Figure, Progress, Ring, useChartSlots } from "./Motion";
 import "./Mains.css";
-import { Overlap } from "./Overlap";
+import { useActivity } from "./activity";
 
-type Theme = { id: number; name: string; subject: string; group: string };
+type Theme = {
+  id: number;
+  topic_id: number;
+  name: string;
+  subject: string;
+  group: string;
+};
 type Prompt = {
   id: number;
   year: number;
@@ -34,7 +42,7 @@ type Prompt = {
   review: boolean;
   check_marks: boolean;
 };
-type Bank = { themes: Theme[]; questions: Prompt[] };
+type Bank = { themes: Theme[]; questions: Prompt[]; gs_marks_max?: number };
 type Notes = { detailed: string; revision: string };
 const papers: Record<string, string> = {
   essay: "Essay",
@@ -44,99 +52,193 @@ const papers: Record<string, string> = {
   gs4: "GS IV",
 };
 const unique = <T,>(items: T[]) => Array.from(new Set(items));
+// Only public questions and themes are shared between visits to a paper.
+const banks = new Map<string, Bank>();
+const summaries = new Map<string, Bank>();
 
-export function Mains({ page }: { page: Page }) {
-  const [paper, setPaper] = useState(() => {
-    const p = localStorage.getItem("prep.paper") || "";
-    return Object.keys(papers).includes(p) ? p : "gs1";
-  });
+function currentPaper() {
+  const p = localStorage.getItem("prep.paper") || "";
+  return Object.keys(papers).includes(p) ? p : "gs1";
+}
+
+async function loadBank(paper: string, signal: AbortSignal, summary: boolean) {
+  const bank = await request<Bank>(
+    "/api/mains/" + paper + (summary ? "?summary=true" : ""),
+    { signal },
+  );
+  if (!signal.aborted) (summary ? summaries : banks).set(paper, bank);
+  return bank;
+}
+
+export async function prepareMains(
+  signal: AbortSignal,
+  paper: string,
+  summary: boolean,
+) {
+  if (!banks.has(paper) && !(summary && summaries.has(paper)))
+    await loadBank(paper, signal, summary);
+}
+
+// The navigation and the page share one committed paper while the next bank loads.
+export function useMainsPaper(active: boolean, summary: boolean) {
+  const [last, setLast] = useState<{ paper: string; bank?: Bank }>(() => ({
+    paper: currentPaper(),
+  }));
+  const [requested, requestPaper] = useState(last.paper);
+  const [error, setError] = useState("");
+  const [retry, reload] = useState(0);
+  // Use a preloaded bank on the first render, before the page measures its height.
+  const cached =
+    banks.get(requested) ?? (summary ? summaries.get(requested) : undefined);
+  const paper = cached ? requested : last.paper;
+  const bank =
+    cached ?? (summary || banks.has(last.paper) ? last.bank : undefined);
+  const pending = !error && (!bank || requested !== paper);
+  useLayoutEffect(() => {
+    if (!active) return;
+    setError("");
+    if (cached && cached === last.bank) return;
+    const controller = new AbortController();
+    function commit(data: Bank) {
+      if (controller.signal.aborted) return;
+      localStorage.setItem("prep.paper", requested);
+      setLast({ paper: requested, bank: data });
+    }
+    if (cached) {
+      commit(cached);
+      return;
+    }
+    loadBank(requested, controller.signal, summary)
+      .then(commit)
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(String(e));
+      });
+    return () => controller.abort();
+  }, [active, requested, retry, cached, last.bank, summary]);
+
+  return {
+    paper,
+    bank,
+    requested,
+    requestPaper,
+    pending,
+    error,
+    retry: () => reload((n) => n + 1),
+    papers,
+  };
+}
+
+export function Mains({
+  page,
+  state,
+}: {
+  page: Page;
+  state: ReturnType<typeof useMainsPaper>;
+}) {
+  const { paper, bank, requested, pending, error, retry } = state;
+  const panel = usePanel<HTMLDivElement>(page === "Home" ? page : paper);
   return (
     <section className="mains">
-      <div className="mp-head">
-        <div>
+      {page !== "Home" && page !== "My Study" && (
+        <div data-panel="intro">
           <small>UPSC MAINS</small>
-          <h1>
-            {page === "Home"
-              ? "Preparation overview"
-              : page === "Practice"
-                ? "Question bank"
-                : page}
-          </h1>
+          <PageTitle>
+            <h1>{page === "Practice" ? "Question bank" : page}</h1>
+          </PageTitle>
         </div>
-        <div className="mp-tabs">
-          {Object.entries(papers).map(([p, title]) => (
-            <button
-              key={p}
-              aria-pressed={p === paper}
-              onClick={() => {
-                localStorage.setItem("prep.paper", p);
-                setPaper(p);
-              }}
-            >
-              {title}
-            </button>
-          ))}
+      )}
+      {error && (
+        <div role="alert">
+          Couldn’t load {papers[requested]}. {error}{" "}
+          <button onClick={retry}>Retry</button>
         </div>
+      )}
+      {!bank && pending && (
+        <div className="card paper-loading" role="status">
+          Loading {papers[requested]}…
+        </div>
+      )}
+      <div className="mp-body" ref={panel} aria-busy={pending}>
+        {bank && (
+          <PaperContent
+            key={page === "Practice" || page === "Syllabus" ? paper : page}
+            paper={paper}
+            page={page}
+            bank={bank}
+          />
+        )}
       </div>
-      <Paper key={paper} paper={paper} page={page} />
     </section>
   );
 }
-function Paper({ paper, page }: { paper: string; page: Page }) {
-  const { target, stages, go, auth, login, data } = useStudy();
-  const [savedOnly, setSavedOnly] = useState(false);
-  const [bank, setBank] = useState<Bank>();
-  const [error, setError] = useState("");
-  const [retry, reload] = useState(0);
+
+function PaperContent({
+  paper,
+  page,
+  bank,
+}: {
+  paper: string;
+  page: Page;
+  bank: Bank;
+}) {
+  const { target, stages, go, auth, data, post, setFocusScope, accountOpen } =
+    useStudy();
+  const { questions: qs, themes: ts } = bank;
+  const linked = target.paperKey === paper || target.filter === paper;
+  const [savedOnly, setSavedOnly] = useState(linked && !!target.saved);
+  const [questionOnly, showQuestion] = useState(
+    linked ? target.question_id : undefined,
+  );
   const [search, setSearch] = useState("");
   const [year, setYear] = useState("");
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState(
+    linked
+      ? target.subject ||
+          (!target.subtopic_id
+            ? ts.find((t) => t.topic_id === target.topic_id)?.subject
+            : "") ||
+          ""
+      : "",
+  );
   const [selected, select] = useState(
-    target.filter === paper ? target.subtopic_id || 0 : 0,
+    (linked && target.subtopic_id) ||
+      (page === "Practice" && !questionOnly && !subject && !savedOnly
+        ? qs[0]?.primary || ts[0]?.id
+        : 0) ||
+      0,
   );
   const [activeId, activate] = useState(0);
   const [tab, setTab] = useState("Notes");
-  const [reading, read] = useState(false);
+  const [reading, read] = useState(linked && !!target.notes);
   const [wide, expand] = useState(false);
   const [width, resize] = useState(
     () => Number(localStorage.getItem("practice-width")) || 49,
   );
-  const { post } = useStudy();
   function openQuestion(q: Prompt, mode: string) {
     activate(q.id);
     setTab(mode);
     read(true);
   }
   const [limit, show] = useState(15);
+  const referenceTabs = useIndicator<HTMLDivElement>(tab);
+  const subjectsPanel = useReorder<HTMLDivElement>(search + "|" + subject);
+  const focused = ts.find(
+    (t) =>
+      t.id ===
+      (selected ||
+        qs.find((q) => q.id === (activeId || questionOnly))?.primary),
+  );
+  useActivity(
+    auth,
+    focused?.topic_id,
+    focused?.id,
+    page === "Practice" && !accountOpen && !data.sessions.some((s) => !s.ended),
+  );
   useEffect(() => {
-    let active = true;
-    setError("");
-    request<Bank>("/api/mains/" + paper)
-      .then((data) => {
-        if (!active) return;
-        if (page === "Practice") {
-          select(
-            (current) =>
-              current || data.questions[0]?.primary || data.themes[0]?.id || 0,
-          );
-        }
-        setBank(data);
-      })
-      .catch((e) => {
-        if (active) setError(String(e));
-      });
-    return () => {
-      active = false;
-    };
-  }, [paper, retry]);
-  if (error)
-    return (
-      <div role="alert">
-        {error} <button onClick={() => reload(retry + 1)}>Retry</button>
-      </div>
-    );
-  if (!bank) return <p role="status">Loading {papers[paper]}…</p>;
-  const { questions: qs, themes: ts } = bank;
+    if (page !== "Practice") return;
+    setFocusScope({ topic_id: focused?.topic_id, subtopic_id: focused?.id });
+    return () => setFocusScope({});
+  }, [page, focused?.id, focused?.topic_id, setFocusScope]);
   if (!ts.length) return <p>No syllabus loaded for this paper.</p>;
   const essay = paper === "essay";
   const subjects = unique(ts.map((t) => t.subject));
@@ -159,7 +261,7 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
   const matches = (s: string) =>
     s.toLowerCase().includes(search.trim().toLowerCase());
   const controls = (
-    <div className="mp-controls">
+    <div data-panel="filters" className="mp-controls">
       <input
         type="search"
         aria-label="Search"
@@ -225,6 +327,7 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
   if (page === "Practice") {
     const rows = qs.filter(
       (q) =>
+        (!questionOnly || q.id === questionOnly) &&
         (!savedOnly || data.mains_bookmarks.includes(q.id)) &&
         (!selected || q.tags.includes(selected)) &&
         (!subject || q.tags.some((id) => byId.get(id)?.subject === subject)) &&
@@ -237,7 +340,18 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
     return (
       <>
         {controls}
-        <p>{rows.length} prompts · Practise on paper</p>
+        {questionOnly && (
+          <button
+            className="text-action"
+            onClick={() => showQuestion(undefined)}
+          >
+            Show all questions
+          </button>
+        )}
+        <p>
+          <Figure id="mains.matches" value={rows.length} ms={300} /> prompts ·
+          Practise on paper
+        </p>
         <div
           className={
             "practice-desk" +
@@ -360,7 +474,7 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
                 {wide ? "Split view" : "Expand"}
               </button>
             </div>
-            <div className="reference-tabs">
+            <div className="reference-tabs" ref={referenceTabs}>
               <button aria-pressed={!discuss} onClick={() => setTab("Notes")}>
                 Notes
               </button>
@@ -399,38 +513,58 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
       matches([t.name, t.group, t.subject].join(" ")),
   );
   const stats = (
-    <div className="mp-stats">
+    <div className="mp-stats" data-panel="summary">
       <button onClick={() => go("Practice")}>
-        <strong>{qs.length}</strong>Past questions
+        <strong>
+          <Figure id="mains.questions" value={qs.length} />
+        </strong>
+        Past questions
       </button>
       <button onClick={() => go("Syllabus")}>
         <strong>
-          {prepared} / {ts.length}
+          <Figure id="mains.prepared" value={prepared} /> /{" "}
+          <Figure id="mains.total" value={ts.length} />
         </strong>
         Notes prepared
       </button>
       <button onClick={() => go("Syllabus")}>
         <strong>
-          {rated.length
-            ? (
+          {rated.length ? (
+            <Figure
+              id="mains.confidence"
+              digits={1}
+              suffix=" / 5"
+              value={
                 rated.reduce((s, t) => s + Number(score(t.id)), 0) /
                 rated.length
-              ).toFixed(1) + " / 5"
-            : "Unrated"}
+              }
+            />
+          ) : (
+            "Unrated"
+          )}
         </strong>
-        Confidence · {rated.length} rated
+        <span>
+          Confidence · <Figure id="mains.rated" value={rated.length} /> rated
+        </span>
       </button>
     </div>
   );
   if (page === "Syllabus")
     return (
       <>
-        <section className="track-head">
+        <section className="track-head" data-panel="syllabus">
           <div className="between">
             <h2>{papers[paper]} syllabus</h2>
-            <strong>{pct(prepared, ts.length)} notes prepared</strong>
+            <strong>
+              <Figure
+                id="syllabus.pct"
+                value={(100 * prepared) / ts.length}
+                suffix="%"
+              />{" "}
+              notes prepared
+            </strong>
           </div>
-          <Meter value={(100 * prepared) / ts.length} />
+          <Meter id="syllabus.meter" value={(100 * prepared) / ts.length} />
           <div className="track-counts">
             {[
               [ts.length, essay ? "Themes" : "Microthemes"],
@@ -439,7 +573,9 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
               [rated.length, "Confidence rated"],
             ].map(([n, title]) => (
               <div key={title}>
-                <b>{n}</b>
+                <b>
+                  <Figure id={"syllabus." + title} value={Number(n)} />
+                </b>
                 <span>{title}</span>
               </div>
             ))}
@@ -457,51 +593,53 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
           </button>
         )}
         {!visible.length && <p>No matching themes.</p>}
-        {subjects.map((s) => {
-          const items = visible.filter((t) => t.subject === s);
-          return (
-            items.length > 0 && (
-              <section key={s} className="card track-subject">
-                <h2>
-                  {s} ({share(ts.filter((t) => t.subject === s))})
-                </h2>
-                {unique(items.map((t) => t.group)).map((g) => (
-                  <details
-                    key={g}
-                    open={!!selected || !!search || essay || !!subject}
-                  >
-                    <summary>
-                      {g || "Essay themes"} (
-                      {share(
-                        ts.filter((t) => t.subject === s && t.group === g),
-                      )}
-                      ) ·{" "}
-                      <small>
-                        {
-                          items.filter(
-                            (t) => t.group === g && stages[t.id]?.notes,
-                          ).length
-                        }
-                        /{items.filter((t) => t.group === g).length} notes
-                        prepared
-                      </small>
-                    </summary>
-                    {items
-                      .filter((t) => t.group === g)
-                      .map((t) => (
-                        <ThemeRow
-                          key={t.id}
-                          theme={t}
-                          percent={share([t])}
-                          paper={paper}
-                        />
-                      ))}
-                  </details>
-                ))}
-              </section>
-            )
-          );
-        })}
+        <div className="mains-subjects" ref={subjectsPanel}>
+          {subjects.map((s) => {
+            const items = visible.filter((t) => t.subject === s);
+            return (
+              items.length > 0 && (
+                <section key={s} className="card track-subject">
+                  <h2>
+                    {s} ({share(ts.filter((t) => t.subject === s))})
+                  </h2>
+                  {unique(items.map((t) => t.group)).map((g) => (
+                    <details
+                      key={g}
+                      open={!!selected || !!search || essay || !!subject}
+                    >
+                      <summary>
+                        {g || "Essay themes"} (
+                        {share(
+                          ts.filter((t) => t.subject === s && t.group === g),
+                        )}
+                        ) ·{" "}
+                        <small>
+                          {
+                            items.filter(
+                              (t) => t.group === g && stages[t.id]?.notes,
+                            ).length
+                          }
+                          /{items.filter((t) => t.group === g).length} notes
+                          prepared
+                        </small>
+                      </summary>
+                      {items
+                        .filter((t) => t.group === g)
+                        .map((t) => (
+                          <ThemeRow
+                            key={t.id}
+                            theme={t}
+                            percent={share([t])}
+                            paper={paper}
+                          />
+                        ))}
+                    </details>
+                  ))}
+                </section>
+              )
+            );
+          })}
+        </div>
       </>
     );
   const priority = ts
@@ -509,13 +647,7 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
     .sort((a, b) => Number(score(a.id)) - Number(score(b.id)));
   return (
     <>
-      {stats}
-      {page === "My Study" && <Overlap />}
-      {!auth && (
-        <button className="mp-link" onClick={login}>
-          Sign in to track your preparation <ArrowRight />
-        </button>
-      )}
+      {page === "My Study" && stats}
       {page === "Home" ? (
         <Trends bank={bank} years={years} paper={paper} />
       ) : (
@@ -527,35 +659,45 @@ function Paper({ paper, page }: { paper: string; page: Page }) {
           ].map(([label, n]) => (
             <div className="mp-progress" key={label}>
               {label}
-              <progress max={ts.length} value={n} />
-              {n}/{ts.length}
+              <Progress
+                id={"mains.progress." + label}
+                max={ts.length}
+                value={Number(n)}
+              />
+              <span>
+                <Figure id={"mains.progressCount." + label} value={Number(n)} />
+                /
+                <Figure id={"mains.progressTotal." + label} value={ts.length} />
+              </span>
             </div>
           ))}
         </section>
       )}
-      <section className="card">
-        <h2>Revision priorities</h2>
-        <p>
-          {priority.length
-            ? "Confidence 0–2 · Lowest first"
-            : "No low ratings yet. Rate a theme in Syllabus to plan your revision."}
-        </p>
-        <div className="mp-actions">
-          {priority.map((t) => (
-            <button
-              key={t.id}
-              onClick={() =>
-                go("Syllabus", { filter: paper, subtopic_id: t.id })
-              }
-            >
-              {t.name} · {score(t.id)}/5
+      {page === "My Study" && (
+        <section className="card">
+          <h2>Revision priorities</h2>
+          <p>
+            {priority.length
+              ? "Confidence 0–2 · Lowest first"
+              : "No low ratings yet. Rate a theme in Syllabus to plan your revision."}
+          </p>
+          <div className="mp-actions">
+            {priority.map((t) => (
+              <button
+                key={t.id}
+                onClick={() =>
+                  go("Syllabus", { filter: paper, subtopic_id: t.id })
+                }
+              >
+                {t.name} · {score(t.id)}/5
+              </button>
+            ))}
+            <button onClick={() => go("Syllabus")}>
+              Open syllabus <ArrowRight />
             </button>
-          ))}
-          <button onClick={() => go("Syllabus")}>
-            Open syllabus <ArrowRight />
-          </button>
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </>
   );
 }
@@ -589,85 +731,131 @@ function Trends({
     const ids = items.map((t) => t.id);
     return { label, items, all: metric(ids, years), last: metric(ids, recent) };
   });
-  const max = Math.max(1, ...values.flatMap((v) => [v.all, v.last]));
-  let pct = 0;
-  const gradient = values
-    .map((v, i) => colors[i] + " " + pct + "% " + (pct += v.all) + "%")
-    .join(",");
+  const max = essay
+    ? 100
+    : (bank.gs_marks_max ??
+      Math.max(1, ...values.flatMap((v) => [v.all, v.last])));
+  const slots = useChartSlots(values);
+  const chart = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const panel = chart.current!;
+    panel
+      .querySelectorAll("details[open]")
+      .forEach((details) => details.removeAttribute("open"));
+    const frame = requestAnimationFrame(() => panel.classList.add("ready"));
+    return () => cancelAnimationFrame(frame);
+  }, [paper]);
   const fmt = (v: number) => v.toFixed(1) + (essay ? "%" : "");
   return (
-    <section className="card">
+    <section className="card marks-chart" data-panel="distribution" ref={chart}>
       <h2>{essay ? "Essay themes" : "Marks per year"}</h2>
       <p>
         {years[years.length - 1]}–{years[0]} compared with{" "}
         {recent[recent.length - 1]}–{years[0]} · Primary tags only
       </p>
-      {essay && (
-        <div
-          className="mp-ring"
-          style={{ background: "conic-gradient(" + gradient + ")" }}
-        >
-          <strong>{rows.length} essays</strong>
+      <div className="essay-slot" data-open={essay}>
+        <div>
+          {essay && (
+            <div className="mp-ring">
+              <Ring
+                id="essay.ring"
+                slices={values.map(({ all }, i) => ({
+                  share: all,
+                  color: colors[i % colors.length],
+                }))}
+              />
+              <strong>
+                <Figure id="essay.count" value={rows.length} suffix=" essays" />
+              </strong>
+            </div>
+          )}
         </div>
-      )}
+      </div>
       <div className="mp-line">
         <b>{essay ? "Theme" : "Subject"}</b>
         <b>All years</b>
         <b>Last 3</b>
       </div>
-      {values.map(({ label, items, all, last }, i) => (
-        <details key={label}>
-          <summary>
-            <span className="mp-line">
-              <span>
-                + {label}
-                <i
-                  style={{
-                    width: (all / max) * 100 + "%",
-                    background: essay ? colors[i] : "var(--forest)",
-                  }}
-                />
-                <i
-                  style={{
-                    width: (last / max) * 100 + "%",
-                    background: "var(--orange)",
-                  }}
-                />
-              </span>
-              <b>{fmt(all)}</b>
-              <b>{fmt(last)}</b>
-            </span>
-          </summary>
-          {unique(items.map((t) => t.group)).map((g) => {
-            const sub = items.filter((t) => t.group === g),
-              ids = sub.map((t) => t.id);
-            return (
-              <div key={g}>
-                {g && (
-                  <div className="mp-line">
-                    <strong>{g}</strong>
-                    <span>{fmt(metric(ids, years))}</span>
-                    <span>{fmt(metric(ids, recent))}</span>
-                  </div>
-                )}
-                <div className="mp-actions">
-                  {sub.map((t) => (
-                    <button
-                      key={t.id}
-                      onClick={() =>
-                        go("Practice", { filter: paper, subtopic_id: t.id })
+      {slots.map(({ label, items, all, last }, i) => (
+        <div
+          className="marks-slot"
+          key={i}
+          data-open={i < values.length}
+          inert={i >= values.length}
+          aria-hidden={i >= values.length}
+        >
+          <div>
+            <details>
+              <summary>
+                <span className="mp-line">
+                  <span>
+                    + {label}
+                    <Bar
+                      id={"marks.all.width." + i}
+                      value={i < values.length ? (100 * all) / max : 0}
+                      color={
+                        essay ? colors[i % colors.length] : "var(--forest)"
                       }
-                    >
-                      {t.name} ·{" "}
-                      {questions.filter((q) => q.tags.includes(t.id)).length}{" "}
-                      PYQs
-                    </button>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </details>
+                    />
+                    <Bar
+                      id={"marks.last.width." + i}
+                      value={i < values.length ? (100 * last) / max : 0}
+                      color="var(--orange)"
+                    />
+                  </span>
+                  <b>
+                    <Figure
+                      id={"marks.all." + i}
+                      value={i < values.length ? all : 0}
+                      digits={1}
+                      suffix={essay ? "%" : ""}
+                    />
+                  </b>
+                  <b>
+                    <Figure
+                      id={"marks.last." + i}
+                      value={i < values.length ? last : 0}
+                      digits={1}
+                      suffix={essay ? "%" : ""}
+                    />
+                  </b>
+                </span>
+              </summary>
+              {unique(items.map((t) => t.group)).map((g) => {
+                const sub = items.filter((t) => t.group === g),
+                  ids = sub.map((t) => t.id);
+                return (
+                  <div key={g}>
+                    {g && (
+                      <div className="mp-line">
+                        <strong>{g}</strong>
+                        <span>{fmt(metric(ids, years))}</span>
+                        <span>{fmt(metric(ids, recent))}</span>
+                      </div>
+                    )}
+                    <div className="mp-actions">
+                      {sub.map((t) => (
+                        <button
+                          key={t.id}
+                          onClick={() =>
+                            go("Practice", { filter: paper, subtopic_id: t.id })
+                          }
+                        >
+                          {t.name} ·{" "}
+                          {
+                            questions.filter((q) => q.tags.includes(t.id))
+                              .length
+                          }{" "}
+                          PYQs
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </details>
+          </div>
+        </div>
       ))}
       <p>
         Expand a row for linked questions, including secondary tags.{" "}
@@ -749,6 +937,7 @@ function PracticeNotes({ theme }: { theme: Theme }) {
   const [tab, setTab] = useState<keyof Notes>("detailed");
   const [busy, wait] = useState(!!auth);
   const [error, fail] = useState("");
+  const noteTabs = useIndicator<HTMLDivElement>(notes ? tab : "");
   const url = "/api/ai/mains/" + id + "/notes";
   useEffect(() => {
     if (!auth) return;
@@ -809,7 +998,7 @@ function PracticeNotes({ theme }: { theme: Theme }) {
       {error && <p role="alert">{error}</p>}
       {notes && (
         <>
-          <div className="mp-tabs">
+          <div className="mp-tabs" ref={noteTabs}>
             <button
               aria-pressed={tab === "detailed"}
               onClick={() => setTab("detailed")}

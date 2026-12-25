@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { study, useStudy } from "./study";
 import "./Overlap.css";
+import { Figure } from "./Motion";
+import { useIndicator, usePanel } from "./navigation";
 
 type Theme = {
   id: number;
@@ -24,10 +26,16 @@ const label = (t: Theme) =>
   (prelim(t) ? "Prelims" : t.paper.toUpperCase()) + " · " + t.subject;
 const tabs = ["Overlap", "Extra Prelims", "Extra Mains", "Due for revision"];
 
-export function Overlap() {
-  const { auth, practiceTheme, stages } = useStudy();
+export function Overlap({ onUpdate }: { onUpdate: () => void }) {
+  const { auth, practiceTheme, stages, target } = useStudy();
   const [plan, setPlan] = useState<Plan>();
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState(target.sheet ? 3 : 0);
+  useEffect(() => {
+    if (plan && target.sheet)
+      document
+        .getElementById("sheet-" + target.sheet)
+        ?.scrollIntoView({ block: "center" });
+  }, [!!plan, target.sheet]);
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
   const [error, fail] = useState("");
@@ -37,7 +45,7 @@ export function Overlap() {
     let alive = true;
     function refresh() {
       if (auth)
-        study<Plan>(auth, "overlap")
+        study<Plan>("overlap")
           .then((p) => {
             if (alive) setPlan(p);
           })
@@ -52,6 +60,8 @@ export function Overlap() {
       window.removeEventListener("focus", refresh);
     };
   }, [auth?.id]);
+  const choices = useIndicator<HTMLDivElement>(plan ? tab : -1);
+  const panel = usePanel<HTMLElement>(plan ? tab + filter + search : "");
   if (!plan) return <p>{error || "Loading revision sheets…"}</p>;
   const linked = new Map<number, Theme[]>();
   for (const t of plan.themes)
@@ -96,7 +106,8 @@ export function Overlap() {
     setBusy(true);
     fail("");
     try {
-      const sheet = await study<Sheet>(auth, "overlap/" + id, body);
+      const sheet = await study<Sheet>("overlap/" + id, body);
+      onUpdate();
       setPlan(
         (p) =>
           p && {
@@ -124,13 +135,13 @@ export function Overlap() {
     );
   }
   return (
-    <section className="card sheet-plan">
+    <section className="card sheet-plan" ref={panel}>
       <h2>A4 revision plan</h2>
       <p>
         One shared core, two exam margins. Group related topics on the same
         sheet. Extra means no close match in the other syllabus.
       </p>
-      <div className="sheet-tabs">
+      <div className="sheet-tabs" ref={choices}>
         {tabs.map((name, i) => (
           <button
             key={name}
@@ -165,8 +176,10 @@ export function Overlap() {
         />
       </div>
       <small>
-        {rows.length} suggested groups · {plan.sheets.length} references saved
-        across all subjects
+        <Figure id="revision.groups" value={rows.length} ms={300} /> suggested
+        groups ·{" "}
+        <Figure id="revision.references" value={plan.sheets.length} ms={300} />{" "}
+        references saved across all subjects
       </small>
       {error && <p role="alert">{error}</p>}
       {rows.length === 0 && (
@@ -184,7 +197,12 @@ export function Overlap() {
               {subject} · {entries.length}
             </summary>
             {entries.map(({ t, matches, sheet, kind, due }) => (
-              <details key={t.id} className="sheet-entry">
+              <details
+                key={t.id}
+                className="sheet-entry"
+                id={"sheet-" + t.id}
+                open={target.sheet === t.id}
+              >
                 <summary>
                   {t.name}{" "}
                   {matches.length > 0 && (

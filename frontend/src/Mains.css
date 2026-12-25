@@ -1,15 +1,12 @@
-.exam-mode,
 .mp-tabs,
 .mp-actions,
 .mp-controls,
-.mp-head,
 .mp-progress {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.exam-mode,
 .mp-tabs {
   background: var(--soft);
   border-radius: 24px;
@@ -18,10 +15,6 @@
   gap: 2px;
   max-width: 100%;
 }
-.exam-mode {
-  margin-bottom: 22px;
-}
-.exam-mode button,
 .mp-tabs button,
 .mp-actions button,
 .mp-actions a,
@@ -39,21 +32,26 @@
   font-size: 14px;
   text-decoration: none;
 }
-.exam-mode button[aria-pressed="true"],
 .mp-tabs button[aria-pressed="true"],
 .mp-actions button:hover,
 .mp-actions a:hover {
   background: var(--forest);
   color: var(--ivory);
 }
-.mains {
+.mains,
+.mp-body {
   display: grid;
   gap: 18px;
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
 }
-.mp-head {
-  justify-content: space-between;
+.mp-body,
+.mains-subjects {
+  align-content: start;
+}
+.mains-subjects {
+  display: grid;
+  gap: 18px;
 }
 .mains small {
   font-weight: 750;
@@ -82,6 +80,7 @@
 }
 .mp-stats strong {
   display: block;
+  white-space: nowrap;
   font-size: clamp(20px, 2.4vw, 36px);
   margin-bottom: 6px;
 }
@@ -114,7 +113,7 @@ summary:has(.mp-line) {
 .mp-line > :last-child {
   color: #a34317;
 }
-.mp-line i {
+.mp-line .motion-bar {
   display: block;
   height: 7px;
   border-radius: 6px;
@@ -187,6 +186,14 @@ summary:has(.mp-line) {
   place-items: center;
   margin: 24px auto;
 }
+.mp-ring svg,
+.mp-ring strong {
+  grid-area: 1 / 1;
+}
+.mp-ring svg {
+  width: 100%;
+  height: 100%;
+}
 .mp-ring strong {
   display: grid;
   place-items: center;
@@ -194,6 +201,11 @@ summary:has(.mp-line) {
   border-radius: 50%;
   height: 120px;
   width: 120px;
+}
+@container (max-width: 930px) {
+  .mp-stats button {
+    display: block;
+  }
 }
 @media (max-width: 650px) {
   .mp-tabs button {
@@ -209,7 +221,7 @@ summary:has(.mp-line) {
     padding: 12px 8px;
   }
   .mp-stats strong {
-    font-size: 17px;
+    font-size: clamp(15px, 5cqw, 17px);
   }
   .mp-line {
     grid-template-columns: minmax(0, 1fr) 60px 50px;

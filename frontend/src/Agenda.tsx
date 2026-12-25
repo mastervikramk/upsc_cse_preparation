@@ -1,3 +1,6 @@
+import { useStart, paperNames } from "./Workspace";
+import { Figure } from "./Motion";
+import { usePanel } from "./navigation";
 import {
   ArrowRight,
   CalendarDays,
@@ -19,8 +22,8 @@ import {
   ist,
 } from "./study";
 
-function EditTask({ task, close }: { task: Task; close: () => void }) {
-  const { post, problem, tree } = useStudy();
+export function EditTask({ task, close }: { task: Task; close: () => void }) {
+  const { post, problem, choices: tree, paperKey } = useStudy();
   function taskName(topic?: number | null, sub?: number | null) {
     const subject = tree.find((t) => t.id === topic);
     return (
@@ -68,15 +71,24 @@ function EditTask({ task, close }: { task: Task; close: () => void }) {
           void save();
         }}
       >
-        <TopicSelect
-          value={draft.topic_id}
-          change={(topic) => choose(topic, null)}
-        />
-        <MicroSelect
-          topic={draft.topic_id}
-          value={draft.subtopic_id}
-          change={(sub) => choose(draft.topic_id, sub)}
-        />
+        {task.paper && task.paper !== paperKey ? (
+          <p>
+            Linked to {paperNames[task.paper]}. Switch papers to change the
+            subject.
+          </p>
+        ) : (
+          <>
+            <TopicSelect
+              value={draft.topic_id}
+              change={(topic) => choose(topic, null)}
+            />
+            <MicroSelect
+              topic={draft.topic_id}
+              value={draft.subtopic_id}
+              change={(sub) => choose(draft.topic_id, sub)}
+            />
+          </>
+        )}
         <label>
           Task
           <input
@@ -148,10 +160,12 @@ function mondayOffset(day: string) {
   return (new Date(day).getUTCDay() + 6) % 7;
 }
 export function Agenda() {
-  const { data, post, go } = useStudy();
+  const { data, post } = useStudy();
+  const startWork = useStart();
   const [selected, select] = useState<string>();
   const day = selected || data.today;
   const [monthly, expand] = useState(false);
+  const dates = usePanel<HTMLDivElement>(monthly);
   const [editing, edit] = useState<Task>();
   const [saving, lock] = useState<number | null>(null);
   const month = day.slice(0, 7) + "-01";
@@ -193,16 +207,7 @@ export function Agenda() {
             <Pencil />
           </button>
         )}
-        <button
-          aria-label={"Study " + t.title}
-          onClick={() =>
-            go("Practice", {
-              topic_id: t.topic_id,
-              subtopic_id: t.subtopic_id,
-              filter: t.kind === "retry" ? "Mistakes" : "All",
-            })
-          }
-        >
+        <button aria-label={"Study " + t.title} onClick={() => startWork(t)}>
           <ArrowRight />
         </button>
       </div>
@@ -256,7 +261,7 @@ export function Agenda() {
           </button>
         </div>
       </div>
-      <div className="plan-dates">
+      <div className="plan-dates" ref={dates}>
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
           <small key={d}>{d}</small>
         ))}
@@ -280,8 +285,15 @@ export function Agenda() {
       {tasks.length ? (
         <>
           <small>
-            {completed} of {tasks.length} tasks complete ·{" "}
-            {tasks.reduce((sum, t) => sum + t.minutes, 0)} min planned
+            <Figure id="agenda.completed" value={completed} ms={300} /> of{" "}
+            <Figure id="agenda.total" value={tasks.length} ms={300} /> tasks
+            complete ·{" "}
+            <Figure
+              id="agenda.planned"
+              value={tasks.reduce((sum, t) => sum + t.minutes, 0)}
+              ms={300}
+            />{" "}
+            min planned
           </small>
           {tasks.map(row)}
         </>
@@ -300,7 +312,7 @@ export function Agenda() {
 }
 
 export function SessionHistory() {
-  const { data, tree, post } = useStudy();
+  const { data, choices: tree, post } = useStudy();
   const [confirming, confirmClear] = useState(false);
   const [limit, setLimit] = useState(10);
   const past = data.sessions.filter((s) => s.ended);

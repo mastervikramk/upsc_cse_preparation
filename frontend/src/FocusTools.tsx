@@ -1,147 +1,364 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Timer, Pause, Play, Square, X } from "lucide-react";
-import { clock, Modal, Target, TopicSelect, useStudy } from "./study";
+import { useEffect, useState } from "react";
+import {
+  Pause,
+  Play,
+  Square,
+  Coffee,
+  Maximize2,
+  Minimize2,
+  Volume2,
+  VolumeX,
+  Timer,
+  Hourglass,
+  Clock3,
+} from "lucide-react";
+import {
+  clock,
+  duration,
+  Modal,
+  PageTitle,
+  TopicSelect,
+  MicroSelect,
+  useStudy,
+} from "./study";
+import { useIndicator } from "./navigation";
 import { badges } from "./Companion";
+import { useTimer } from "./Timer";
+import { paperNames } from "./Workspace";
 import "./MyStudy.css";
+import "./Focus.css";
 
-export function FloatingTimer({ scope }: { scope: Target }) {
-  const { data, tree, post } = useStudy();
-  const session = data.sessions.find((s) => !s.ended);
-  const [open, setOpen] = useState(false);
-  const [topic, setTopic] = useState<number | null>(null);
-  const [taskId, setTask] = useState<number | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [now, tick] = useState(Date.now);
-  const offset = useMemo(
-    () => Date.parse(data.server_time) - Date.now(),
-    [data.server_time],
-  );
-  const panel = useRef<HTMLDivElement>(null);
-  const finishing = useRef<number | undefined>(undefined);
-  const elapsed = session
-    ? session.seconds +
-      (session.running_since
-        ? Math.max(
-            0,
-            Math.floor(
-              (now + offset - Date.parse(session.running_since)) / 1000,
-            ),
-          )
-        : 0)
-    : 0;
-  const left = session?.target
-    ? Math.max(0, session.target - elapsed)
-    : elapsed;
-  const subject = tree.find((t) => t.id === session?.topic_id);
-  const label =
-    data.tasks.find((t) => t.id === session?.task_id)?.title ||
-    subject?.subtopics
-      .flatMap((g) => [g, ...g.children])
-      .find((g) => g.id === session?.subtopic_id)?.name ||
-    subject?.name;
-
-  async function command(action: string) {
-    if (busy) return;
-    setBusy(true);
-    const ok = await post(
-      "sessions",
-      action === "start"
-        ? {
-            action,
-            mode: "stopwatch",
-            topic_id: topic,
-            subtopic_id: topic === scope.topic_id ? scope.subtopic_id : null,
-            task_id: taskId,
-          }
-        : { action, id: session?.id },
-      action === "finish" ? "Session saved" : undefined,
-    );
-    setBusy(false);
-    if (ok && ["start", "finish"].includes(action)) setOpen(false);
-    return ok;
-  }
-  useEffect(() => {
-    if (!session?.running_since) return;
-    tick(Date.now());
-    const id = setInterval(() => tick(Date.now()), 500);
-    return () => clearInterval(id);
-  }, [session?.running_since]);
-  useEffect(() => {
-    if (
-      !busy &&
-      session?.running_since &&
-      session.target &&
-      !left &&
-      finishing.current !== session.id
-    ) {
-      finishing.current = session.id;
-      void command("finish").then((ok) => {
-        if (!ok)
-          setTimeout(() => {
-            finishing.current = undefined;
-          }, 10000);
-      });
-    }
-  }, [now, busy, session, left]);
-  useEffect(() => {
-    if (!open) return;
-    const outside = (e: PointerEvent) => {
-      if (!panel.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [open]);
+function BreakOptions({ close }: { close: () => void }) {
+  const { data, problem } = useStudy();
+  const { command, busy } = useTimer();
+  const [length, set] = useState<number | null>(data.profile.short);
   return (
-    <div ref={panel} className="focus-widget">
-      <button
-        className="timer-pill"
-        aria-label="Focus timer"
-        aria-expanded={open}
-        onClick={() => {
-          if (!open) {
-            setTopic(scope.topic_id || null);
-            setTask(null);
-          }
-          setOpen(!open);
+    <Modal close={close}>
+      <h2>Take a break</h2>
+      <p>Your study timer will pause. Resume whenever you’re ready.</p>
+      <form
+        className="break-options"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (await command("take_break", { break_minutes: length })) close();
         }}
       >
-        {session && !session.running_since ? <Pause /> : <Timer />}
-        {session ? clock(left) : "Focus"}
-      </button>
-      {open && (
-        <section className="card focus-pop" aria-label="Focus controls">
-          <div className="between">
-            <h2>{session?.mode === "break" ? "Break" : "Stopwatch"}</h2>
-            <button aria-label="Minimise timer" onClick={() => setOpen(false)}>
-              <X />
+        <div className="minute-options">
+          {[...new Set([data.profile.short, data.profile.long, null])].map(
+            (n) => (
+              <button
+                type="button"
+                key={String(n)}
+                aria-pressed={length === n}
+                onClick={() => set(n)}
+              >
+                {n ? n + " min" : "Open-ended"}
+              </button>
+            ),
+          )}
+        </div>
+        {length !== null && (
+          <label>
+            Break length in minutes
+            <input
+              type="number"
+              min={1}
+              max={1440}
+              required
+              value={length || ""}
+              onChange={(e) => set(+e.target.value)}
+            />
+          </label>
+        )}
+        {problem && <p role="alert">{problem}</p>}
+        <button disabled={busy} className="primary">
+          Start break
+        </button>
+      </form>
+    </Modal>
+  );
+}
+
+function ClockFace({
+  seconds,
+  progress,
+  label,
+  resting,
+}: {
+  seconds: number;
+  progress: number;
+  label: string;
+  resting: boolean;
+}) {
+  return (
+    <div className="clock-face" data-break={resting}>
+      <svg aria-hidden="true" viewBox="0 0 320 320">
+        <circle className="dial-plate" cx="160" cy="160" r="154" />
+        {Array.from({ length: 60 }, (_, i) => (
+          <path
+            key={i}
+            transform={"rotate(" + i * 6 + " 160 160)"}
+            d={i % 5 ? "M160 29v4" : "M160 25v10"}
+            stroke="currentColor"
+            opacity={i % 5 ? 0.24 : 0.55}
+            strokeWidth={i % 5 ? 1.3 : 2}
+            strokeLinecap="round"
+          />
+        ))}
+        <circle
+          cx="160"
+          cy="160"
+          r="145"
+          stroke="var(--sand)"
+          strokeWidth="6"
+          fill="none"
+        />
+        <g transform="rotate(-90 160 160)">
+          <circle
+            className="clock-arc"
+            cx="160"
+            cy="160"
+            r="145"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={100 - progress}
+            strokeWidth="7"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      </svg>
+      <div>
+        <small>{label}</small>
+        <strong data-wide={seconds >= 3600} role="timer">
+          {clock(seconds)}
+        </strong>
+        {resting ? <Coffee /> : <Timer />}
+      </div>
+    </div>
+  );
+}
+export function FocusPage() {
+  const { data, choices, target, problem } = useStudy();
+  const {
+    live,
+    display,
+    target: limit,
+    passed,
+    sound,
+    toggleSound,
+    elapsed,
+    busy,
+    command,
+    label,
+    resting,
+  } = useTimer();
+  const [zen, expand] = useState(false);
+  const [breaks, showBreaks] = useState(false);
+  const [stopwatch, changeMode] = useState(live?.mode === "stopwatch");
+  const [length, setLength] = useState(
+    live?.target && !resting ? live.target / 60 : data.profile.focus,
+  );
+  const [topic, setTopic] = useState(target.topic_id);
+  const [sub, setSub] = useState(target.subtopic_id);
+  const [taskId, link] = useState(target.task_id);
+  const group = useIndicator<HTMLDivElement>(stopwatch);
+  const today = data.daily.find((d) => d.day === data.today)?.seconds ?? 0;
+  const subject = choices.find((t) => t.id === (live ? live.topic_id : topic));
+  const theme = subject?.subtopics
+    .flatMap((g) => [g, ...g.children])
+    .find((t) => t.id === (live ? live.subtopic_id : sub));
+  const tasks = data.tasks.filter((t) => !t.completed);
+  const task = live
+    ? data.tasks.find((t) => t.id === live.task_id)
+    : tasks.find((t) => t.id === taskId);
+  const minutes = stopwatch ? 0 : length;
+  const progress = live
+    ? limit
+      ? (display * 100) / limit
+      : ((passed % 60) * 100) / 60
+    : stopwatch
+      ? 0
+      : 100;
+  useEffect(() => {
+    if (!zen) return;
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape" && !document.querySelector("dialog[open]"))
+        expand(false);
+    }
+    window.addEventListener("keydown", esc);
+    window.scrollTo(0, 0);
+    return () => window.removeEventListener("keydown", esc);
+  }, [zen]);
+  return (
+    <section className="focus-page" data-zen={zen}>
+      <div className="between focus-title" data-panel="intro">
+        {!zen && (
+          <PageTitle>
+            <h1>Focus</h1>
+          </PageTitle>
+        )}
+        <div className="row">
+          {!zen && (
+            <button
+              className="square"
+              disabled={busy}
+              aria-label="Completion chime"
+              title={
+                sound ? "Mute completion chime" : "Enable completion chime"
+              }
+              aria-pressed={sound}
+              onClick={toggleSound}
+            >
+              {sound ? <Volume2 /> : <VolumeX />}
+            </button>
+          )}
+          <button className="secondary" onClick={() => expand(!zen)}>
+            {zen ? <Minimize2 /> : <Maximize2 />}
+            {zen ? "Exit Zen" : "Zen mode"}
+          </button>
+        </div>
+      </div>
+      <div className="focus-stage" data-panel="timer">
+        <div className="focus-desk">
+          <div
+            className="mini-tabs"
+            ref={group}
+            hidden={!!live || zen}
+            role="group"
+            aria-label="Timer mode"
+          >
+            <button aria-pressed={!stopwatch} onClick={() => changeMode(false)}>
+              <Hourglass />
+              Countdown
+            </button>
+            <button aria-pressed={stopwatch} onClick={() => changeMode(true)}>
+              <Timer />
+              Stopwatch
             </button>
           </div>
-          {session ? (
+          <ClockFace
+            seconds={live ? display : minutes * 60}
+            progress={Math.max(0, Math.min(100, progress))}
+            resting={resting}
+            label={live ? label : stopwatch ? "Stopwatch" : "Focus time"}
+          />
+          {live || zen ? (
+            <div className="session-name">
+              <b>
+                {task?.title ||
+                  theme?.name ||
+                  subject?.name ||
+                  (resting
+                    ? "Study break"
+                    : live?.topic_id
+                      ? "Study session"
+                      : "Independent study")}
+              </b>
+              {live?.break_started && (
+                <small>{duration(elapsed)} studied · Timer paused</small>
+              )}
+            </div>
+          ) : (
             <>
-              <strong>{clock(left)}</strong>
-              <small>
-                {label ||
-                  (session.mode === "stopwatch"
-                    ? "Stopwatch"
-                    : "Study session")}{" "}
-                · {session.running_since ? "Running" : "Paused"}
-              </small>
-              <div className="row">
+              {!stopwatch && (
+                <div className="minute-options">
+                  {[25, 45, 60, 90].map((n) => (
+                    <button
+                      key={n}
+                      aria-pressed={length === n}
+                      onClick={() => setLength(n)}
+                    >
+                      {n}m
+                    </button>
+                  ))}
+                  <label>
+                    <input
+                      aria-label="Custom minutes"
+                      type="number"
+                      min={1}
+                      max={1440}
+                      value={length || ""}
+                      placeholder="Min"
+                      onChange={(e) =>
+                        setLength(
+                          Math.min(
+                            1440,
+                            Math.max(0, Math.floor(+e.target.value)),
+                          ),
+                        )
+                      }
+                    />
+                    min
+                  </label>
+                </div>
+              )}
+              <div className="focus-options">
+                <select
+                  aria-label="Focus task"
+                  value={task?.id ?? ""}
+                  onChange={(e) => {
+                    const t = tasks.find((t) => t.id === +e.target.value);
+                    link(t?.id ?? undefined);
+                    setTopic(t?.topic_id);
+                    setSub(t?.subtopic_id);
+                  }}
+                >
+                  <option value="">No linked task</option>
+                  {tasks.map((t) => (
+                    <option key={t.id} value={t.id!}>
+                      {t.title} · {t.day}
+                    </option>
+                  ))}
+                </select>
+                {task ? (
+                  <small>
+                    {task.paper ? paperNames[task.paper] + " · " : ""}
+                    {task.minutes} min planned
+                  </small>
+                ) : (
+                  <>
+                    <TopicSelect
+                      value={topic}
+                      change={(v) => {
+                        setTopic(v);
+                        setSub(null);
+                      }}
+                    />
+                    <MicroSelect topic={topic} value={sub} change={setSub} />
+                  </>
+                )}
+              </div>
+            </>
+          )}
+          <div className="clock-actions">
+            {!live ? (
+              <button
+                disabled={busy || (!stopwatch && !length)}
+                className="start-action"
+                onClick={() =>
+                  command("start", {
+                    mode: stopwatch ? "stopwatch" : "focus",
+                    minutes: minutes || undefined,
+                    task_id: task?.id,
+                    topic_id: topic,
+                    subtopic_id: sub,
+                  })
+                }
+              >
+                <Play fill="currentColor" />
+                {stopwatch ? "Start stopwatch" : "Start focus session"}
+              </button>
+            ) : (
+              <>
                 <button
+                  className="start-action"
                   disabled={busy}
-                  className="primary"
                   onClick={() =>
-                    command(session.running_since ? "pause" : "resume")
+                    command(live.running_since ? "pause" : "resume")
                   }
                 >
-                  {session.running_since ? (
+                  {live.running_since ? (
                     <>
                       <Pause />
                       Pause
@@ -153,66 +370,39 @@ export function FloatingTimer({ scope }: { scope: Target }) {
                     </>
                   )}
                 </button>
-                <button disabled={busy} onClick={() => command("finish")}>
+                {!resting && (
+                  <button
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() => showBreaks(true)}
+                  >
+                    <Coffee />
+                    Take a break
+                  </button>
+                )}
+                <button
+                  className="secondary"
+                  disabled={busy}
+                  onClick={() => command("finish")}
+                >
                   <Square />
                   Finish
                 </button>
-              </div>
-            </>
-          ) : (
-            <>
-              <strong>00:00</strong>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void command("start");
-                }}
-              >
-                <TopicSelect
-                  value={topic}
-                  change={(v) => {
-                    setTopic(v);
-                    setTask(null);
-                  }}
-                />
-                {data.tasks.some(
-                  (t) => !t.completed && t.day <= data.today,
-                ) && (
-                  <select
-                    aria-label="Focus task"
-                    value={taskId || ""}
-                    onChange={(e) => {
-                      const task = data.tasks.find(
-                        (t) => t.id === +e.target.value,
-                      );
-                      setTask(task?.id || null);
-                      setTopic(task?.topic_id || null);
-                    }}
-                  >
-                    <option value="">No linked task</option>
-                    {data.tasks
-                      .filter((t) => !t.completed && t.day <= data.today)
-                      .map((t) => (
-                        <option value={t.id!} key={t.id}>
-                          {t.title}
-                        </option>
-                      ))}
-                  </select>
-                )}
-                <small>
-                  Runs across pages and away from this tab. Automatic time
-                  tracking pauses until you finish.
-                </small>
-                <button disabled={busy} className="primary">
-                  <Play />
-                  Start stopwatch
-                </button>
-              </form>
-            </>
+              </>
+            )}
+          </div>
+          {!zen && (
+            <div className="focus-total">
+              <Clock3 />
+              Today · {duration(today)} studied{" "}
+              <span> / {data.profile.goal} min goal</span>
+            </div>
           )}
-        </section>
-      )}
-    </div>
+          {zen && problem && <p role="alert">{problem}</p>}
+        </div>
+      </div>
+      {breaks && live && <BreakOptions close={() => showBreaks(false)} />}
+    </section>
   );
 }
 

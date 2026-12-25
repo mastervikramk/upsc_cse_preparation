@@ -14,7 +14,7 @@ import {
   loadLLMSettings,
   TopicNoteResponse,
 } from "./api";
-import { Target, useStudy, TopicSelect, MicroSelect, Modal } from "./study";
+import { Target, PageTitle, useStudy, TopicSelect, MicroSelect, Modal } from "./study";
 import { MarkdownView } from "./MarkdownView";
 import { useActivity } from "./activity";
 
@@ -51,7 +51,7 @@ export function lastPlace(user: number, csat = false): Place | undefined {
 }
 
 export function Practice() {
-  const { go, csat, selectMode } = useStudy();
+  const { go, csat } = useStudy();
   const defaults = csat
     ? { ...initialQuery, paper: "csat", year_from: 2011 }
     : initialQuery;
@@ -294,7 +294,9 @@ export function Practice() {
     <div className="stack">
       <div className="study-tools">
         <div className="between">
-          <h1>{csat ? "CSAT practice" : "Practice"}</h1>
+          <PageTitle>
+            <h1>{csat ? "CSAT practice" : "Practice"}</h1>
+          </PageTitle>
           <div className="practice-modes">
             <button onClick={() => go("Practice", { csat: true })}>
               CSAT papers
@@ -350,16 +352,6 @@ export function Practice() {
               reset();
             }}
           />
-          <select
-            aria-label="Paper"
-            value={query.paper}
-            onChange={(e) =>
-              selectMode(e.target.value === "csat" ? "CSAT" : "Prelims")
-            }
-          >
-            <option value="prelims_gs">Prelims GS</option>
-            <option value="csat">CSAT</option>
-          </select>
           {(["year_from", "year_to"] as const).map((k) => (
             <label key={k}>
               {k === "year_from" ? "From" : "To"}{" "}

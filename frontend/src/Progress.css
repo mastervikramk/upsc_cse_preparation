@@ -1,28 +1,4 @@
-﻿.top {
-  position: relative;
-}
-.top .avatar {
-  display: inline-flex;
-}
-.profile-popover.card {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  z-index: 20;
-  display: grid;
-  min-width: 180px;
-  padding: 14px;
-  box-shadow: 0 12px 30px #20140622;
-  border-radius: 20px;
-}
-.profile-popover b {
-  padding: 6px 10px;
-  overflow-wrap: anywhere;
-}
-.profile-popover button {
-  justify-content: flex-start;
-}
-.progress-summary {
+﻿.progress-summary {
   border-radius: 30px;
   background: var(--forest);
   color: var(--ivory);
@@ -34,7 +10,7 @@
   gap: 14px;
 }
 .progress-summary button,
-.progress-summary > div:first-child span {
+.progress-summary > div:first-child > span {
   display: block;
   padding: 6px;
   text-align: left;
@@ -53,7 +29,7 @@
   margin: 20px 0 10px;
   background: #ffffff25;
 }
-.progress-summary .meter div {
+.progress-summary .meter .motion-bar {
   background: var(--gold);
 }
 .progress-summary .between {

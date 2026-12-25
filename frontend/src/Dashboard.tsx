@@ -1,52 +1,10 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { ExamStats } from "./ExamStats";
-import { Roadmap } from "./Roadmap";
-import { Agenda, SessionHistory } from "./Agenda";
+import { Figure } from "./Motion";
+import { SessionHistory } from "./Agenda";
 import { Trends } from "./StudyCurve";
-import { lastPlace } from "./Library";
 import { useStudy, duration, pct, Subject, Meter } from "./study";
 import "./Progress.css";
-import { Overlap } from "./Overlap";
-
-export function Home() {
-  const { auth, data, go, csat } = useStudy();
-  const place = auth && lastPlace(data.user_id, csat);
-  return (
-    <div className="stack">
-      <section className="hero welcome-hero">
-        <div>
-          <h1>
-            {auth
-              ? "Welcome, " + auth.username
-              : csat
-                ? "UPSC CSAT"
-                : "UPSC Prelims"}
-          </h1>
-          {!place && (
-            <p>
-              Explore past papers by subject and see which subtopics come up
-              most often.
-            </p>
-          )}
-          <button onClick={() => go("Practice", place ? { resume: true } : {})}>
-            {place ? "Continue studying" : "Start practising"} <ArrowRight />
-          </button>
-        </div>
-        <Roadmap />
-      </section>
-      <ExamStats />
-      <button
-        className="card between"
-        onClick={() => go("Practice", { csat: true })}
-      >
-        <strong>CSAT · GS Paper II</strong> Past papers &amp; answer keys{" "}
-        <ArrowRight />
-      </button>
-    </div>
-  );
-}
-
-function RevisionPicks() {
+export function RevisionPicks() {
   const { tree, stages, data, go } = useStudy();
   const weak = new Set(data.weak_topics.map((item) => item.id));
   const picks = tree
@@ -54,7 +12,7 @@ function RevisionPicks() {
       subject.subtopics.flatMap((group) =>
         group.children.flatMap((m) => {
           const score = stages[m.id]?.confidence;
-          if (!score || !m.question_count) return [];
+          if (score == null || !m.question_count) return [];
           const stats = data.breakdown[m.id];
           const reason = weak.has(m.id)
             ? `${stats.right} of ${stats.scored} correct`
@@ -112,39 +70,64 @@ export function MyStudy() {
   const missed = scored.length - right;
   return (
     <div className="stack insights">
-      <div className="between">
-        <h1>My Study</h1>
-        <span>
-          {duration(data.daily.find((d) => d.day === data.today)?.seconds || 0)}{" "}
-          today · {duration(data.seconds)} all time
-        </span>
-      </div>
-      <Overlap />
-      <RevisionPicks />
-      <Agenda />
       <h2>My progress</h2>
-      <section className="progress-summary">
+      <section className="progress-summary" data-panel="summary">
         <div>
           <span>
-            <b>{answers.length}</b>Attempted
+            <b>
+              <Figure id="study.attempted" value={answers.length} />
+            </b>
+            Attempted
           </span>
           <span>
-            <b>{pct(right, scored.length)}</b>Accuracy
+            <b>
+              {scored.length ? (
+                <Figure
+                  id="study.accuracy"
+                  value={(100 * right) / scored.length}
+                  suffix="%"
+                />
+              ) : (
+                "—"
+              )}
+            </b>
+            Accuracy
           </span>
           <button onClick={() => go("Practice", { filter: "Mistakes" })}>
-            <b>{missed}</b>Mistakes ↗
+            <b>
+              <Figure id="study.missed" value={missed} />
+            </b>
+            Mistakes ↗
           </button>
           <button onClick={() => go("Practice", { filter: "Bookmarks" })}>
-            <b>{data.bookmarks.length}</b>Bookmarks ↗
+            <b>
+              <Figure id="study.saved" value={data.bookmarks.length} />
+            </b>
+            Bookmarks ↗
           </button>
         </div>
-        <Meter value={(100 * answers.length) / data.bank_size} />
+        <Meter
+          id="study.meter"
+          value={(100 * answers.length) / (data.bank_size || 1)}
+        />
         <div className="between">
           <span>
-            {answers.length} of {data.bank_size.toLocaleString("en-IN")}{" "}
-            questions attempted
+            <Figure id="study.count" value={answers.length} /> of{" "}
+            <Figure id="study.bank" value={data.bank_size} /> questions
+            attempted
           </span>
-          <b>{pct(answers.length, data.bank_size)} coverage</b>
+          <b>
+            {data.bank_size ? (
+              <Figure
+                id="study.coverage"
+                value={(100 * answers.length) / data.bank_size}
+                suffix="%"
+              />
+            ) : (
+              "—"
+            )}{" "}
+            coverage
+          </b>
         </div>
       </section>
       <small>

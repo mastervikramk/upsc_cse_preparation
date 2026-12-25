@@ -7,7 +7,9 @@ import {
   testLLMConnection,
   LLMSettings,
 } from "./api";
-import { Modal } from "./study";
+import { Modal, useStudy } from "./study";
+import { GoalSettings } from "./Review";
+import { ChevronRight, Timer } from "lucide-react";
 export function Account({
   auth,
   notice,
@@ -19,6 +21,8 @@ export function Account({
   success: (a: AuthSession) => void;
   close: () => void;
 }) {
+  const [goals, showGoals] = useState(false);
+  const { data } = useStudy();
   const [llm, setLlm] = useState<LLMSettings>(() => loadLLMSettings());
   const [llmTestStatus, setLlmTestStatus] = useState<{
     ok: boolean;
@@ -52,6 +56,7 @@ export function Account({
     }
   }
 
+  if (auth && goals) return <GoalSettings close={() => showGoals(false)} />;
   return (
     <Modal close={close}>
       {!auth ? (
@@ -64,19 +69,40 @@ export function Account({
         />
       ) : (
         <>
-          <h3>AI Settings (Bring Your Own Key)</h3>
+          <h2>Settings</h2>
+          <button
+            className="goal-link"
+            onClick={() => showGoals(true)}
+            disabled={!data.server_time}
+          >
+            <Timer />
+            <span>
+              Study preferences
+              <small>
+                {data.profile.goal} min daily goal · {data.profile.focus} min
+                focus
+              </small>
+            </span>
+            <ChevronRight />
+          </button>
+          <div className="settings-intro">
+            <h3>AI Settings</h3>
+            <small>Use the server defaults or connect your own provider.</small>
+          </div>
           <form onSubmit={handleSaveLLM} className="modal-form">
             <label>
-              Provider Preset
+              Provider
               <select
                 value={
-                  !llm.baseUrl && !llm.model && !llm.apiKey ? "server" : [
-                    "https://api.openai.com/v1",
-                    "https://generativelanguage.googleapis.com/v1beta/openai",
-                    "http://localhost:11434/v1",
-                  ].includes(llm.baseUrl)
-                    ? llm.baseUrl
-                    : "custom"
+                  !llm.baseUrl && !llm.model && !llm.apiKey
+                    ? "server"
+                    : [
+                          "https://api.openai.com/v1",
+                          "https://generativelanguage.googleapis.com/v1beta/openai",
+                          "http://localhost:11434/v1",
+                        ].includes(llm.baseUrl)
+                      ? llm.baseUrl
+                      : "custom"
                 }
                 onChange={(e) => {
                   const val = e.target.value;
@@ -85,7 +111,11 @@ export function Account({
                     return;
                   }
                   if (val === "custom") {
-                    setLlm({ apiKey: "", model: llm.model || "gpt-4o-mini", baseUrl: "" });
+                    setLlm({
+                      apiKey: "",
+                      model: llm.model || "gpt-4o-mini",
+                      baseUrl: "",
+                    });
                     return;
                   }
                   const defaultModel = val.includes("generativelanguage")
@@ -109,7 +139,9 @@ export function Account({
               Base URL
               <input
                 value={llm.baseUrl}
-                onChange={(e) => setLlm({ ...llm, apiKey: "", baseUrl: e.target.value })}
+                onChange={(e) =>
+                  setLlm({ ...llm, apiKey: "", baseUrl: e.target.value })
+                }
               />
             </label>
             <label>

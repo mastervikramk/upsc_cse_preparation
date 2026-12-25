@@ -3,7 +3,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { loadSession } from "./api";
 import "./index.css";
-import "./Contours.css";
+import "./Workspace.css";
+import "./Home.css";
+import "./Roadmap.css";
+import "./StudyDesign.css";
 import "./motion.css";
 
 const root = createRoot(document.getElementById("root")!);

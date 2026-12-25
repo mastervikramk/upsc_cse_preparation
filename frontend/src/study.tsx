@@ -1,5 +1,7 @@
+import { Bar } from "./Motion";
 import { createContext, useContext, useEffect, useRef, ReactNode } from "react";
 import {
+  Menu,
   Coins,
   Leaf,
   Landmark,
@@ -18,11 +20,10 @@ import {
   Preparation,
   ProgressChange,
   FullTopicTree,
-  TopicSummaryRow,
   Question,
   request,
 } from "./api";
-export type Page = "Home" | "Syllabus" | "Practice" | "My Study";
+export type Page = "Home" | "Syllabus" | "Practice" | "My Study" | "Focus";
 export type Profile = {
   goal: number;
   available: number;
@@ -41,6 +42,8 @@ export type Task = {
   completed?: string | null;
   suggestion?: string;
   reason?: string;
+  paper?: string | null;
+  sheet?: boolean;
 };
 export type Session = {
   id: number;
@@ -50,6 +53,8 @@ export type Session = {
   task_id: number | null;
   started: string;
   running_since: string | null;
+  break_started: string | null;
+  break_minutes: number | null;
   ended: string | null;
   seconds: number;
   target: number;
@@ -72,7 +77,31 @@ export type Stats = {
   missed: number[];
   attempted: number;
 };
+export type StudyTab = "Overview" | "Planner" | "Revision" | "Weekly review";
+export type SubjectSummary = {
+  id: number;
+  name: string;
+  prepared: number;
+  total: number;
+  questions: number;
+};
+export type Overview = {
+  paper: string;
+  action: Task | null;
+  subjects: SubjectSummary[];
+  total: number;
+  prepared: number;
+  rated: number;
+  confidence: number[];
+  questions: number;
+  attempted: number;
+  scored: number;
+  right: number;
+  due: number;
+  reviews: number;
+};
 export type Data = {
+  overview?: Overview;
   user_id: number;
   revision_ids: number[];
   repeated_ids: number[];
@@ -120,6 +149,14 @@ export type Data = {
   attempts: Record<number, { choice: string; correct: boolean | null }>;
 };
 export type Target = {
+  task_id?: number;
+  view?: StudyTab;
+  paperKey?: string;
+  question_id?: number;
+  notes?: boolean;
+  saved?: boolean;
+  subject?: string;
+  sheet?: number;
   csat?: boolean;
   topic_id?: number | null;
   subtopic_id?: number | null;
@@ -179,7 +216,7 @@ export const empty: Data = {
   mains_bookmarks: [],
   attempts: {},
 };
-export function study<T>(auth: AuthSession, path: string, body?: unknown) {
+export function study<T>(path: string, body?: unknown) {
   return request<T>("/api/study/" + path, {
     method: body ? "POST" : "GET",
     headers: {
@@ -192,9 +229,20 @@ export const Study = createContext<{
   data: Data;
   auth: AuthSession | null;
   csat: boolean;
-  selectMode: (mode: string) => void;
+  paperKey: string;
+  openFocus: (task_id?: number) => void;
+  openNavigation: () => void;
+  refresh: () => Promise<void>;
   tree: FullTopicTree[];
-  summary: TopicSummaryRow[];
+  choices: {
+    id: number;
+    name: string;
+    subtopics: {
+      id: number;
+      name: string;
+      children: { id: number; name: string }[];
+    }[];
+  }[];
   done: Set<number>;
   target: Target;
   go: (page: Page, target?: Target) => void;
@@ -212,26 +260,52 @@ export const Study = createContext<{
 export const useStudy = () => useContext(Study);
 export function Subject({ id }: { id?: number | null }) {
   const { tree } = useStudy();
-  const i = tree.findIndex((t) => t.id === id);
-  const Icon =
-    [
-      Coins,
-      Leaf,
-      Landmark,
-      Globe2,
-      Atom,
-      Newspaper,
-      Scroll,
-      Flag,
-      Palette,
-      Castle,
-    ][i] || BookOpen;
+  const subject = tree.find((t) => t.id === id);
+  return <SubjectIcon name={subject?.name || ""} />;
+}
+const subjectIcons: [RegExp, typeof BookOpen][] = [
+  [/econom|financ/i, Coins],
+  [/environ|ecology/i, Leaf],
+  [/polity|constitution|govern/i, Landmark],
+  [/geograph|international/i, Globe2],
+  [/science|technology/i, Atom],
+  [/current/i, Newspaper],
+  [/ancient|history/i, Scroll],
+  [/modern|freedom/i, Flag],
+  [/art|culture/i, Palette],
+  [/medieval/i, Castle],
+];
+export function SubjectIcon({ name }: { name: string }) {
+  const i = subjectIcons.findIndex(([pattern]) => pattern.test(name));
+  const Icon = subjectIcons[i]?.[1] || BookOpen;
   return (
-    <span className={"tile tone" + (i % 5)}>
+    <span className={"tile tone" + (Math.max(0, i) % 5)}>
       <Icon />
     </span>
   );
 }
+export function MenuButton() {
+  const { openNavigation } = useStudy();
+  return (
+    <button
+      className="open-navigation"
+      aria-label="Open navigation"
+      aria-controls="navigation"
+      onClick={openNavigation}
+    >
+      <Menu />
+    </button>
+  );
+}
+export function PageTitle({ children }: { children: ReactNode }) {
+  return (
+    <div className="page-title">
+      <MenuButton />
+      {children}
+    </div>
+  );
+}
+
 export function TopicSelect({
   value,
   change,
@@ -239,7 +313,7 @@ export function TopicSelect({
   value?: number | null;
   change: (v: number | null) => void;
 }) {
-  const { tree } = useStudy();
+  const { choices: tree } = useStudy();
   return (
     <select
       aria-label="Subject"
@@ -264,7 +338,7 @@ export function MicroSelect({
   value?: number | null;
   change: (v: number | null) => void;
 }) {
-  const { tree } = useStudy();
+  const { choices: tree } = useStudy();
   const subject = tree.find((t) => t.id === topic);
   if (!subject) return null;
   return (
@@ -320,10 +394,10 @@ export function Modal({
     </dialog>
   );
 }
-export function Meter({ value }: { value: number }) {
+export function Meter({ id, value }: { id: string; value: number }) {
   return (
     <div className="meter">
-      <div style={{ width: Math.min(100, value || 0) + "%" }} />
+      <Bar id={id} value={value} />
     </div>
   );
 }

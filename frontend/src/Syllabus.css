@@ -12,7 +12,7 @@
   background: #ffffff26;
   margin: 20px 0;
 }
-.track-head .meter div {
+.track-head .meter .motion-bar {
   background: var(--gold);
 }
 .track-head strong,
@@ -36,7 +36,7 @@
   display: block;
   font: 600 clamp(24px, 4cqw, 36px) var(--display);
 }
-.track-counts span {
+.track-counts > div > span {
   font-size: 14px;
   color: #e4e7dc;
 }

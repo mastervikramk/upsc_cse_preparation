@@ -96,7 +96,10 @@ export function Syllabus() {
           <h1>My syllabus</h1>
           <strong>{pct(prepared, all.length)} notes prepared</strong>
         </div>
-        <Meter value={(100 * prepared) / (all.length || 1)} />
+        <Meter
+          id="syllabus.meter"
+          value={(100 * prepared) / (all.length || 1)}
+        />
         <div className="track-counts">
           {[
             [all.length, "Microthemes"],
@@ -209,7 +212,10 @@ export function Syllabus() {
                   {covered}/{micro.length} notes prepared ·{" "}
                   {pct(covered, micro.length)}
                 </small>
-                <Meter value={(100 * covered) / micro.length} />
+                <Meter
+                  id={"subject.meter." + t.id}
+                  value={(100 * covered) / micro.length}
+                />
               </span>
               <ChevronDown />
             </button>
