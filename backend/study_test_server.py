@@ -18,8 +18,9 @@ def main():
     django.setup()
     call_command("migrate", verbosity=0)
     from apps.syllabus.models import SyllabusTopic, Subtopic
+    from apps.accounts.models import UserSubtopicProgress
     from apps.questions.models import Question
-    from apps.study.models import StudyProfile
+    from apps.study.models import StudyProfile, StudySession, StudyTask
     from apps.study.models import QuestionAttempt
     from datetime import timedelta
     from django.utils import timezone
@@ -27,15 +28,36 @@ def main():
 
     learner = get_user_model().objects.create_user(username="learner@gmail.com", email="learner@gmail.com", first_name="Learner", password="test-only")
     StudyProfile.objects.create(user=learner, goal=95)
+    studio = get_user_model().objects.create_user(username="studio@example.org", email="studio@example.org",
+                                                 first_name="Ishani", password="demo-study-user-2026")
+    StudyProfile.objects.create(user=studio, goal=90, available=120)
+    today = timezone.localdate()
+    now = timezone.localtime()
+    for offset, minutes in enumerate([48, 83, 59, 108, 72, 37, 62, 31, 65, 57, 21, 83, 44, 19]):
+        end = now if not offset else (now - timedelta(days=offset)).replace(hour=15)
+        start = end - timedelta(minutes=minutes)
+        StudySession.objects.create(user=studio, mode="stopwatch", started=start, ended=end,
+                                    seconds=minutes * 60, segments=[[start.isoformat(), end.isoformat()]])
     for name in ("Economy", "Environment", "Polity", "Geography"):
         topic = SyllabusTopic.objects.create(name=name, slug=name.lower(), paper="prelims_gs", exam_stage="prelims", order=1)
         parent = Subtopic.objects.create(name="Overview", slug=name+"-overview", topic=topic)
         micro = Subtopic.objects.create(name=name+" basics", slug=name+"-basics", topic=topic, parent=parent)
+        if name in ("Economy", "Polity"):
+            UserSubtopicProgress.objects.create(user=studio, subtopic=micro, confidence=2 if name=="Economy" else 4,
+                                                notes=name=="Economy")
+            StudyTask.objects.create(user=studio, day=today, topic=topic, subtopic=micro,
+                                     title="Monetary policy" if name == "Economy" else "Fundamental rights",
+                                     minutes=30, kind="practice")
+        for offset in {"Economy": [1, 4], "Polity": [3], "Geography": [7, 9]}.get(name, []):
+            StudyTask.objects.create(user=studio, day=today + timedelta(days=offset), topic=topic,
+                                     title="Review " + name, minutes=15, kind="revision")
         for i in range(6):
             q = Question.objects.create(year=2024, exam_type="prelims", paper="prelims_gs",
                     question_text="Practice "+name, options={"A":"First","B":"Second"}, official_answer="A" if i else "")
             q.topics.add(topic)
             q.subtopics.add(parent, micro)
+            if 0 < i < 4:
+                QuestionAttempt.objects.create(user=studio, question=q, choice="B" if i == 2 else "A", correct=i != 2)
             if name == "Economy" and i == 1:
                 QuestionAttempt.objects.create(user=learner, question=q, choice="B",
                     correct=False, created=timezone.now() - timedelta(days=2))
